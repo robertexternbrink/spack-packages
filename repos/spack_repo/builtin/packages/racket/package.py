@@ -16,6 +16,7 @@ class Racket(MakefilePackage):
 
     license("Apache-2.0 OR MIT")
 
+    version("9.3", sha256="3a01324d559a15e3f1f58b0c57a92bb344dce534e72e564e0d8b75e3b9c65295")
     version("8.3", sha256="3b963cd29ae119e1acc2c6dc4781bd9f25027979589caaae3fdfc021aac2324b")
 
     depends_on("c", type="build")  # generated
