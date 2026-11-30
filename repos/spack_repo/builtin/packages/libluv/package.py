@@ -17,6 +17,7 @@ class Libluv(CMakePackage):
 
     license("Apache-2.0")
 
+    version("1.53.0-1", sha256="569b488d5d31609ea466a6c70e008a42661ec773ea1584d3d766d46280ab7cf4")
     version("1.50.0-1", sha256="d867c3024d9c981d54f2edd83e13fd6dc1158f0608635f7b1c0f6b5586b5bc34")
     version("1.48.0-2", sha256="2c3a1ddfebb4f6550293a40ee789f7122e97647eede51511f57203de48c03b7a")
     version("1.48.0-2", sha256="2c3a1ddfebb4f6550293a40ee789f7122e97647eede51511f57203de48c03b7a")
