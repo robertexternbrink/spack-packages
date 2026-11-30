@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+from pathlib import Path
+
 from spack_repo.builtin.build_systems.makefile import MakefilePackage
 
 from spack.package import *
@@ -53,6 +55,14 @@ class Bfs(MakefilePackage):
     def configure(self):
         """Configure for version 4.0 and later."""
         args = ["--enable-release", f"--prefix={self.prefix}"]
+        if self.spec.satisfies("@4.1.5: %c=gcc"):
+            compiler = Path(self.compiler.cc).resolve()
+            archiver_name = compiler.name.replace("gcc", "gcc-ar", 1)
+            if archiver_name == compiler.name:
+                archiver_name = "gcc-ar"
+            archiver = which(archiver_name, "gcc-ar", path=[str(compiler.parent)])
+            if archiver is not None:
+                args.append(f"AR={archiver.path}")
 
         configure_exe = Executable("./configure")
         configure_exe(*args)
