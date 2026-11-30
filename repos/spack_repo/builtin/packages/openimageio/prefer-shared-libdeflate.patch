@@ -1,0 +1,12 @@
+--- a/src/cmake/externalpackages.cmake
++++ b/src/cmake/externalpackages.cmake
+@@ -104,6 +104,9 @@
+ if (NOT TARGET Deflate::Deflate)
+     checked_find_package (libdeflate
+                           VERSION_MIN 1.18)
++    if (BUILD_SHARED_LIBS)
++        alias_library_if_not_exists (Deflate::Deflate libdeflate::libdeflate_shared)
++    endif ()
+     alias_library_if_not_exists (Deflate::Deflate libdeflate::libdeflate_static)
+     alias_library_if_not_exists (Deflate::Deflate libdeflate::libdeflate_shared)
+ endif ()
