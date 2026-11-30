@@ -19,6 +19,7 @@ class PyGoogleApiCore(PythonPackage):
 
     license("Apache-2.0")
 
+    version("2.44.0", sha256="5ab9a396965c1227d7dea4581e562b7018aa2bca96d2de0be5eb70dc9c8ab3a1")
     version("2.29.0", sha256="84181be0f8e6b04006df75ddfe728f24489f0af57c96a529ff7cf45bc28797f7")
     version("2.17.0", sha256="de7ef0450faec7c75e0aea313f29ac870fdc44cfaec9d6499a9a17305980ef66")
     version("2.16.2", sha256="032d37b45d1d6bdaf68fb11ff621e2593263a239fa9246e2e94325f9c47876d2")
@@ -40,16 +41,28 @@ class PyGoogleApiCore(PythonPackage):
         depends_on("py-setuptools", when="@2.29:", type="build")
         depends_on("py-setuptools", when="@:2.17", type=("build", "run"))
         depends_on("py-googleapis-common-protos@1.56.2:1", type=("build", "run"))
-        depends_on("py-protobuf@3.19.5:6", when="@2.29:", type=("build", "run"))
+        depends_on("py-googleapis-common-protos@1.69.2:1", when="@2.44:", type=("build", "run"))
+        depends_on("py-protobuf@3.19.5:6", when="@2.29:2.43", type=("build", "run"))
         depends_on("py-protobuf@3.19.5:4", when="@:2.17", type=("build", "run"))
         depends_on("py-google-auth@2.14.1:2", type=("build", "run"))
         depends_on("py-requests@2.18:2", type=("build", "run"))
+
+        with when("@2.44:"):
+            depends_on("python@3.10:", type=("build", "run"))
+            depends_on("py-protobuf@6.33.5:7", type=("build", "run"))
+            depends_on("py-proto-plus@1.26.1:1", type=("build", "run"))
+            depends_on("py-requests@2.33:2", type=("build", "run"))
+            depends_on("py-opentelemetry-api@1.44:1", type=("build", "run"))
 
         conflicts("py-protobuf@3.20.0:3.20.1,4.21.0:4.21.5")
 
         with when("+grpc"):
             depends_on("py-grpcio@1.33.2:1", type="run")
             depends_on("py-grpcio-status@1.33.2:1", when="@2.2.0:", type="run")
+            depends_on("py-grpcio@1.59:1", when="@2.44:", type="run")
+            depends_on("py-grpcio-status@1.59:1", when="@2.44:", type="run")
+            depends_on("py-grpcio@1.75.1:1", when="@2.44: ^python@3.14:", type="run")
+            depends_on("py-grpcio-status@1.75.1:1", when="@2.44: ^python@3.14:", type="run")
 
     with when("@:1"):
         depends_on("py-googleapis-common-protos@1.6:1", type=("build", "run"))
