@@ -28,6 +28,8 @@ class Libtraceevent(MakefilePackage):
     depends_on("asciidoc", when="+doc", type="build")
     depends_on("xmlto", when="+doc", type="build")
 
+    patch("older-btf-headers.patch", when="@=1.9.1")
+
     def patch(self):
         set_executable("Documentation/install-docs.sh.in")
 
