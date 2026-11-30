@@ -15,7 +15,11 @@ class Squashfs(MakefilePackage):
 
     license("GPL-2.0-or-later")
 
-    # version      sha1
+    version(
+        "4.7.5",
+        sha256="547b7b7f4d2e44bf91b6fc554664850c69563701deab9fd9cd7e21f694c88ea6",
+        url="https://github.com/plougher/squashfs-tools/releases/download/4.7.5/squashfs-tools-4.7.5.tar.gz",
+    )
     version("4.6.1", sha256="94201754b36121a9f022a190c75f718441df15402df32c2b520ca331a107511c")
     version(
         "4.5.1",
