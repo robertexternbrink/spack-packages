@@ -40,6 +40,7 @@ class Gdl(CMakePackage):
     depends_on("cmake@3:", type="build")
     depends_on("graphicsmagick", when="+graphicsmagick")
     depends_on("hdf", when="+hdf4")
+    depends_on("hdf@:4.3", when="@:0.9.9 +hdf4")
     depends_on("hdf5", when="+hdf5")
     depends_on("libx11", when="+x11")
     depends_on("plplot+wx", when="+wx@:5.11")
@@ -117,6 +118,8 @@ class Gdl(CMakePackage):
             args += ["-DPYTHON_MODULE=ON"]
         else:
             args += ["-DPYTHON_MODULE=OFF"]
+            if self.spec.satisfies("@0.9.9"):
+                args += ["-DPYTHON=OFF"]
 
         if self.spec.satisfies("+wx"):
             args += ["-DWXWIDGETS=ON"]
