@@ -15,6 +15,7 @@ class Bmake(Package):
 
     license("BSD-2-Clause")
 
+    version("20260912", sha256="b6bd32964cbe451be2838822c9d200b7c7e76a2a5947c03feb71dc6bd72988bd")
     version("20230303", sha256="e8698724ac68c63f8e6682a93c3154c1d93dc6a9072f13c8cef07ece4ccd0ed6")
     version("20220330", sha256="4b46d95b6ae4b3311ba805ff7d5a19b9e37ac0e86880e296e2111f565b545092")
     version("20200710", sha256="6538fc4319ef79d178dca76d3b869f7aa93a9bb7b510df08a7d872c01a56b76c")
@@ -26,7 +27,7 @@ class Bmake(Package):
 
     def patch(self):
         # Do not pre-roff cat pages
-        filter_file("MANTARGET?", "MANTARGET", "mk/man.mk", string=True)
+        filter_file(r"\bMANTARGET\s*\?", "MANTARGET", "mk/man.mk")
         # boot-strap hardcodes the directory it expects to be extracted to
         filter_file("GetDir /bmake", "GetDir " + self.stage.source_path, "boot-strap", string=True)
 
