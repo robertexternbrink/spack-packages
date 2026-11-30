@@ -15,6 +15,7 @@ class PyAstSerialize(PythonPackage):
 
     license("MIT")
 
+    version("0.13.1", sha256="401cc84e8888d4d76f2c8d296fa006ed1a5ff993b6aff90dd777c03973efd025")
     version("0.6.0", sha256="aadd3ffcf4858c9726bf3515f7b199c7eadbe504f96028e4a87172c0da65a8fe")
     version("0.5.0", sha256="5880091bfe6f4f986f22866375c2e884843e7a0b6343ae41aeea659613d879b6")
 
@@ -22,3 +23,4 @@ class PyAstSerialize(PythonPackage):
         depends_on("c")
         depends_on("py-maturin@1.9:1")
         depends_on("rust@1.80:")
+        depends_on("rust@1.95:", when="@0.13.1:")
