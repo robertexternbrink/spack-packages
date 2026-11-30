@@ -21,7 +21,12 @@ class Tomcat(Package):
 
     license("Apache-2.0")
 
-    version("11.0.0", sha256="d0ca319af349838f59009a9c5ed3709f02344201059dbc26dce4313ee969cd20")
+    version("11.0.29", sha256="227dd22bb67bcc49431ce4f53cce230ee65859bf501daada293c794a9c9e72f3")
+    version(
+        "11.0.0",
+        sha256="d0ca319af349838f59009a9c5ed3709f02344201059dbc26dce4313ee969cd20",
+        deprecated=True,
+    )
     version("10.1.31", sha256="06f6e2e11ef5afb435a4b27e1e264ebcdbafd95389f5ee37e425dc135ed325d4")
     version(
         "9.0.96",
