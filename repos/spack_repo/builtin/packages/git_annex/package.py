@@ -57,6 +57,11 @@ class GitAnnex(Package):
     if platform.system() == "Linux" and platform.machine() == "aarch64":
         # git-annex-standalone-arm64.tar.gz
         version(
+            "10.20261026",
+            sha256="58cdefa991f92747ebd7faf6a8df5213e40b344c093ee778fd0d2566176bf644",
+            url="https://archive.org/download/git-annex-builds/SHA256E-s64971036--58cdefa991f92747ebd7faf6a8df5213e40b344c093ee778fd0d2566176bf644.tar.gz",
+        )
+        version(
             "10.20261020",
             sha256="ffa83d006ea77995e199028290f9f55fd0a9ae283a557f3be37f720deb4cc5a2",
             url="http://archive.org/download/git-annex-builds/SHA256E-s64927094--ffa83d006ea77995e199028290f9f55fd0a9ae283a557f3be37f720deb4cc5a2.tar.gz",
@@ -83,6 +88,11 @@ class GitAnnex(Package):
 
     elif platform.system() == "Linux":
         # git-annex-standalone-amd64.tar.gz
+        version(
+            "10.20261113",
+            sha256="b37f65297c47901a1121e93f9481f5bb152daab92eb0d61601d0812a527e7023",
+            url="https://archive.org/download/git-annex-builds/SHA256E-s65569311--b37f65297c47901a1121e93f9481f5bb152daab92eb0d61601d0812a527e7023.tar.gz",
+        )
         version(
             "10.20261020",
             sha256="9948ec4cc4f6b382f551c91c4c829f4bb0226116cc1722ccf696ad7853566a9f",
