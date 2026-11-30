@@ -22,6 +22,7 @@ class RDelayedarray(RPackage):
     bioc = "DelayedArray"
 
     with default_args(get_full_repo=True):
+        version("0.40.0", commit="82ac343fd7293f399a70f3a2ff98848a30dde5ca")  # bioc 3.24
         version("0.38.2", commit="63285a4ab9f3b74c894e5f709e9cde408fca78c0")  # bioc 3.23
         version("0.34.1", commit="93033ab216a0503fb48d948e1dae9c8943fab8ea")  # bioc 3.21
         version("0.26.0", commit="e3bdae96838a8ed45f18697f072f3c4ec011aa03")
@@ -40,6 +41,10 @@ class RDelayedarray(RPackage):
     depends_on("r@4.0:", type=("build", "run"), when="@0.20:")
     depends_on("r@3.4:", type=("build", "run"))
 
+    depends_on("r-biocgenerics@0.59.12:", type=("build", "run"), when="@0.39.5:")
+    depends_on("r-biocgenerics@0.59.11:", type=("build", "run"), when="@0.39.4:")
+    depends_on("r-biocgenerics@0.59.4:", type=("build", "run"), when="@0.39.3:")
+    depends_on("r-biocgenerics@0.59.2:", type=("build", "run"), when="@0.39.2:")
     depends_on("r-biocgenerics@0.53.3:", type=("build", "run"), when="@0.33.2:")
     depends_on("r-biocgenerics@0.51.3:", type=("build", "run"), when="@0.31.13:")
     depends_on("r-biocgenerics@0.51.2:", type=("build", "run"), when="@0.31.12:")
@@ -50,6 +55,7 @@ class RDelayedarray(RPackage):
     depends_on("r-biocgenerics@0.25.1:", type=("build", "run"), when="@0.6.6:")
     depends_on("r-biocgenerics", type=("build", "run"))
 
+    depends_on("r-iranges@2.47.1:", type=("build", "run"), when="@0.39.2:")
     depends_on("r-iranges@2.17.3:", type=("build", "run"), when="@0.10:")
     depends_on("r-iranges@2.11.17:", type=("build", "run"), when="@0.4.1:")
     depends_on("r-iranges", type=("build", "run"))
@@ -68,6 +74,8 @@ class RDelayedarray(RPackage):
     depends_on("r-sparsearray@1.1.5:", type=("build", "run"), when="@0.27.3:")
     depends_on("r-sparsearray", type=("build", "run"), when="@0.27.2:")
 
+    depends_on("r-s4arrays@1.13.2:", type=("build", "run"), when="@0.39.8:")
+    depends_on("r-s4arrays@1.13.1:", type=("build", "run"), when="@0.39.7:")
     depends_on("r-s4arrays@1.5.4:", type=("build", "run"), when="@0.31.7:")
     depends_on("r-s4arrays@1.5.3:", type=("build", "run"), when="@0.31.5:")
     depends_on("r-s4arrays@1.3.5:", type=("build", "run"), when="@0.29.9:")
@@ -76,6 +84,7 @@ class RDelayedarray(RPackage):
     depends_on("r-s4arrays@1.1.1:", type=("build", "run"), when="@0.27.1:")
     depends_on("r-s4arrays@1.0.1:", type=("build", "run"), when="@0.26.1:")
 
+    depends_on("r-s4vectors@0.51.2:", type=("build", "run"), when="@0.39.2:")
     depends_on("r-s4vectors@0.27.2:", type=("build", "run"), when="@0.16.1:")
     depends_on("r-s4vectors@0.21.7:", type=("build", "run"), when="@0.10:")
     depends_on("r-s4vectors@0.19.15:", type=("build", "run"), when="@0.8:")
