@@ -24,6 +24,7 @@ class RGenomicranges(RPackage):
     bioc = "GenomicRanges"
 
     with default_args(get_full_repo=True):
+        version("1.66.0", commit="d9087fd34c54d448d394ae5a151add58c6a31c09")  # bioc 3.24
         version("1.64.0", commit="ac531f1ce56cc9119075d1c6862c68ad33f98536")  # bioc 3.23
         version("1.62.1", commit="ce11a45400f198fbede382bf1f0ad137ef2d8a96")  # bioc 3.22
         version("1.60.0", commit="9d5d73b5f790c884d8acc18016943784cdc0b8c8")  # bioc 3.21
@@ -55,6 +56,7 @@ class RGenomicranges(RPackage):
     depends_on("r-genomeinfodb@1.13.1:1.47", type=("build", "run"), when="@1.30.3:1.61.0")
     depends_on("r-genomeinfodb@1.11.5:1.47", type=("build", "run"), when="@:1.61.0")
 
+    depends_on("r-iranges@2.47.3:", type=("build", "run"), when="@1.65.2:")
     depends_on("r-iranges@2.43.6:", type=("build", "run"), when="@1.61.7:")
     depends_on("r-iranges@2.41.1:", type=("build", "run"), when="@1.59.1:")
     depends_on("r-iranges@2.37.1:", type=("build", "run"), when="@1.55.2:")
@@ -66,6 +68,7 @@ class RGenomicranges(RPackage):
     depends_on("r-iranges@2.11.16:", type=("build", "run"), when="@1.30.3:")
     depends_on("r-iranges@2.9.11:", type=("build", "run"))
 
+    depends_on("r-s4vectors@0.51.9:", type=("build", "run"), when="@1.65.2:")
     depends_on("r-s4vectors@0.45.2:", type=("build", "run"), when="@1.59.1:")
     depends_on("r-s4vectors@0.27.12:", type=("build", "run"), when="@1.42.0:")
     depends_on("r-s4vectors@0.19.11:", type=("build", "run"), when="@1.34.0:")
