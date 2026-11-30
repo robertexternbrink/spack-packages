@@ -38,7 +38,20 @@ class Rkcommon(CMakePackage):
     depends_on("cmake@3.10:", when="@1.15:", type="build")
 
     depends_on("tbb")
+    depends_on("cmake@3.16:", when="@1.15.4:", type="test")
+    depends_on("catch2@3.16:3 ~shared", when="@1.15.4:", type="test")
+
+    @when("@1.15.4:")
+    def patch(self):
+        filter_file(
+            "FetchContent_MakeAvailable(Catch2)",
+            "find_package(Catch2 3.16 CONFIG REQUIRED)",
+            "tests/external/catch2/CMakeLists.txt",
+            string=True,
+        )
 
     def cmake_args(self):
         args = [self.define("INSTALL_DEPS", False)]
+        if self.spec.satisfies("@1.15.4:"):
+            args.append(self.define("BUILD_TESTING", self.run_tests))
         return args
