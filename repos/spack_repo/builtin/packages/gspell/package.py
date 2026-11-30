@@ -17,6 +17,7 @@ class Gspell(MesonPackage):
 
     license("GNU LGPL-2.1")
 
+    version("1.14.6", sha256="d02a6f1ff3cf324798f184062a6777302ef4b325deab277d8469d3816c69282d")
     version("1.14.0", sha256="64ea1d8e9edc1c25b45a920e80daf67559d1866ffcd7f8432fecfea6d0fe8897")
 
     depends_on("c", type="build")
