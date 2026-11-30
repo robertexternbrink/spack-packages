@@ -21,6 +21,7 @@ class PyPyarrow(PythonPackage):
 
     license("Apache-2.0")
 
+    version("26.0.1", sha256="93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72")
     version("24.0.0", sha256="85fe721a14dd823aca09127acbb06c3ca723efbd436c004f16bca601b04dcc83")
     version("23.0.1", sha256="b8c5873e33440b2bc2f4a79d2b47017a89c5a24116c055625e6f2ee50523f019")
     version("22.0.0", sha256="3d600dc583260d845c7d8a6db540339dd883081925da2bd1c5cb808f720b3cd9")
@@ -47,6 +48,7 @@ class PyPyarrow(PythonPackage):
     depends_on("c", type="build")
     depends_on("cxx", type="build")
 
+    depends_on("python@3.11:", type=("build", "run"), when="@26:")
     depends_on("python@3.10:", type=("build", "run"), when="@22:")
     depends_on("python@3.9:", type=("build", "run"), when="@18:")
 
@@ -77,11 +79,14 @@ class PyPyarrow(PythonPackage):
         depends_on("py-cython@:3.0", when="@:16")
         depends_on("py-cython@:2", when="@:13")
 
+        depends_on("py-libcst@1.9.0:", when="@26: ^python@3.15:")
         depends_on("py-libcst@1.8.6:", when="@24:")
 
         # up to arrow 17 numpy was also a runtime dependency
+        depends_on("py-numpy@2:", when="@26:")
         depends_on("py-numpy@1.25:", when="@18:")
 
+        depends_on("py-scikit-build-core@1:", when="@26:")
         depends_on("py-scikit-build-core", when="@24:")
 
         depends_on("py-setuptools-scm@8:+toml", when="@17:")
@@ -116,10 +121,13 @@ class PyPyarrow(PythonPackage):
         "@21.0.0",
         "@22.0.0",
         "@23.0.1",
+        "@26.0.1",
         "@24.0.0",
     )
     for v in arrow_versions:
         depends_on("arrow+python" + v, when=v)
+
+    depends_on("arrow+compute", when="@26:")
 
     # Historical dependencies
     # In newer pip versions --install-option does not exist
