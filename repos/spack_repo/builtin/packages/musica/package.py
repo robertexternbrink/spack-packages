@@ -32,6 +32,7 @@ class Musica(CMakePackage):
     test_requires_compiler = True
 
     # Versions
+    version("0.17.2", sha256="248d040d12de737179434518159fbf1c538caa6a6ab8c27fca2f7015b356c779")
     version("0.17.1", sha256="1f7dd45c295dbaa27e31b3f496c9a3095bb00d9173fb341ea9cf86fda2995de1")
     version("0.16.0", sha256="aec7be3f46abfd334f1842acf88434c1d3d872703714641fc5a4730892a1d947")
     version("0.15.0", sha256="48a01c082d8db8731add80c691c7794e7069927fa17ec21e093ad1774b8cd30b")
@@ -43,6 +44,64 @@ class Musica(CMakePackage):
     version("0.13.0", sha256="fec033c39d48081185fcbbab96effe0a8c0994b91d8660f9b91d12ebad3b29d4")
     version("0.12.0", sha256="e81279fbdd42af8bf6540f18e72857ed34e081421a90333c77f9952a3069363b")
     version("0.10.1", sha256="edefab03a676a449761997734e6c5b654b2c4f92ce8f1cc66ef63b8ae8ccccf1")
+
+    # Use the release's pinned FetchContent sources from the Spack source cache.
+    resource(
+        name="mechanism_configuration",
+        url="https://github.com/NCAR/MechanismConfiguration/archive/fa34180f5c501bf654f089b9a14305876a86eefa.tar.gz",
+        sha256="6c8029e89c52b26f612502296df3af5d2e44cdb4971479ba2432d461075ec330",
+        placement={"": "spack-vendor/mechanism_configuration"},
+        when="@=0.17.2",
+    )
+    resource(
+        name="micm",
+        url="https://github.com/NCAR/micm/archive/e15898ce482a979594397144c76258e1ada6b79d.tar.gz",
+        sha256="9cf2262e233abf6cb4ae7d0d23878e26e6cd643547345828a96cab5ec292ba6b",
+        placement={"": "spack-vendor/micm"},
+        when="@=0.17.2+micm",
+    )
+    resource(
+        name="miem",
+        url="https://github.com/NCAR/miem/archive/3f399ddffce31026141e9d90f483fead1f831aaf.tar.gz",
+        sha256="594ef9a9e5777dbb4c721f45151b98e863d404645cb7bffc14a24618a56e26b5",
+        placement={"": "spack-vendor/miem"},
+        when="@=0.17.2+miem",
+    )
+    resource(
+        name="miam",
+        url="https://github.com/NCAR/miam/archive/44ca899bc2acc4bd963898da8545a292bbf7b4de.tar.gz",
+        sha256="2353eef64917cdc976d71bdeec19b7a48090797e50dd21ab6e5a29001c4d4506",
+        placement={"": "spack-vendor/miam"},
+        when="@=0.17.2+miam",
+    )
+    resource(
+        name="tuvx",
+        url="https://github.com/NCAR/tuv-x/archive/ebec1cb47084fd102e338fb896c6d2b80fbcd292.tar.gz",
+        sha256="7bde1d646eed589226236d9ad8c566cd11b92e3b18df9a3f32fb3fd616bbe3e0",
+        placement={"": "spack-vendor/tuvx"},
+        when="@=0.17.2+tuvx",
+    )
+    resource(
+        name="googletest",
+        url="https://github.com/google/googletest/archive/be03d00f5f0cc3a997d1a368bee8a1fe93651f48.tar.gz",
+        sha256="92c9f67f20c6cc71589408d6d7d25e8c82df045b432da5993b51837e637b93fa",
+        placement={"": "spack-vendor/googletest"},
+        when="@=0.17.2+tests",
+    )
+    resource(
+        name="fmt",
+        url="https://github.com/fmtlib/fmt/archive/refs/tags/12.1.0.tar.gz",
+        sha256="ea7de4299689e12b6dddd392f9896f08fb0777ac7168897a244a6d6085043fea",
+        placement={"": "spack-vendor/fmt"},
+        when="@=0.17.2",
+    )
+    resource(
+        name="yaml-cpp",
+        url="https://github.com/jbeder/yaml-cpp/archive/65c1c270dbe7eec37b2df2531d7497c4eea79aee.tar.gz",
+        sha256="a4620d507af30c8037b1bd89f40e8fe415798850a2d1fda4367d2e3ffd1f41a5",
+        placement={"": "spack-vendor/yaml-cpp"},
+        when="@=0.17.2",
+    )
 
     # Options from CMake
     variant("fortran", default=False, description="Build Fortran interface")
@@ -96,6 +155,24 @@ class Musica(CMakePackage):
             self.define_from_variant("MUSICA_ENABLE_JULIA", "julia"),
             self.define_from_variant("MUSICA_BUILD_SHARED_LIBS", "shared"),
         ]
+        if self.spec.satisfies("@=0.17.2"):
+            args.append(self.define("FETCHCONTENT_FULLY_DISCONNECTED", True))
+            for dependency in (
+                "mechanism_configuration",
+                "fmt",
+                "yaml-cpp",
+                "micm",
+                "miem",
+                "miam",
+                "tuvx",
+                "googletest",
+            ):
+                args.append(
+                    self.define(
+                        "FETCHCONTENT_SOURCE_DIR_" + dependency.upper(),
+                        join_path(self.stage.source_path, "spack-vendor", dependency),
+                    )
+                )
         return args
 
     @run_after("install", when="@0.17.0:")
