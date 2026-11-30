@@ -17,6 +17,7 @@ class Libmodbus(AutotoolsPackage):
 
     license("LGPL-2.1-or-later")
 
+    version("3.2.0", sha256="72239f319b9b8483e3d393c5a60865d734fcff18a8abbb2486e389834a2f6ef1")
     version("3.1.10", sha256="899be4e25ab7fe5799d43f9567510d6f063d2e8f56136dd726b6fd976f9b2253")
 
     depends_on("c", type="build")  # generated
