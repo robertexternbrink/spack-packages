@@ -17,6 +17,7 @@ class RBiostrings(RPackage):
     bioc = "Biostrings"
 
     with default_args(get_full_repo=True):
+        version("2.82.0", commit="6be7b9dfbb87d75c762a278fd12b6693ef410ade")  # bioc 3.24
         version("2.80.1", commit="bc262d5f452e0724e2f68696387d30e0b33e85b0")
         version("2.78.0", commit="eda5d667ad05a73336d8c83a71f670198433232f")
         version("2.76.0", commit="2e04124cda03d509d857df228153a45c89840284")
@@ -33,6 +34,7 @@ class RBiostrings(RPackage):
     depends_on("r-s4vectors@0.27.12:", type=("build", "run"))
     depends_on("r-iranges@2.23.9:", type=("build", "run"))
     depends_on("r-iranges@2.30.1:", type=("build", "run"), when="@2.64.1:")
+    depends_on("r-iranges@2.47.5:", type=("build", "run"), when="@2.81.7:")
     depends_on("r-iranges@2.31.2:", type=("build", "run"), when="@2.66.0:")
     depends_on("r-xvector@0.29.2:", type=("build", "run"))
     depends_on("r-xvector@0.37.1:", type=("build", "run"), when="@2.66.0:")
