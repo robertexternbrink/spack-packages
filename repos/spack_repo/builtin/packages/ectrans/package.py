@@ -28,6 +28,7 @@ class Ectrans(CMakePackage):
 
     version("develop", branch="develop", no_cache=True)
     version("main", branch="main", no_cache=True)
+    version("2.1.0", sha256="427bba88700306f6ab41476419552747223d0888e539e30fa2918372e546608e")
     version("2.0.0", sha256="dbe7875fca912a431b01defa2c6af51982c1ae1fb9f8eaa3504c40c8762e0638")
     version("1.9.0", sha256="4e42eafce3acea88d0a48007fda33b620f8468c54b238103648ace6dc82c3b59")
     version("1.8.0", sha256="9a6576215296a91b05e778b3ad3454d44437653355b37526e2f53f6b3617824c")
