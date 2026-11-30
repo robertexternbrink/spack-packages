@@ -16,6 +16,7 @@ class Libdatrie(AutotoolsPackage):
 
     license("LGPL-2.1-or-later")
 
+    version("0.2.14", sha256="f04095010518635b51c2313efa4f290b7db828d6273e39b2b8858f859dfe81d5")
     version("0.2.12", sha256="452dcc4d3a96c01f80f7c291b42be11863cd1554ff78b93e110becce6e00b149")
     version("0.2.11", sha256="547c7bd2ab9e10ad65f3270cae8ca7027f52db9c30f7327d24354ad41a98e94b")
 
