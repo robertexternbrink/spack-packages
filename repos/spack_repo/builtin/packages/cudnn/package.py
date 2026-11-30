@@ -11,6 +11,15 @@ from spack_repo.builtin.build_systems.generic import Package
 from spack.package import *
 
 _versions = {
+    # cuDNN 9.28.1
+    "9.28.1.4-13": {
+        "Linux-x86_64": "324d85cd0f3415c28cf5b193584ea5a2903feb92ac77fb8995017fd3ecbb4283",
+        "Linux-aarch64": "f7fba7acb2c12e05ca926cf68999e723e1070ffb6785f30ac455c8ef8ec134b8",
+    },
+    "9.28.1.4-12": {
+        "Linux-x86_64": "bcd9fdf9e80812e400954eb948b1b59f41ac8bd20fd990d9aa5ada32745e6253",
+        "Linux-aarch64": "adfec8061883a6eae8245bbe78d44eda2613c4b51d267125721d8d53abff53da",
+    },
     # cuDNN 9.21.0
     "9.21.0.82-13": {
         "Linux-x86_64": "f52b44a8cd5e9560ace9e2656771b2f03598ddee2cf41cf252b8a29867e5381c",
@@ -516,7 +525,8 @@ class Cudnn(Package):
 
     skip_version_audit = ["platform=darwin", "platform=windows"]
 
-    license("MIT")
+    license("MIT", when="@:9.28.1.3")
+    license("NVIDIA Software License Agreement", when="@9.28.1.4:")
 
     for ver, packages in _versions.items():
         key = "{0}-{1}".format(platform.system(), platform.machine())
