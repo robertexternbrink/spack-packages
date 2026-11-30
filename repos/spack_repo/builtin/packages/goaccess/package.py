@@ -18,6 +18,7 @@ class Goaccess(AutotoolsPackage):
 
     license("MIT", checked_by="haampie")
 
+    version("1.12", sha256="3aef5f6d5061decc6fc4946339b3a61b170bd256f80b4e861194b095df83ec86")
     version("1.9.3", sha256="49f0ee49e3c4a95f5f75f6806b0406746fcbf2f9ad971cae23e2ea95d3ec7837")
 
     depends_on("gettext")
