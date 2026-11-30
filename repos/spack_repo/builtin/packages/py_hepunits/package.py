@@ -21,6 +21,7 @@ class PyHepunits(PythonPackage):
     license("BSD-3-Clause")
 
     version("master", branch="master")
+    version("2.4.7", sha256="dfbe9e9cdf265aeea1896352ca5eb50609e15d497a03c0466ba4a920763f6337")
     version("2.4.4", sha256="1846e729fa3e4fb36bff599ed7b8bd2cdc4abdc02906830fb75c205fd54905eb")
     version("2.3.6", sha256="cffc1c82040b15bb530542ec97f3c1f83aae6050caa4cc5c1a03097bebe34932")
     version("2.3.2", sha256="8a3366fa5d72c16af1166ed579cdaa81edd2676acb8f6a1fe7da290cefca3b08")
@@ -42,5 +43,6 @@ class PyHepunits(PythonPackage):
     depends_on("py-setuptools", when="@:2.2", type="build")
     depends_on("py-setuptools-scm +toml", when="@:2.2", type="build")
     depends_on("py-hatchling", when="@2.3:", type="build")
+    depends_on("py-hatchling@1.27:", when="@2.4.7:", type="build")
     depends_on("py-hatch-vcs", when="@2.3:", type="build")
     depends_on("py-toml", when="@:2.1.1", type="build")
