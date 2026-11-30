@@ -19,22 +19,30 @@ class Systemd(MesonPackage):
     url = "https://github.com/systemd/systemd/archive/refs/tags/v255.tar.gz"
     license("GPL-2.0-only")
 
+    version("262.2", sha256="116432ee9dce9bfef4c7da7963c6de41899ab44197f2876ee99545707a5c7c1f")
     version("256.7", sha256="896d76ff65c88f5fd9e42f90d152b0579049158a163431dd77cdc57748b1d7b0")
     version("255", sha256="28854ffb2cb5f9e07fcbdbaf1e03a80b3462a12edeef84893ca2f37b22e4491e")
 
     depends_on("c", type="build")  # generated
 
-    depends_on("meson@0.60.0:", type="build")
+    depends_on("meson@0.60.0:", type="build", when="@:257")
+    depends_on("meson@0.62.0:", type="build", when="@258:")
     depends_on("ninja", type="build")
     depends_on("diffutils", type="build")
     depends_on("py-jinja2", type="build")
+    depends_on("python@3.9:", type="build", when="@260:")
     depends_on("util-linux@2.30:")  # libmount
+    depends_on("util-linux@2.30:", type="run", when="@259:")  # libmount via dlopen
     depends_on("gperf")
-    depends_on("libcap")
+    depends_on("libcap", when="@:258")
+    depends_on("libxcrypt@4.4.0:", type=("build", "link", "run"), when="@260:")
     depends_on("pkgconfig")
+    depends_on("binutils@2.35:", type="build", when="@262: %gcc")
 
     conflicts("%gcc@:8.4")
     conflicts("%clang@:7")
+    conflicts("^glibc@:2.30", when="@258:259", msg="systemd 258 and 259 need glibc 2.31 or later")
+    conflicts("^glibc@:2.33", when="@260:", msg="systemd 260 and later need glibc 2.34 or later")
 
     def meson_args(self):
         # Setting prefix is required here because without this the installation
@@ -70,7 +78,6 @@ class Systemd(MesonPackage):
             "-Dmicrohttpd=disabled",
             "-Dlibcryptsetup=disabled",
             "-Dlibcurl=disabled",
-            "-Dlibiptc=disabled",
             "-Dqrencode=disabled",
             "-Dgcrypt=disabled",
             "-Dgnutls=disabled",
@@ -85,7 +92,6 @@ class Systemd(MesonPackage):
             "-Dzstd=disabled",
             "-Dxkbcommon=disabled",
             "-Dbootloader=disabled",
-            "-Dnscd=false",  # support for...
             "-Dutmp=false",
             "-Dhibernate=false",
             "-Dldconfig=false",
@@ -136,6 +142,13 @@ class Systemd(MesonPackage):
             "-Dukify=disabled",
             "-Danalyze=false",
         ]
+
+        if self.spec.satisfies("@:257"):
+            args.append("-Dnscd=false")
+        else:
+            args.append("-Dlibmount=enabled")
+        if self.spec.satisfies("@:261"):
+            args.append("-Dlibiptc=disabled")
 
         return args
 
