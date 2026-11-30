@@ -44,10 +44,11 @@ class Acl(AutotoolsPackage):
 
     depends_on("c", type="build")  # generated
 
-    depends_on("m4", type="build")
-    depends_on("autoconf", type="build")
-    depends_on("automake", type="build")
-    depends_on("libtool", type="build")
+    with when("@:2.2"):
+        depends_on("m4", type="build")
+        depends_on("autoconf", type="build")
+        depends_on("automake", type="build")
+        depends_on("libtool", type="build")
     depends_on("attr")
     depends_on("gettext")
 
@@ -57,5 +58,6 @@ class Acl(AutotoolsPackage):
         return self.build_system_flags(name, flags)
 
     def autoreconf(self, spec, prefix):
-        bash = which("bash", required=True)
-        bash("./autogen.sh")
+        if spec.satisfies("@:2.2"):
+            bash = which("bash", required=True)
+            bash("./autogen.sh")
