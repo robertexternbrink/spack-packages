@@ -18,6 +18,12 @@ class Qt5compat(QtPackage):
 
     license("LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only")
 
+    version(
+        "6.12.1",
+        sha256="32f47f68de1299d48faf02858be66fd708ee1273b1579e4fad474e7e728318b5",
+        url="https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/"
+        "qt5compat-everywhere-src-6.12.1.tar.xz",
+    )
     version("6.11.2", sha256="cda466d6412666a3592c4933ec42f4e6c5b0594430b9eabf5dbcb45a65241ac7")
     version("6.11.1", sha256="2b21eff89b309819e877f39747494c280fb7b13afea8ce68a6793c364ae289a9")
     version("6.10.2", sha256="3468f5ef429361b427a58830791b34ce4ea826583584b4ba9caaa2923002c78c")
