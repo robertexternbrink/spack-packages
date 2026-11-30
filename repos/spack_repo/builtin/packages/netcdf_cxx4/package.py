@@ -19,7 +19,11 @@ class NetcdfCxx4(CMakePackage):
 
     license("Apache-2.0")
 
-    version("4.3.2", sha256="041de9ca4d6e4a43544e2f7ae324c791a89071cf9af545f7043e0e0e41e08ecc")
+    version(
+        "4.3.2",
+        sha256="f7afc1a69b5d82b3892a2d4cf2823767657a5e51a8c1170bf14b0fc6648cf2b8",
+        url="https://github.com/Unidata/netcdf-cxx4/archive/refs/tags/v4.3.2.tar.gz",
+    )
     version("4.3.1", sha256="6a1189a181eed043b5859e15d5c080c30d0e107406fbb212c8fb9814e90f3445")
 
     variant("shared", default=True, description="Enable shared library")
