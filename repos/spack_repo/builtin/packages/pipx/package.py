@@ -17,6 +17,7 @@ class Pipx(PythonPackage):
 
     maintainers("ebagrenrut")
 
+    version("1.19.2", sha256="dad00de58d824001ad9951e42066ff2d65cf44a67073097fa39c5848258d75dc")
     version("1.18.19", sha256="2ee63572a0ba01ebb977781db3ece8df61c66b750b9ee9ced3effdbca34da861")
     version("1.17.14", sha256="ab8982c2e8e7f885eeba1cc76ab499ba93056b9eb71520af050679b53c3a6c67")
 
