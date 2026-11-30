@@ -19,6 +19,7 @@ class MongoCDriver(AutotoolsPackage, CMakePackage):
 
     license("Apache-2.0")
 
+    version("2.5.10", sha256="4ffc91ffc7f9811446bbfa467ca3f89d4372f72c8a2c6a0830631a6da09d14d6")
     version("2.3.0", sha256="0ef2c33345482d444ef766ebf3f066b4596bd6867a24ab6889b76dd51cb23878")
     version("1.27.2", sha256="a53010803e2df097a2ea756be6ece34c8f52cda2c18e6ea21115097b75f5d4bf")
     version("1.24.4", sha256="2f4a3e8943bfe3b8672c2053f88cf74acc8494dc98a45445f727901eee141544")
@@ -54,6 +55,7 @@ class MongoCDriver(AutotoolsPackage, CMakePackage):
 
     with when("build_system=cmake"):
         depends_on("cmake@3.1:", type="build")
+        depends_on("cmake@3.15:", type="build", when="@2.3:")
 
     with when("build_system=autotools"):
         depends_on("autoconf", type="build", when="@1.8.1")
@@ -75,6 +77,7 @@ class MongoCDriver(AutotoolsPackage, CMakePackage):
     depends_on("pkgconfig", type="build")
 
     # When updating mongo-c-driver, libbson has to be kept in sync.
+    depends_on("libbson@=2.5.10", when="@=2.5.10")
     depends_on("libbson@2.3", when="@2.3")
     depends_on("libbson@1.27", when="@1.27")
     depends_on("libbson@1.24", when="@1.24")
