@@ -20,6 +20,7 @@ class RIranges(RPackage):
     bioc = "IRanges"
 
     with default_args(get_full_repo=True):
+        version("2.48.0", commit="a19b413aa0b4178f84e18ff3267f758ee5da378e")  # bioc 3.24
         version("2.46.0", commit="db589cc82f235a7be2d5f2bc6971af1fa2fd03b5")  # bioc 3.23
         version("2.42.0", commit="d942b61c969dd5410e09ad089f5dc584dd9b7cf9")  # bioc 3.21
         version("2.34.0", commit="dcddf934384e05dccffb2a8a808147c963ff0c3e")
@@ -40,6 +41,8 @@ class RIranges(RPackage):
     depends_on("r@4.0.0:", type=("build", "run"), when="@2.24.1:")
     depends_on("r@3.1.0:", type=("build", "run"))
 
+    depends_on("r-biocgenerics@0.59.5:", type=("build", "run"), when="@2.47.2:")
+    depends_on("r-biocgenerics@0.59.2:", type=("build", "run"), when="@2.47.1:")
     depends_on("r-biocgenerics@0.53.2:", type=("build", "run"), when="@2.41.1:")
     depends_on("r-biocgenerics@0.39.2:", type=("build", "run"), when="@2.28.0:")
     depends_on("r-biocgenerics@0.36.0:", type=("build", "run"), when="@2.24.1:")
@@ -47,6 +50,8 @@ class RIranges(RPackage):
     depends_on("r-biocgenerics@0.23.3:", type=("build", "run"), when="@2.12.0:")
     depends_on("r-biocgenerics@0.21.1:", type=("build", "run"))
 
+    depends_on("r-s4vectors@0.51.8:", type=("build", "run"), when="@2.47.3:")
+    depends_on("r-s4vectors@0.51.2:", type=("build", "run"), when="@2.47.1:")
     depends_on("r-s4vectors@0.47.6:", type=("build", "run"), when="@2.43.7:")
     depends_on("r-s4vectors@0.47.5:", type=("build", "run"), when="@2.43.6:")
     depends_on("r-s4vectors@0.47.4:", type=("build", "run"), when="@2.43.3:")
