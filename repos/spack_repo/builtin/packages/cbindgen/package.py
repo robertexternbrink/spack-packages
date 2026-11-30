@@ -14,6 +14,7 @@ class Cbindgen(CargoPackage):
 
     license("MPL", checked_by="teaguesterling")
 
+    version("0.29.4", sha256="9b5757e915cf8be523d3aca282b9b5651bafa112e14bf1ba488562ba282807d6")
     version("0.29.0", sha256="6697f449d4a15d814d991249a611af961c97e36d9344c7ced6df35c5c25b40cc")
     version("0.26.0", sha256="b45e1a64875b615702a86ac3084ef69ae32926241cd2b687a30c12474be15105")
     version("0.25.0", sha256="363ac6317a5788de8f2b0104a472a747883d4b9126fa119c681879509dbdbc28")
@@ -28,7 +29,7 @@ class Cbindgen(CargoPackage):
 
     depends_on("rust@1.70:")
 
-    depends_on("rust-clap@4.3:")
+    depends_on("rust-clap@4.3:", when="@:0.29.3")
 
     # The following dependencies need more work for spack but are handled by Cargo
     # They are included for reference and as a TODO once the Cargo packaging system
@@ -40,3 +41,7 @@ class Cbindgen(CargoPackage):
     # depends_on("rust-serde-json@1.0:")
     # depends_on("rust-proc-macro2@1.0.60")
     # depends_on("rust-indexmap@2.1.0:")
+
+    @property
+    def build_args(self):
+        return ["--locked"] if self.spec.satisfies("@0.29.4:") else []
