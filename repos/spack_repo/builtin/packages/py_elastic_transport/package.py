@@ -13,8 +13,16 @@ class PyElasticTransport(PythonPackage):
     homepage = "https://github.com/elastic/elastic-transport-python"
     pypi = "elastic-transport/elastic-transport-8.4.0.tar.gz"
 
+    version(
+        "9.4.3",
+        sha256="f38bf3e99cd6c572304350edffa69635be681e26f159fc686208122acd9616fa",
+        url="https://files.pythonhosted.org/packages/source/e/elastic-transport/elastic_transport-9.4.3.tar.gz",
+    )
     version("8.4.0", sha256="b9ad708ceb7fcdbc6b30a96f886609a109f042c0b9d9f2e44403b3133ba7ff10")
 
     depends_on("py-setuptools", type="build")
-    depends_on("py-urllib3@1.26.2:1", type=("build", "run"))
+    depends_on("python@3.10:", when="@9.4.3:", type=("build", "run"))
+    depends_on("py-urllib3@1.26.2:1", when="@:8", type=("build", "run"))
+    depends_on("py-urllib3@2:2", when="@9.4.3:", type=("build", "run"))
+    depends_on("py-sniffio", when="@9.4.3:", type=("build", "run"))
     depends_on("py-certifi", type=("build", "run"))
