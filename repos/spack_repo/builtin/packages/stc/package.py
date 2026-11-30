@@ -18,6 +18,7 @@ class Stc(AutotoolsPackage):
     tags = ["e4s"]
 
     version("master", branch="master")
+    version("1.0.6", sha256="bc8ebcaeebbdd7371645a4364c71c82805695f51038556c12b215bc372a145b4")
     version("0.9.0", sha256="edf187344ce860476473ab6599f042cd22ed029aa186d512135990accb9d260f")
     version("0.8.3", sha256="d61ca80137a955b12e84e41cb8a78ce1a58289241a2665076f12f835cf68d798")
     version("0.8.2", sha256="13f0f03fdfcca3e63d2d58d7e7dbdddc113d5b9826c9357ab0713b63e8e42c5e")
@@ -25,6 +26,7 @@ class Stc(AutotoolsPackage):
     depends_on("java@11", type=("build", "run"))
     depends_on("ant", type="build")
     depends_on("turbine", type=("build", "run"))
+    depends_on("turbine@1.5", when="@=1.0.6", type=("build", "run"))
     depends_on("turbine@master", type=("build", "run"), when="@master")
     depends_on("zsh", type=("build", "run"))
     depends_on("autoconf", type="build")
