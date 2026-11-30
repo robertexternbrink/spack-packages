@@ -19,7 +19,13 @@ class Memcached(AutotoolsPackage):
 
     license("BSD-3-Clause")
 
-    version("1.6.41", sha256="e097073c156eeff9e12655b054f446d57374cfba5c132dcdbe7fac64e728286a")
+    version("1.6.46", sha256="a2a91689bfef6b773d7c7d4ddeaf9ceaf6b765e496fe62126db04c5251d0c33e")
+    # CVE-2026-90698
+    version(
+        "1.6.41",
+        sha256="e097073c156eeff9e12655b054f446d57374cfba5c132dcdbe7fac64e728286a",
+        deprecated=True,
+    )
 
     # CVE-2023-46853
     with default_args(deprecated=True):
