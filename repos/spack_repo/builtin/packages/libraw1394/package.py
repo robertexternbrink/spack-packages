@@ -16,6 +16,11 @@ class Libraw1394(AutotoolsPackage):
 
     license("LGPL-2.1-or-later")
 
+    version(
+        "2.1.2",
+        sha256="03ccc69761d22c7deb1127fc301010dd13e70e44bb7134b8ff0d07590259a55e",
+        url="https://www.kernel.org/pub/linux/libs/ieee1394/libraw1394-2.1.2.tar.xz",
+    )
     version("1.2.0", sha256="1fdcfa4c5a0938705b925d06f17da9be6ec3f8f065040bb7f33082ef3fc63fad")
 
     depends_on("c", type="build")  # generated
