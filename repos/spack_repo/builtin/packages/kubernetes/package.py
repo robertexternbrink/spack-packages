@@ -19,6 +19,7 @@ class Kubernetes(Package):
 
     license("Apache-2.0")
 
+    version("1.37.3", sha256="e855a5151a209537df57e10c13eb07ab164e2fc50137a6649e99e5366bc0bb57")
     version("1.36.2", sha256="ffbc46612cf32ad08a3b606de064b63afc350ae1dd1a691e99b5cd127d716c26")
     version("1.36.1", sha256="1ebfa65cc95fbeb2ef4aad6832a3fae4edb88516e43b6437b69a40895803e0e8")
     version("1.35.6", sha256="2705457cc1a6f9e09f2849e317eb6117d6f0af6dbabefe6f839fbb9df62c6e5f")
