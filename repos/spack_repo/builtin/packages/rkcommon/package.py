@@ -17,6 +17,7 @@ class Rkcommon(CMakePackage):
 
     license("Apache-2.0")
 
+    version("1.15.4", sha256="d584cc3620e56f12f07b84358b33a14de8aed29149693a1fe6eeed64ef74ae9b")
     version("1.14.2", sha256="79334ef3dadddb03ec0483fbf49bf690fb8902d5c2732d977b2c116651484cc6")
     version("1.14.0", sha256="5aef75afc8d4fccf9e70df4cbdf29a1b28b39ee51b5588b94b83a14c6a166d83")
     version("1.13.0", sha256="8ae9f911420085ceeca36e1f16d1316a77befbf6bf6de2a186d65440ac66ff1f")
@@ -34,6 +35,7 @@ class Rkcommon(CMakePackage):
     version("1.4.1", sha256="f5968f5865fa5fe938843e1db621795524e7d31b37ce6024ba2978bb293ddfcf")
 
     depends_on("cxx", type="build")  # generated
+    depends_on("cmake@3.10:", when="@1.15:", type="build")
 
     depends_on("tbb")
 
