@@ -20,6 +20,11 @@ class Ncdu(Package):
 
     license("MIT")
 
+    version(
+        "1.24.1",
+        sha256="23f7f5b2139a5529ffa01c078f623f4077379b334328129c91530ec5089ac420",
+        url="https://github.com/BratishkaErik/ncdu/releases/download/v1.24.1/ncdu-1.24.1-src.tar.gz",
+    )
     version("1.22", sha256="0ad6c096dc04d5120581104760c01b8f4e97d4191d6c9ef79654fa3c691a176b")
     version("1.19", sha256="30363019180cde0752c7fb006c12e154920412f4e1b5dc3090654698496bb17d")
     version("1.18.1", sha256="7c0fa1eb29d85aaed4ba174164bdbb8f011b5c390d017c57d668fc7231332405")
