@@ -188,6 +188,14 @@ class HsaRocrDev(ROCmLibrary, CMakePackage):
             env.set("CXXFLAGS", f"-fsanitize=address -shared-libasan -I{numa_inc} -L{numa_lib}")
             env.set("LDFLAGS", "-fuse-ld=lld")
 
+    def setup_run_environment(self, env: EnvironmentModifications) -> None:
+        # Consumers that dlopen the runtime by name must find this installation
+        # before a runtime installed by the system.
+        if self.spec.satisfies("+shared"):
+            runtime = find_libraries(self.libraries, self.prefix, shared=True, recursive=True)
+            for directory in reversed(runtime.directories):
+                env.prepend_path("LD_LIBRARY_PATH", directory)
+
     def cmake_args(self):
         spec = self.spec
 
