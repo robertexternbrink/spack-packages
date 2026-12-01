@@ -729,6 +729,23 @@ class Nvhpc(Package, CompilerPackage):
             self.spec.mpif77 = join_path(mpi_prefix.bin, "mpif77")
             self.spec.mpifc = join_path(mpi_prefix.bin, "mpif90")
 
+    def _math_headers(self, name):
+        # The default libblas/liblapack symlinks use the LP64 interface.
+        include = Prefix(self._version_prefix()).compilers.include
+        for directory in (include.openblas.lp64, include.lp64, include):
+            headers = find_headers(name, directory)
+            if headers:
+                return headers
+        return HeaderList([])
+
+    @property
+    def blas_headers(self):
+        return self._math_headers("cblas")
+
+    @property
+    def lapack_headers(self):
+        return self._math_headers("lapacke")
+
     @property
     def libs(self):
         prefix = Prefix(
