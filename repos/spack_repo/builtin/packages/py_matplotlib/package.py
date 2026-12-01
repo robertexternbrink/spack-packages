@@ -381,6 +381,21 @@ class PyMatplotlib(PythonPackage):
         env.set("CPATH", ":".join(include))
         env.set("LIBRARY_PATH", ":".join(library))
 
+    @when("@3.9: platform=linux")
+    def setup_build_environment(self, env: EnvironmentModifications) -> None:
+        compiler = self.spec["cxx"]
+        if compiler.name != "gcc":
+            return
+
+        # Meson must use the GCC-matched archiver for LTO-only objects. Resolve
+        # compiler symlinks to handle installations with prefixed/versioned tools.
+        directory, cxx = os.path.split(os.path.realpath(compiler.package.cxx))
+        gcc_ar = cxx.replace("g++", "gcc-ar", 1)
+        if cxx != gcc_ar:
+            archiver = join_path(directory, gcc_ar)
+            if os.access(archiver, os.X_OK):
+                env.set("AR", archiver)
+
     @run_before("install", when="@:3.8")
     def configure(self):
         """Set build options with regards to backend GUI libraries."""
