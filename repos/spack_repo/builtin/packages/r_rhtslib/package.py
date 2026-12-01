@@ -43,7 +43,8 @@ class RRhtslib(RPackage):
 
     depends_on("c", type="build")  # generated
 
-    depends_on("r-zlibbioc", type=("build", "run"))
+    depends_on("r-zlibbioc", type=("build", "run"), when="@:3.3.0")
+    depends_on("zlib-api", type=("build", "link", "run"), when="@3.3.1:")
     depends_on("bzip2", type=("build", "link", "run"))
     depends_on("xz", type=("build", "link", "run"))
     depends_on("curl", type=("build", "link", "run"))
