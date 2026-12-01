@@ -28,8 +28,14 @@ class Ollama(CMakePackage, GoPackage, CudaPackage):
         default="cmake",
     )
 
-    # A shell script is run by `go generate` which assumes source is in a git
-    # repo.  So we must use git VCS and not tarballs and defeat source caching.
+    version(
+        "0.40.19",
+        sha256="1a1390fe1b9ec198b2de586cb4771bb04f1e5d584040ca00bd6b23d2d775c27b",
+        url="https://github.com/ollama/ollama/archive/8ae8acb81afba9c3c67adf08190964eb7d1207ef.tar.gz",
+    )
+
+    # Keep the existing git sources for older releases. The legacy Go builder
+    # runs generation scripts that assume a git checkout.
     with default_args(no_cache=True):
         version("0.40.6", commit="2476d5ead197abe04629651028f83d48dc75d2b2")
         version("0.32.5", commit="eec8e0b9458b8a01be0c216a9cc53eefde24ef50")
@@ -52,6 +58,16 @@ class Ollama(CMakePackage, GoPackage, CudaPackage):
         # This is the last verified non-preview version as of 20240413
         version("0.1.30", commit="756c2575535641f1b96d94b4214941b90f4c30c7")
 
+    # b12734 is pinned by this release's LLAMA_CPP_VERSION.
+    resource(
+        name="llama-cpp",
+        url="https://github.com/ggml-org/llama.cpp/archive/52f6e0247a5a7b0aecaa8e70ac128f6942899c4c.tar.gz",
+        sha256="391aef0bfe3811e44c3958c9736cbcdf20c5892074e4d38a19c4636a9afac3b2",
+        placement="spack-llama-cpp",
+        when="@=0.40.19",
+    )
+    patch("patch-staged-llama-cpp.patch", when="@=0.40.19")
+
     depends_on("c", type="build")
     depends_on("cxx", type="build")
 
@@ -66,15 +82,28 @@ class Ollama(CMakePackage, GoPackage, CudaPackage):
     depends_on("go@1.24.0:", type="build", when="@0.5.13:")
     depends_on("go@1.24.1:", type="build", when="@0.12.10:")
     depends_on("go@1.26.0:", type="build", when="@0.23.1:")
+    depends_on("go@1.26.10:", type="build", when="@0.40.19:")
     depends_on("git", type="build")
 
     depends_on("cuda@13", when="+cuda")
+
+    def setup_build_environment(self, env):
+        if self.spec.satisfies("@0.40.19:"):
+            env.set("GOTOOLCHAIN", "local")
 
     def cmake_args(self):
         spec = self.spec
         args = [
             self.define("OLLAMA_VERSION", self.spec.version.string),
         ]
+
+        if spec.satisfies("@=0.40.19"):
+            args.append(
+                self.define(
+                    "FETCHCONTENT_SOURCE_DIR_LLAMA_CPP",
+                    join_path(self.stage.source_path, "spack-llama-cpp"),
+                )
+            )
 
         if spec.satisfies("+cuda"):
             cuda_prefix = self.spec["cuda"].prefix
@@ -84,6 +113,8 @@ class Ollama(CMakePackage, GoPackage, CudaPackage):
                 self.define("CMAKE_CUDA_ARCHITECTURES", self.spec.variants["cuda_arch"].value),
                 self.define("OLLAMA_LLAMA_BACKENDS", "cuda_v13"),
             ]
+            if spec.satisfies("@=0.40.19"):
+                args.append(self.define("CUDAToolkit_ROOT", cuda_prefix))
 
         return args
 
