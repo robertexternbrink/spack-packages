@@ -86,6 +86,10 @@ class Faiss(AutotoolsPackage, CMakePackage, CudaPackage):
     #   https://github.com/facebookresearch/faiss/issues/2300
     patch("fixes-in-v1.7.2.patch", when="@1.7.2")
 
+    # Keep SWIG's pointer ABI consistent in generated C++, and backport the
+    # NumPy initializer handling from https://github.com/facebookresearch/faiss/pull/4846.
+    patch("faiss-1.8.0-python-swig.patch", when="@=1.8.0 +python")
+
     def setup_run_environment(self, env: EnvironmentModifications) -> None:
         if self.spec.satisfies("+python"):
             env.prepend_path("PYTHONPATH", python_platlib)

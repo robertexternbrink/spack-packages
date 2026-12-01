@@ -1,0 +1,34 @@
+--- a/faiss/python/CMakeLists.txt
++++ b/faiss/python/CMakeLists.txt
+@@ -27,6 +27,7 @@
+   if(NOT ${CMAKE_SYSTEM_NAME} MATCHES "Darwin" AND NOT WIN32)
+     set_source_files_properties(${source} PROPERTIES
+       SWIG_FLAGS -DSWIGWORDSIZE64
++      GENERATED_COMPILE_DEFINITIONS SWIGWORDSIZE64
+     )
+   endif()
+   if(WIN32)
+--- a/faiss/python/swigfaiss.swig
++++ b/faiss/python/swigfaiss.swig
+@@ -1060,7 +1060,20 @@
+
+
++%{
++static int faiss_init_numpy() {
++    import_array1(-1);
++    return 0;
++}
++%}
++
+ %init %{
+     /* needed, else crash at runtime */
+-    import_array();
++    if (faiss_init_numpy() < 0) {
++#if SWIG_VERSION >= 0x040400
++        return -1;
++#else
++        return NULL;
++#endif
++    }
+
+     faiss::InterruptCallback::instance.reset(new PythonInterruptCallback());
