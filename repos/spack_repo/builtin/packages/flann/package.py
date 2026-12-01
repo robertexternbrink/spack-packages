@@ -86,6 +86,7 @@ class Flann(CMakePackage):
 
     # See: https://github.com/mariusmuja/flann/issues/369
     patch("linux-gcc-cmakev3.11-plus.patch", when="@:1.9.1%gcc^cmake@3.11:")
+    patch("boost-mpi-compat.patch", when="@=1.9.2 ^boost@1.89:")
 
     def patch(self):
         # Fix up the python setup.py call inside the install(CODE
