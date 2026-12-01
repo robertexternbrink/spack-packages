@@ -7,6 +7,7 @@ from spack_repo.builtin.build_systems.python import PythonPackage
 from spack.package import *
 
 VERSIONS = {
+    "0.1.19": "f16767748d725730dc2fe89103fbc6edccada7c8016cc6bf12ca016b9a1709e7",
     "0.1.15": "829f57cc1fb320841bfbcfa12b8abdb6960f5ec809e9e2728aeb8d99d8eed9b5",
     "0.1.14": "ff3ac303df55afec90f14f993916236ac317bf09a0bff3111715504db0c93287",
     "0.1.13": "04fe298e96e8e8da24bd0e0a82d537783317b2eda969959872efe2fd880a3693",
@@ -52,6 +53,7 @@ class PyMetatomicTorch(PythonPackage):
     depends_on("py-metatensor-operations@0.5.0:0.5", type=("build", "run"), when="@0.1.12:")
     depends_on("py-metatensor-operations@0.4.0:0.4", type=("build", "run"), when="@0.1.6:0.1.11")
     depends_on("py-metatensor-operations@0.3.0:0.3", type=("build", "run"), when="@:0.1.5")
+    depends_on("py-wigners@0.4.0:", type="run", when="@0.1.19")
     # pyproject.toml
     depends_on("py-setuptools@77:", type="build")
     depends_on("py-packaging@23:", type="build")
