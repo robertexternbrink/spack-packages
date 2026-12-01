@@ -1,0 +1,14 @@
+--- a/thirdparty/glad/CMakeLists.txt
++++ b/thirdparty/glad/CMakeLists.txt
+@@ -41 +41,3 @@
+-endif()
+\ No newline at end of file
++elseif (CMAKE_DL_LIBS)
++	target_link_libraries(glad PRIVATE ${CMAKE_DL_LIBS})
++endif()
+--- a/libs/kiplatform/CMakeLists.txt
++++ b/libs/kiplatform/CMakeLists.txt
+@@ -25,2 +25,3 @@
+         ${GTK3_LIBRARIES}
++        ${CMAKE_DL_LIBS}
+         )
