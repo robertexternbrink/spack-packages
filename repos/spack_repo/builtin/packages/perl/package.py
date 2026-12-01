@@ -383,6 +383,18 @@ class Perl(Package):  # Perl doesn't use Autotools, it should subclass Package
 
         c_compiler = self["c"].cc
         with self.make_briefly_writable(config_dot_pm):
+            # XS build tools and Devel::CheckLib read Config directly. Use
+            # Spack's current C wrapper in a build environment so its include,
+            # library and RPATH flags are also used by these tools.
+            filter_file(
+                "^sub FETCH [{]",
+                """sub FETCH {
+    if ($ENV{SPACK_CC} && $ENV{CC} && ($_[1] eq 'cc' || $_[1] eq 'ld')) {
+        return $ENV{CC};
+    }""",
+                config_dot_pm,
+                **kwargs,
+            )
             match = "cc *=>.*"
             substitute = "cc => '{cc}',".format(cc=c_compiler)
             filter_file(match, substitute, config_dot_pm, **kwargs)
