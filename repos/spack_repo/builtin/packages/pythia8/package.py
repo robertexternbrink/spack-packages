@@ -23,6 +23,11 @@ class Pythia8(AutotoolsPackage):
 
     license("GPL-2.0-only")
 
+    version(
+        "8.318",
+        sha256="85dce1e623f91499b2973e3f939bf760b0f745ad4f4eb1bd0fbce2074e2e8f5c",
+        url="https://pythia.org/releases/pythia83/pythia8318.tgz",
+    )
     version("8.317", sha256="1ae551d14dac495ddfe6b344792035ebe410fe6c6004d44a335e0ece0e745adf")
     version("8.316", sha256="1d99301aafd6896b57435edd73850e53f368f0021a647b12cf25584d77313489")
     version("8.315", sha256="4b2fe7341e33e90b7226fdcaa2a7bf9327987b3354e84c04f1fd9256863690ae")
