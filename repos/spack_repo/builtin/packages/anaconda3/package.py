@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
 import platform
-from os.path import split
+import tempfile
 
 from spack_repo.builtin.build_systems.generic import Package
 
@@ -223,9 +223,10 @@ class Anaconda3(Package):
         return url.format(version, platform.machine())
 
     def install(self, spec, prefix):
-        dir, anaconda_script = split(self.stage.archive_file)
         bash = which("bash", required=True)
-        bash(anaconda_script, "-b", "-f", "-p", self.prefix)
+        # The batch installer also creates ~/.conda. Keep that state in the stage.
+        with tempfile.TemporaryDirectory(dir=self.stage.path) as home:
+            bash(self.stage.archive_file, "-b", "-f", "-p", prefix, extra_env={"HOME": home})
 
     def setup_run_environment(self, env: EnvironmentModifications) -> None:
         filename = self.prefix.etc.join("profile.d").join("conda.sh")
