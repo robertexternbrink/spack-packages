@@ -44,6 +44,25 @@ class Spark(Package):
     version("1.6.1", sha256="3d67678c5cb5eeba1cab125219fa2f9f17609368ea462e3993d2eae7c8f37207")
     version("1.6.0", sha256="9f62bc1d1f7668becd1fcedd5ded01ad907246df287d2525cfc562d88a3676da")
 
+    # The without-Hadoop distributions treat slf4j-api as a provided
+    # dependency. Ship the API matching Spark's SLF4J 2 logging provider so
+    # Hadoop's classpath does not supply an incompatible SLF4J 1.x API.
+    for spark_version, slf4j_version, checksum in (
+        ("3.4.3", "2.0.6", "2f2a92d410b268139d7d63b75ed25e21995cfe4100c19bf23577cfdbc8077bda"),
+        ("3.5.1", "2.0.7", "5d6298b93a1905c32cda6478808ac14c2d4a47e91535e53c41f7feeb85d946f4"),
+        ("4.2.0", "2.0.17", "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"),
+    ):
+        jar = f"slf4j-api-{slf4j_version}.jar"
+        resource(
+            name="slf4j-api",
+            url=f"https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/{slf4j_version}/{jar}",
+            sha256=checksum,
+            expand=False,
+            destination="jars",
+            placement={jar: jar},
+            when=f"@={spark_version}",
+        )
+
     def install(self, spec, prefix):
         def install_dir(dirname):
             install_tree(dirname, join_path(prefix, dirname))
