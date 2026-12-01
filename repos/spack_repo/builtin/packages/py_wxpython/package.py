@@ -14,6 +14,7 @@ class PyWxpython(PythonPackage):
     pypi = "wxpython/wxpython-4.0.6.tar.gz"
     git = "https://github.com/wxWidgets/Phoenix.git"
 
+    version("4.3.2", sha256="5531baa9344488a15081a6b2eaeb67af047d12a814cf657c082360ccc37204fb")
     version("4.2.5", sha256="44e836d1bccd99c38790bb034b6ecf70d9060f6734320560f7c4b0d006144793")
     version("4.2.4", sha256="2eb123979c87bcb329e8a2452269d60ff8f9f651e9bf25c67579e53c4ebbae3c")
     version("4.2.3", sha256="20d6e0c927e27ced85643719bd63e9f7fd501df6e9a8aab1489b039897fd7c01")
@@ -36,6 +37,15 @@ class PyWxpython(PythonPackage):
         # Older 4.2 versions use the old copy_file() function of py-setuptools@:80
         depends_on("py-setuptools@:80", when="@4.2:4.2.4")
 
+        with when("@4.3.2:"):
+            depends_on("py-setuptools@77:")
+            depends_on("py-cython@3.0.10:")
+            depends_on("py-requests@2.26:")
+            depends_on("py-sip@6.10:6")
+
+    depends_on("python@3.10:", when="@4.3.2:")
+    depends_on("py-typing-extensions", type=("build", "run"), when="@4.3.2: ^python@3.10")
+
     # Versions before 4.2.3 require distutils which is removed in python 3.12
     depends_on("python@:3.11", when="@:4.2.2")
     # See https://www.wxpython.org/news/2022-08-07-wxpython-411-release/
@@ -50,6 +60,8 @@ class PyWxpython(PythonPackage):
     depends_on("wxwidgets@3.2.7 +gui", when="@4.2.3")
     depends_on("wxwidgets@3.2.8.1 +gui", when="@4.2.4")
     depends_on("wxwidgets@3.2.9 +gui", when="@4.2.5")
+    depends_on("wxwidgets@=3.3.4 +gui", when="@=4.3.2")
+    depends_on("gl", when="@4.3.2: platform=linux ^wxwidgets+opengl", type=("build", "link"))
 
     # Needed at runtime
     depends_on("py-numpy", type=("build", "run"))
@@ -66,3 +78,5 @@ class PyWxpython(PythonPackage):
         # By default wxWidgets is built as well instead of using spack provided version,
         # this tells it to just build the python extensions
         env.set("WXPYTHON_BUILD_ARGS", "build_py --use_syswx")
+        if self.spec.satisfies("@4.3.2:"):
+            env.set("WX_CONFIG", self.spec["wxwidgets"].prefix.bin.join("wx-config"))
