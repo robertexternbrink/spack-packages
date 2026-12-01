@@ -107,14 +107,12 @@ class Libceed(MakefilePackage, CudaPackage, ROCmPackage):
                 opt = "-O3 -g -ffp-contract=fast"
                 if compiler.version >= ver(4.9):
                     opt += " -fopenmp-simd"
-                if self.spec.target.family in ["x86_64", "aarch64"]:
-                    opt += " -march=native"
             elif compiler.name == "apple-clang":
-                opt = "-O3 -g -march=native -ffp-contract=fast"
+                opt = "-O3 -g -ffp-contract=fast"
                 if compiler.version >= ver(10):
                     opt += " -fopenmp-simd"
             elif compiler.name == "clang":
-                opt = "-O3 -g -march=native -ffp-contract=fast"
+                opt = "-O3 -g -ffp-contract=fast"
                 if compiler.version >= ver(6):
                     opt += " -fopenmp-simd"
             elif compiler.name in ["xl", "xl_r"]:
@@ -138,7 +136,8 @@ class Libceed(MakefilePackage, CudaPackage, ROCmPackage):
             # Spack does not supply release optimization for Makefile packages.
             # Let libCEED detect the remaining compiler-specific flags.
             opt = "-g" if spec.satisfies("+debug") else "-O3"
-            makeopts += ["OPT=%s $(MARCHFLAG) $(OPT.$(CC_VENDOR)) $(OMP_SIMD_FLAG)" % opt]
+            # The compiler wrapper already selects the Spack target.
+            makeopts += ["MARCHFLAG=", f"OPT={opt} $(OPT.$(CC_VENDOR)) $(OMP_SIMD_FLAG)"]
 
         if spec.satisfies("@0.4:"):
             if spec.satisfies("+cuda"):
