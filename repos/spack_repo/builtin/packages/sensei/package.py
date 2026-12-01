@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+import os
+
 from spack_repo.builtin.build_systems.cmake import CMakePackage
 
 from spack.package import *
@@ -175,3 +177,18 @@ class Sensei(CMakePackage):
             args.append(self.define("CMAKE_INSTALL_RPATH", install_rpaths))
 
         return args
+
+    @run_after("install", when="@2.1:4")
+    def install_sensei_config(self):
+        # These releases ship the tool as a standalone CMake project.
+        config_files = find(self.prefix, "SENSEIConfig.cmake")
+        if len(config_files) != 1:
+            raise InstallError("Expected one installed SENSEIConfig.cmake")
+        source_dir = join_path(self.stage.source_path, "tools", "sensei_config")
+        with working_dir(join_path(self.stage.path, "sensei-config"), create=True):
+            cmake(
+                *self.std_cmake_args,
+                self.define("SENSEI_DIR", os.path.dirname(config_files[0])),
+                source_dir,
+            )
+            cmake("--build", ".", "--target", "install")
