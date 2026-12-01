@@ -443,6 +443,11 @@ class Gcc(AutotoolsPackage, GNUMirrorPackage, CompilerPackage):
         when="target=aarch64: platform=darwin",
         msg="Only GCC 11.3+ support aarch64-darwin",
     )
+    conflicts(
+        "@master",
+        when="target=aarch64: platform=darwin",
+        msg="GCC master does not yet support Apple silicon. Use a release with Darwin support.",
+    )
 
     # GCC 11 requires GCC 4.8 or later (https://gcc.gnu.org/gcc-11/changes.html)
     conflicts("%gcc@:4.7", when="@11:")
