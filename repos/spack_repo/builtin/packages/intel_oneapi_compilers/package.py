@@ -488,7 +488,12 @@ class IntelOneapiCompilers(IntelOneApiPackage, CompilerPackage):
     depends_on("patchelf", type="build", when="@2025.0:2025.0.4")
     # Add the nvidia variant
     variant("nvidia", default=False, description="Install NVIDIA plugin for OneAPI")
-    conflicts("@:2022.2.1", when="+nvidia", msg="Codeplay NVIDIA plugin requires newer release")
+    requires(
+        "@" + ",".join(f"={entry['version']}" for entry in versions if "nvidia-plugin" in entry),
+        when="+nvidia",
+        msg="No Codeplay NVIDIA plugin installer is packaged for this release",
+    )
+    requires("platform=linux", when="+nvidia", msg="Codeplay NVIDIA plugin requires Linux")
     # Add the amd variant
     variant("amd", default=False, description="Install AMD plugin for OneAPI")
     conflicts("@:2022.2.1", when="+amd", msg="Codeplay AMD plugin requires newer release")
@@ -515,7 +520,7 @@ class IntelOneapiCompilers(IntelOneApiPackage, CompilerPackage):
             resource(
                 name="nvidia-plugin-installer",
                 placement="nvidia-plugin-installer",
-                when="@{0}+nvidia".format(v["version"]),
+                when=f"@={v['version']}+nvidia",
                 expand=False,
                 **v["nvidia-plugin"],
             )
@@ -639,11 +644,15 @@ class IntelOneapiCompilers(IntelOneApiPackage, CompilerPackage):
         # install nvidia-plugin
         if self.spec.satisfies("+nvidia"):
             nvidia_script = find("nvidia-plugin-installer", "*")
-            if nvidia_script:
-                if platform.system() == "Linux":
-                    bash = Executable("bash")
-                    # For NVIDIA plugin installer
-                    bash(nvidia_script[0], "-y", "--install-dir", self.prefix)
+            if not nvidia_script:
+                raise InstallError("Missing Codeplay NVIDIA plugin installer")
+            bash = Executable("bash")
+            bash(nvidia_script[0], "-y", "--install-dir", self.prefix)
+            if not any(
+                os.path.isfile(path)
+                for path in find(prefix, ["libpi_cuda.so*", "libur_adapter_cuda.so*"])
+            ):
+                raise InstallError("Codeplay installer did not install the NVIDIA plugin")
         if self.spec.satisfies("+amd"):
             amd_script = find("amd-plugin-installer", "*")
             if amd_script:
