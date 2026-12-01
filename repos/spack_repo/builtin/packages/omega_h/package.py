@@ -155,6 +155,13 @@ class OmegaH(CMakePackage, CudaPackage):
 
     conflicts("+python", when="~shared", msg="python requires shared build")
 
+    # Keep pybind11 out of the CMake package exported to downstream consumers.
+    patch(
+        "https://github.com/SCOREC/omega_h/commit/dab8773b75365d7ab8f3d422b398b6194cc90784.patch?full_index=1",
+        sha256="b854cb7a9b1295ec786606b97daafbb37a45e99343c4a3ac769cf94afedce922",
+        when="@=11.2.0-scorec +python",
+    )
+
     def patch(self):
         # https://github.com/SCOREC/omega_h/commit/4dd682ef16ebf2502239ad06883e9f10c611f1c4
         if self.spec.satisfies("@10.8.6-scorec:11.0.0-scorec"):
