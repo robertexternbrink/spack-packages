@@ -734,6 +734,7 @@ class Gcc(AutotoolsPackage, GNUMirrorPackage, CompilerPackage):
 
     @classmethod
     def filter_detected_exes(cls, prefix, exes_in_prefix):
+        exes_in_prefix = [exe for exe in exes_in_prefix if compiler.compiler_targets_host(exe)]
         # Apple's gcc is actually apple clang, so skip it.
         if str(host_platform()) == "darwin":
             not_apple_clang = []

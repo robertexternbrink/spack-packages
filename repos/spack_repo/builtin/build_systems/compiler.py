@@ -15,6 +15,7 @@ from spack.package import (
     ProcessError,
     Spec,
     classproperty,
+    host_platform,
     memoized,
     tty,
     which_string,
@@ -260,3 +261,46 @@ def compiler_output(
     return _compiler_output(
         compiler_path, version_argument=version_argument, ignore_errors=ignore_errors
     )
+
+
+def compiler_targets_host(exe: Path) -> bool:
+    """Whether a GNU-style compiler's default target is compatible with the host."""
+    try:
+        triple = compiler_output(exe, version_argument="-dumpmachine").strip().lower()
+    except (OSError, ProcessError):
+        return True
+
+    if not re.fullmatch(r"[a-z0-9._]+(?:-[a-z0-9._]+)+", triple):
+        # Some drivers cannot report a target triple. Keep detecting those as before.
+        return True
+
+    host = host_platform()
+    architecture = triple.split("-", 1)[0]
+    aliases = {
+        "amd64": "x86_64",
+        "arm64": "aarch64",
+        "arm64e": "aarch64",
+        "powerpc": "ppc",
+        "powerpc64": "ppc64",
+        "powerpc64le": "ppc64le",
+    }
+    if re.fullmatch(r"i[3-6]86", architecture):
+        architecture = "x86"
+    elif architecture.startswith("armv") or architecture.startswith("thumb"):
+        architecture = "arm"
+
+    target = host.target(aliases.get(architecture, architecture))
+    if target is not None and target.family != host.default_target().family:
+        return False
+
+    platform = re.search(
+        r"-(darwin|linux|freebsd|netbsd|openbsd|windows|mingw|cygwin)(?:[0-9.]|-|$)", triple
+    )
+    if platform:
+        system = platform.group(1)
+        if system in ("mingw", "cygwin"):
+            system = "windows"
+        return system == str(host)
+
+    # A bare-metal toolchain with the same CPU architecture is still a cross compiler.
+    return not re.search(r"-(?:none|elf|eabi(?:hf)?)(?:-|$)", triple)

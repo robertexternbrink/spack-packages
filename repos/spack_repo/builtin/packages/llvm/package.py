@@ -5,7 +5,7 @@ import os
 import re
 
 from spack_repo.builtin.build_systems.cmake import CMakePackage, generator
-from spack_repo.builtin.build_systems.compiler import CompilerPackage
+from spack_repo.builtin.build_systems.compiler import CompilerPackage, compiler_targets_host
 from spack_repo.builtin.build_systems.cuda import CudaPackage
 
 from spack.package import *
@@ -27,7 +27,14 @@ class LlvmDetection(PackageBase):
             r"check|query|doc|move|extdef|apply|reorder|change-namespace|"
             r"include-fixer|import-test|dap|server|mcp|PerfectShuffle)"
         )
-        return [x for x in exes_in_prefix if not reject.search(x)]
+        return [
+            exe
+            for exe in exes_in_prefix
+            if not reject.search(exe)
+            and (
+                os.path.basename(exe).startswith(("ld.lld", "lldb")) or compiler_targets_host(exe)
+            )
+        ]
 
 
 class Llvm(CMakePackage, CudaPackage, LlvmDetection, CompilerPackage):
