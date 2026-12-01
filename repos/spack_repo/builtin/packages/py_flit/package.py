@@ -16,6 +16,7 @@ class PyFlit(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("4.2.0", sha256="4ab00f544721a241b15e634648f1bfac7268a0ec637f106ce3150939c2e2f4d9")
     version("3.12.0", sha256="1c80f34dd96992e7758b40423d2809f48f640ca285d0b7821825e50745ec3740")
     version("3.11.0", sha256="58d0a07f684c315700c9c54a661a1130995798c3e495db0db53ce6e7d0121825")
     version("3.10.1", sha256="9c6258ae76d218ce60f9e39a43ca42006a3abcc5c44ea6bb2a1daa13857a8f1a")
@@ -30,6 +31,7 @@ class PyFlit(PythonPackage):
         depends_on("python@3.8:", when="@3.10:")
         depends_on("python@3.6:")
 
+        depends_on("py-flit-core@4.2.0:4", when="@4.2:")
         depends_on("py-flit-core@3.12.0:3", when="@3.12.0:3")
         depends_on("py-flit-core@3.11.0:3", when="@3.11.0:3")
         depends_on("py-flit-core@3.10.1:3", when="@3.10.1:3")
