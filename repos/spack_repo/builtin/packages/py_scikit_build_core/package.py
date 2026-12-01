@@ -49,10 +49,6 @@ class PyScikitBuildCore(PythonPackage):
 
     variant("pyproject", default=False, description="Enable pyproject.toml support")
 
-    depends_on("c", type="build")  # generated
-    depends_on("cxx", type="build")  # generated
-    depends_on("fortran", type="build")  # generated
-
     with default_args(type=("build", "run")):
         depends_on("python@3.9:", when="@1.1:")
         depends_on("python@:3.14", when="@:0.12")
@@ -90,6 +86,12 @@ class PyScikitBuildCore(PythonPackage):
 
     # Test dependencies
     with default_args(type="test"):
+        # The test suite builds native extensions; the backend itself is pure Python.
+        depends_on("c")
+        depends_on("cxx")
+        depends_on("fortran")
+        # Spack injects the wrapper automatically only for build-time compilers.
+        depends_on("compiler-wrapper")
         depends_on("py-build@0.8:", when="@0.9:")
         depends_on("py-build +virtualenv", when="@:0.8")
         depends_on("py-cattrs@22.2:")
