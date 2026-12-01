@@ -124,6 +124,19 @@ class Llvm(CMakePackage, CudaPackage, LlvmDetection, CompilerPackage):
     conflicts("+lldb", when="~clang")
 
     variant("lld", default=True, description="Build the LLVM linker")
+    variant(
+        "bolt",
+        default=False,
+        when="@22: platform=linux",
+        description="Build the LLVM BOLT optimizer",
+    )
+    requires(
+        "target=x86_64:",
+        "target=aarch64:",
+        policy="one_of",
+        when="+bolt",
+        msg="LLVM BOLT is supported on Linux x86-64 and AArch64",
+    )
     variant("mlir", default=False, when="@10:", description="Build with MLIR support")
     variant(
         "libunwind",
@@ -1074,6 +1087,8 @@ class Llvm(CMakePackage, CudaPackage, LlvmDetection, CompilerPackage):
             projects.append("flang")
         if spec.satisfies("+lld"):
             projects.append("lld")
+        if spec.satisfies("+bolt"):
+            projects.append("bolt")
         if spec.satisfies("compiler-rt=runtime"):
             runtimes.append("compiler-rt")
         elif spec.satisfies("compiler-rt=project"):
