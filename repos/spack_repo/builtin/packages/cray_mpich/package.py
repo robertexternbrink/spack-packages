@@ -136,10 +136,10 @@ class CrayMpich(MpichEnvironmentModifications, Package, CudaPackage, ROCmPackage
         if "cxx" in query_parameters:
             libraries.extend(["libmpicxx", "libmpichcxx"])
 
-        if "f77" in query_parameters:
+        if "f77" in query_parameters or "fortran" in query_parameters:
             libraries.extend(["libmpifort", "libmpichfort", "libfmpi", "libfmpich"])
 
-        if "f90" in query_parameters:
+        if "f90" in query_parameters or "fortran" in query_parameters:
             libraries.extend(["libmpif90", "libmpichf90"])
 
         libs = find_libraries(libraries, root=self.prefix.lib, recursive=True)

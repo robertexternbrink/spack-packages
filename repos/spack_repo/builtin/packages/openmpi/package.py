@@ -1013,7 +1013,28 @@ with '-Wl,-commons,use_dylibs' and without
         if "cxx" in query_parameters:
             libraries = ["libmpi_cxx"] + libraries
 
-        return find_libraries(libraries, root=self.prefix, shared=True, recursive=True)
+        libs = find_libraries(libraries, root=self.prefix, shared=True, recursive=True)
+        if "fortran" not in query_parameters:
+            return libs
+
+        # Open MPI installs only the bindings supported by its Fortran compiler.
+        fortran = find_libraries(
+            [
+                "libmpi_usempif08",
+                "libmpi_usempi_ignore_tkr",
+                "libmpi_usempi_tkr",
+                "libmpi_usempi",
+                "libmpi_mpifh",
+                "libmpi_f90",
+                "libmpi_f77",
+            ],
+            root=self.prefix,
+            shared=True,
+            recursive=True,
+        )
+        if not fortran:
+            raise NoLibrariesError(f"No Open MPI Fortran libraries found under {self.prefix}")
+        return fortran + libs
 
     def setup_run_environment(self, env: EnvironmentModifications) -> None:
         # Because MPI is both a runtime and a compiler, we have to setup the
