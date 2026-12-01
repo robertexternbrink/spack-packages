@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+from pathlib import Path
+
 from spack_repo.builtin.build_systems.python import PythonPackage
 
 from spack.package import *
@@ -47,3 +49,6 @@ class PyMetatensorCore(PythonPackage):
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
         env.set("METATENSOR_CORE_PYTHON_USE_EXTERNAL_LIB", "ON")
+        # Give the language-free CMake wrapper the native package configuration directly.
+        for config in find(self.spec["libmetatensor"].prefix, "metatensor-config.cmake"):
+            env.prepend_path("CMAKE_PREFIX_PATH", str(Path(config).parent))
