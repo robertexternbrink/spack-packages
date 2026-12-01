@@ -226,7 +226,22 @@ class IntelOneapiMpi(IntelOneApiLibraryPackage):
 
     @classmethod
     def determine_version(cls, exe):
-        output = Executable(exe)("-v", output=str, error=str)
+        # Modern wrappers may report only the underlying compiler version.
+        # The installed header also has the patch release omitted by mpiexec.
+        component = os.path.dirname(os.path.dirname(os.path.realpath(exe)))
+        try:
+            with open(join_path(component, "include", "mpi.h"), encoding="utf-8") as header:
+                match = re.search(
+                    r'^\s*#\s*define\s+I_MPI_VERSION\s+"(20\d{2}(?:\.\d+)+)"',
+                    header.read(),
+                    re.MULTILINE,
+                )
+                if match:
+                    return match.group(1)
+        except OSError:
+            pass
+
+        output = Executable(exe)("-v", output=str, error=str, fail_on_error=False)
         match = re.search(r"MPI Library (20\d\d(\.\d+)+)", output)
         return match.group(1) if match else None
 
@@ -271,6 +286,14 @@ class IntelOneapiMpi(IntelOneApiLibraryPackage):
     @property
     def component_dir(self):
         return "mpi"
+
+    @property
+    def component_prefix(self):
+        # External detection strips bin/ from the wrapper path, so the prefix
+        # can already be the versioned MPI component directory.
+        if self.spec.external and os.path.isfile(self.prefix.include.join("mpi.h")):
+            return self.prefix
+        return super().component_prefix
 
     @property
     def env_script_args(self):
