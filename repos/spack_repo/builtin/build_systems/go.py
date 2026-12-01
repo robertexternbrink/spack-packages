@@ -4,6 +4,7 @@
 
 from typing import List
 
+from spack.fetch_strategy import URLFetchStrategy
 from spack.package import (
     BuilderWithDefaults,
     EnvironmentModifications,
@@ -95,7 +96,7 @@ class GoBuilder(BuilderWithDefaults):
     @property
     def std_build_args(self):
         """Arguments for ``go build``."""
-        return [
+        args = [
             "-p",
             str(self.pkg.module.make_jobs),
             "-modcacherw",
@@ -105,6 +106,15 @@ class GoBuilder(BuilderWithDefaults):
             "-o",
             f"{self.pkg.name}",
         ]
+        # A release archive does not have VCS metadata of its own. Go can
+        # mistake a repository above the stage directory for the source checkout.
+        if (
+            self.spec["go"].satisfies("@1.18:")
+            and not self.spec.is_develop
+            and isinstance(self.pkg.fetcher, URLFetchStrategy)
+        ):
+            args.append("-buildvcs=false")
+        return args
 
     @property
     def build_args(self) -> List[str]:
