@@ -15,4 +15,5 @@ class PerlBKeywords(PerlPackage):
 
     maintainers("EbiArnie")
 
+    version("1.29", sha256="e0aa19d3390409f0ece7342ab041c5b432c31d7cf1abf182c134b6aab78784b0")
     version("1.26", sha256="2daa155d2f267fb0dedd87f8a4c4fb5663879fc106517b1ee258353ef87aed34")
