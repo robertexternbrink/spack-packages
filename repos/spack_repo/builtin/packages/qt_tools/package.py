@@ -75,7 +75,7 @@ class QtTools(QtPackage):
         depends_on("qt-base@" + v, when="@" + v)
 
     def cmake_args(self):
-        return super().cmake_args() + [
+        args = super().cmake_args() + [
             self.define_qt_feature("fullqthelp", True),
             self.define_qt_feature_from_variant("qdoc"),
             self.define_qt_feature_from_variant("clang", "qdoc"),
@@ -84,3 +84,7 @@ class QtTools(QtPackage):
             self.define_qt_feature_from_variant("zstd", "designer"),
             self.define_qt_feature_from_variant("linguist"),
         ]
+        if "~qdoc" in self.spec:
+            # QDoc is the only consumer of libclang. Avoid finding an unrelated LLVM.
+            args.append(self.define("CMAKE_DISABLE_FIND_PACKAGE_WrapLibClang", True))
+        return args
