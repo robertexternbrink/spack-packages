@@ -2,6 +2,7 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 import os
+import re
 
 from spack_repo.builtin.build_systems.cuda import CudaPackage
 from spack_repo.builtin.build_systems.generic import Package
@@ -483,20 +484,24 @@ class Petsc(Package, CudaPackage, ROCmPackage):
             "--download-hwloc=0",
             "--with-make-exec=%s" % make,
         ]
-        # If 'cflags', 'fflags', and/or 'cxxflags' are not set, let the PETSc
-        # configuration script choose defaults.
-        if spec.compiler_flags["cflags"]:
-            options += ["CFLAGS=%s" % " ".join(spec.compiler_flags["cflags"])]
-            if "+debug" not in spec:
-                options += ["COPTFLAGS="]
-        if spec.compiler_flags["fflags"]:
-            options += ["FFLAGS=%s" % " ".join(spec.compiler_flags["fflags"])]
-            if "+debug" not in spec:
-                options += ["FOPTFLAGS="]
-        if spec.compiler_flags["cxxflags"]:
-            options += ["CXXFLAGS=%s" % " ".join(spec.compiler_flags["cxxflags"])]
-            if "+debug" not in spec:
-                options += ["CXXOPTFLAGS="]
+        for name, compiler_flags, optimization_flags in (
+            ("cflags", "CFLAGS", "COPTFLAGS"),
+            ("fflags", "FFLAGS", "FOPTFLAGS"),
+            ("cxxflags", "CXXFLAGS", "CXXOPTFLAGS"),
+        ):
+            flags = spec.compiler_flags[name]
+            if not flags:
+                continue
+            value = " ".join(flags)
+            optimization_only = all(re.fullmatch(r"-O(?:[0-9]+|fast|g|s|z)?", f) for f in flags)
+            if "~debug" in spec and optimization_only:
+                # Optimizing should keep PETSc's required compiler flags, including
+                # extended line length for the generated Fortran bindings.
+                options.append(f"{optimization_flags}={value}")
+            else:
+                options.append(f"{compiler_flags}={value}")
+                if "~debug" in spec:
+                    options.append(f"{optimization_flags}=")
         options.extend(self.mpi_dependent_options())
         options.extend(
             [
