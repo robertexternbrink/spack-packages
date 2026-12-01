@@ -34,10 +34,15 @@ class Qt5compat(QtPackage):
     version("6.7.3", sha256="959634d1a6a53f9a483882e81da87ec182ff44d7747a0cc771c786b0f2cf52e0")
     version("6.7.2", sha256="331a1e617952217868beeef7964828500388abeeb502ea3436f16eec816426c4")
 
+    variant("qml", default=False, description="Build the Qt5Compat.GraphicalEffects QML module")
+
     depends_on("c", type="build")
     depends_on("cxx", type="build")
 
     depends_on("qt-base")
+    depends_on("qt-base+gui", when="+qml")
+    depends_on("qt-declarative", when="+qml")
+    depends_on("qt-shadertools", when="+qml")
 
     for _v in QtBase.versions:
         v = str(_v)
