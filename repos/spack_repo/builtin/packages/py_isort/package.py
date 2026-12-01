@@ -15,6 +15,7 @@ class PyIsort(PythonPackage):
 
     license("MIT")
 
+    version("9.0.2", sha256="d2298980ce44350f11d9d24c8150eaef1883431ec203dddbb4e9b5c3ceb54c70")
     version("5.12.0", sha256="8bef7dde241278824a6d83f44a544709b065191b95b6e50894bdc722fcba0504")
     version("5.11.5", sha256="6be1f76a507cb2ecf16c7cf14a37e41609ca082330be4e3436a18ef74add55db")
     version("5.10.1", sha256="e8443a5e7a020e9d7f97f1d7d9cd17c88bcb3bc7e218bf9cf5095fe550be2951")
@@ -24,17 +25,27 @@ class PyIsort(PythonPackage):
     variant("colors", default=False, description="Install colorama for --color support")
 
     with default_args(type=("build", "run")):
+        depends_on("python@3.10:", when="@7:")
+        depends_on("python@3.9:", when="@6:")
         depends_on("python@3.8:", when="@5.12:")
         depends_on("python@3.7:", when="@5.11")
         # This needs to be @3.6 since for bootstrapping the current Spack interpreter is
         # identified by major.minor (and the new versioning identifies it as @=3.6)
         depends_on("python@3.6:3", when="@5.10")
         depends_on("python@3.6:3", when="@5.9")
+        depends_on("py-importlib-metadata@4.6.0:", when="@6.1:6 ^python@:3.9")
+        depends_on("py-mypy-extensions@1.1.0:", when="@9:")
 
     conflicts("python@3.6.0")
 
-    depends_on("py-poetry-core@1:", type="build")
-    depends_on("py-colorama@0.4.3:", when="+colors @5.12:", type=("build", "run"))
+    with default_args(type="build"):
+        depends_on("py-poetry-core@1:", when="@:5")
+        depends_on("py-hatchling", when="@6:")
+        depends_on("py-hatch-vcs", when="@6:")
+        depends_on("py-hatch-mypyc", when="@9:")
+
+    depends_on("py-colorama", when="+colors @6:", type=("build", "run"))
+    depends_on("py-colorama@0.4.3:", when="+colors @5.12:5", type=("build", "run"))
     depends_on("py-colorama@0.4.3:0.4", when="+colors @:5.11", type=("build", "run"))
 
     # https://github.com/PyCQA/isort/issues/2077
