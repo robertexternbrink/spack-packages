@@ -508,6 +508,10 @@ class Boost(Package):
     )
 
     def patch(self):
+        if self.spec.satisfies("@1.76: %oneapi"):
+            # B2 hardcodes the classic Intel Fortran driver in its Linux toolset.
+            filter_file('"ifort"', '"ifx"', "tools/build/src/tools/intel-linux.jam", string=True)
+
         # Disable SSSE3 and AVX2 when using the NVIDIA compiler
         if self.spec.satisfies("%nvhpc"):
             filter_file("dump_avx2", "", "libs/log/build/Jamfile.v2")
