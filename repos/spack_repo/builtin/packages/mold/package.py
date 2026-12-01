@@ -48,6 +48,14 @@ class Mold(CMakePackage):
     version("1.11.0", sha256="99318eced81b09a77e4c657011076cc8ec3d4b6867bd324b8677974545bc4d6f")
     version("1.7.1", sha256="fa2558664db79a1e20f09162578632fa856b3cde966fbcb23084c352b827dfa9")
 
+    # GCC 16 uses linker scripts starting with INPUT ( AS_NEEDED ( ... ) ).
+    # The parser fix was released in mold 2.41.0.
+    patch(
+        "https://github.com/rui314/mold/commit/e0a6f8e1d3881b0c9493cd33930959c60301fa81.patch?full_index=1",
+        sha256="e8ef7a1399bea3690bd7abd27bc923c81a57be300a3dab4590602c9a787b5251",
+        when="@2.38:2.40",
+    )
+
     depends_on("c", type="build")
     depends_on("cxx", type="build")
 
