@@ -1117,7 +1117,19 @@ class Llvm(CMakePackage, CudaPackage, LlvmDetection, CompilerPackage):
             ]
         )
 
-        cmake_args.append(define("LLVM_TARGETS_TO_BUILD", get_llvm_targets_to_build(spec)))
+        llvm_targets = get_llvm_targets_to_build(spec)
+        cmake_args.append(define("LLVM_TARGETS_TO_BUILD", llvm_targets))
+
+        # LLVM 22 builds the OpenMP device library as a target-specific runtime.
+        if spec.satisfies("@22: +libomptarget +offload openmp=runtime") and (
+            llvm_targets == "all" or "NVPTX" in llvm_targets
+        ):
+            cmake_args.extend(
+                [
+                    define("LLVM_RUNTIME_TARGETS", ["default", "nvptx64-nvidia-cuda"]),
+                    define("RUNTIMES_nvptx64-nvidia-cuda_LLVM_ENABLE_RUNTIMES", "openmp"),
+                ]
+            )
 
         cmake_args.append(from_variant("LIBOMP_TSAN_SUPPORT", "libomp_tsan"))
 
