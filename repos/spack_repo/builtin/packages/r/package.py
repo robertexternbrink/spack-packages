@@ -264,7 +264,11 @@ class R(AutotoolsPackage):
             with open(destination, "x", encoding="utf-8") as launcher:
                 launcher.write(
                     "#!/bin/sh\n"
-                    f'export R_LIBS={library}${{R_LIBS:+":$R_LIBS"}}\n'
+                    f"spack_view_r_lib={library}\n"
+                    'case "${R_LIBS-}" in\n'
+                    '    "$spack_view_r_lib"|"$spack_view_r_lib":*) ;;\n'
+                    '    *) export R_LIBS="$spack_view_r_lib${R_LIBS:+:$R_LIBS}" ;;\n'
+                    "esac\n"
                     f'exec {shlex.quote(source)} "$@"\n'
                 )
             os.chmod(destination, os.stat(source).st_mode & 0o777)
