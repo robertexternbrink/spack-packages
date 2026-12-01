@@ -5,7 +5,6 @@
 import glob
 import subprocess
 import sys
-import tempfile
 
 from spack_repo.builtin.build_systems.cuda import CudaPackage
 from spack_repo.builtin.build_systems.generic import Package
@@ -864,17 +863,8 @@ class PyTensorflow(Package, CudaPackage, ROCmPackage, PythonExtension):
         else:
             env.set("TF_CONFIGURE_IOS", "0")
 
-        # set tmpdir to a non-NFS filesystem
-        # (because bazel uses ~/.cache/bazel)
-        # TODO: This should be checked for non-nfsy filesystem, but the current
-        #       best idea for it is to check
-        #           subprocess.call([
-        #               'stat', '--file-system', '--format=%T', tmp_path
-        #       ])
-        #       to not be nfs. This is only valid for Linux and we'd like to
-        #       stay at least also OSX compatible
-        tmp_path = tempfile.mkdtemp(prefix="spack")
-        env.set("TEST_TMPDIR", tmp_path)
+        # Keep Bazel's output on the filesystem selected by config:build_stage.
+        env.set("TEST_TMPDIR", join_path(self.stage.path, "bazel"))
 
     def configure(self, spec, prefix):
         # NOTE: configure script is interactive. If you set the appropriate environment variables,
@@ -978,7 +968,6 @@ class PyTensorflow(Package, CudaPackage, ROCmPackage, PythonExtension):
             # Don't allow user or system .bazelrc to override build settings
             "--nohome_rc",
             "--nosystem_rc",
-            # Bazel does not work properly on NFS, switch to /tmp
             "--output_user_root=" + tmp_path,
             "build",
             # Spack logs don't handle colored output well
