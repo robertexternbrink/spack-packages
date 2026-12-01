@@ -321,6 +321,14 @@ class Amrex(CMakePackage, CudaPackage, ROCmPackage):
             when="@26.09: +cuda",
             msg="AMReX 26.09+ only supports compute capabilities >= 6.0",
         )
+    # The legacy CUDA selection drops compute capabilities 10.0 and higher.
+    for arch in CudaPackage.cuda_arch_values:
+        if int(arch.rstrip("af")) >= 100:
+            conflicts(
+                f"cuda_arch={arch}",
+                when="@:26.08 +cuda",
+                msg=f"CUDA architecture {arch} requires AMReX 26.09 or later",
+            )
     conflicts(
         "+rocm", when="@:20.11", msg="AMReX HIP support needs AMReX newer than version 20.11"
     )
