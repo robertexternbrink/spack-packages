@@ -906,6 +906,26 @@ class Cuda(Package):
         env.set("CUDA_HOME", self.prefix)
         env.set("NVHPC_CUDA_HOME", self.prefix)
 
+        # This directory is only searched by the linker. The versioned stub
+        # must not be added to RPATH or to the runtime environment.
+        if os.path.isfile(join_path(self._driver_stub_link_dir, "libcuda.so.1")):
+            env.append_flags("SPACK_LDFLAGS", f"-Wl,-rpath-link,{self._driver_stub_link_dir}")
+
+    @property
+    def _driver_stub_link_dir(self):
+        return self.prefix.libexec.spack.cuda_driver_stubs
+
+    @run_after("install", when="platform=linux")
+    def install_driver_stub_link(self):
+        # NVIDIA ships libcuda.so with a libcuda.so.1 SONAME. GNU ld needs
+        # that exact name to resolve transitive dependencies on driverless
+        # build hosts. Keep the alias out of the toolkit's regular stubs dir.
+        stub = join_path(self.prefix.lib64.stubs, "libcuda.so")
+        if os.path.isfile(stub):
+            directory = self._driver_stub_link_dir
+            mkdirp(directory)
+            symlink(os.path.relpath(stub, directory), join_path(directory, "libcuda.so.1"))
+
     @property
     def cmake_prefix_paths(self):
         cmake_prefix_paths = [self.prefix]
@@ -1009,7 +1029,7 @@ class Cuda(Package):
         return LibraryList(filtered_libs)
 
     # Avoid binding stub libraries by absolute path
-    non_bindable_shared_objects = ["stubs"]
+    non_bindable_shared_objects = ["stubs", "cuda_driver_stubs"]
 
     # contains precompiled binaries without rpaths
     unresolved_libraries = ["*"]
