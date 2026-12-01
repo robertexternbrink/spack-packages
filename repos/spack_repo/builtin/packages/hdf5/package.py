@@ -814,8 +814,16 @@ int main(int argc, char **argv) {{
             with open(prog, "w") as f:
                 f.write(source.format(fmt, arg_line1, arg_line2))
 
-            cc = Executable(os.environ["CC"])
-            cc(*(["-c", "check.c"] + spec["hdf5"].headers.cpp_flags.split()))
+            compiler_env = os.environ.copy()
+            if "CC" not in compiler_env:
+                # The standalone test context can omit build-only dependencies' hooks.
+                wrapper_env = EnvironmentModifications()
+                spec["compiler-wrapper"].package.setup_dependent_build_environment(
+                    wrapper_env, spec
+                )
+                wrapper_env.apply_modifications(compiler_env)
+            cc = Executable(compiler_env["CC"])
+            cc(*(["-c", "check.c"] + spec["hdf5"].headers.cpp_flags.split()), env=compiler_env)
             ld_flags = spec["hdf5"].libs.ld_flags.split()
             if spec.satisfies("~shared"):
                 # Static builds require explicit linking
@@ -823,7 +831,7 @@ int main(int argc, char **argv) {{
                 if spec.satisfies("+mpi"):
                     ld_flags += spec["mpi"].libs.ld_flags.split()
                 ld_flags += ["-lm"]
-            cc(*(["-o", "check", "check.o"] + ld_flags))
+            cc(*(["-o", "check", "check.o"] + ld_flags), env=compiler_env)
             try:
                 check = Executable("./check")
                 output = check(output=str)
@@ -873,6 +881,8 @@ int main(int argc, char **argv) {{
 
     def test_example(self):
         """copy, dump, and diff example hdf5 file"""
+        if self.spec.satisfies("~tools"):
+            raise SkipTest("HDF5 command-line tools were not built")
         test_data_dir = self.test_suite.current_test_data_dir
         with working_dir(test_data_dir, create=True):
             filename = "spack.h5"
