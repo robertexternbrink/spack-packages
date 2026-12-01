@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
 
+import os
 import re
 
 from spack_repo.builtin.build_systems.autotools import AutotoolsPackage
@@ -124,6 +125,7 @@ class Slurm(AutotoolsPackage):
     variant("cgroup", default=False, description="Enable cgroup plugin")
     variant("pam", default=False, description="Enable PAM support")
     variant("rsmi", default=False, description="Enable ROCm SMI support")
+    variant("seff", default=False, description="Install the seff efficiency reporting tool")
     variant(
         "multiple_slurmd",
         default=False,
@@ -167,6 +169,7 @@ class Slurm(AutotoolsPackage):
     depends_on("dbus", when="+cgroup")
     depends_on("linux-pam", when="+pam")
     depends_on("rocm-smi-lib", when="+rsmi")
+    depends_on("perl", when="+seff", type=("build", "run"))
 
     executables = ["^srun$", "^salloc$"]
 
@@ -237,3 +240,34 @@ class Slurm(AutotoolsPackage):
     def install(self, spec, prefix):
         make("install")
         make("-C", "contribs/pmi2", "install")
+
+        if spec.satisfies("+seff"):
+            perl = spec["perl"].prefix.bin.perl
+            perldir = prefix.lib.perl5
+            make(
+                "-C",
+                "contribs/perlapi",
+                f"perlpath={perl}",
+                f"_perlsitedir={perldir}",
+                "install",
+                parallel=False,
+            )
+            make("-C", "contribs/seff", f"_perldir={perldir}", "install")
+            filter_file(r"^#! */usr/bin/perl", f"#!{perl}", prefix.bin.seff)
+
+    def test_seff(self):
+        """Check that the seff entry point loads the Slurm Perl bindings."""
+        if self.spec.satisfies("+seff"):
+            seff = Executable(self.prefix.bin.seff)
+            # Loading the Perl bindings initializes libslurm, even for -h.
+            slurm_conf = os.path.abspath("slurm.conf")
+            with open(slurm_conf, "w", encoding="utf-8") as config:
+                config.write(
+                    "ClusterName=spack-test\n"
+                    "SlurmctldHost=localhost(127.0.0.1)\n"
+                    "NodeName=localhost CPUs=1\n"
+                    "PartitionName=test Nodes=localhost Default=YES State=UP\n"
+                )
+            seff.add_default_env("SLURM_CONF", slurm_conf)
+            output = seff("-h", output=str, error=str, ignore_errors=(1,))
+            assert "Usage: seff" in output
