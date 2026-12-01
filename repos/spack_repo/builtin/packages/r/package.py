@@ -4,6 +4,7 @@
 
 import os
 import re
+import shlex
 
 from spack_repo.builtin.build_systems.autotools import AutotoolsPackage
 
@@ -242,6 +243,33 @@ class R(AutotoolsPackage):
     @property
     def r_lib_dir(self):
         return join_path("rlib", "R", "library")
+
+    def add_files_to_view(self, view, merge_map, skip_if_exists=True):
+        # A copy view already relocates the R launchers to use the copied library.
+        if view.link_type in ("copy", "relocate"):
+            super().add_files_to_view(view, merge_map, skip_if_exists=skip_if_exists)
+            return
+
+        # Linked launchers locate R_HOME in the store, so prepend the view's
+        # library without changing the store installation or the user's paths.
+        projection = view.get_projection_for_spec(self.spec)
+        library = shlex.quote(os.path.abspath(join_path(projection, self.r_lib_dir)))
+        links = merge_map.copy()
+        for name in ("R", "Rscript"):
+            source = join_path(self.prefix.bin, name)
+            destination = links.pop(source, None)
+            if destination is None or (skip_if_exists and os.path.lexists(destination)):
+                continue
+
+            with open(destination, "x", encoding="utf-8") as launcher:
+                launcher.write(
+                    "#!/bin/sh\n"
+                    f'export R_LIBS={library}${{R_LIBS:+":$R_LIBS"}}\n'
+                    f'exec {shlex.quote(source)} "$@"\n'
+                )
+            os.chmod(destination, os.stat(source).st_mode & 0o777)
+
+        super().add_files_to_view(view, links, skip_if_exists=skip_if_exists)
 
     def setup_dependent_build_environment(
         self, env: EnvironmentModifications, dependent_spec: Spec
