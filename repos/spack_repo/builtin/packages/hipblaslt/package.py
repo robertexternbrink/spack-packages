@@ -371,7 +371,8 @@ class Hipblaslt(ROCmLibrary, CMakePackage):
                 args.append(self.define_from_variant("GPU_TARGETS", "amdgpu_target"))
             else:
                 args.append(self.define_from_variant("AMDGPU_TARGETS", "amdgpu_target"))
-        if self.run_tests:
+        # Starting with ROCm 7.2, llvm-amdgpu supplies the OpenMP runtime.
+        if self.run_tests and self.spec.satisfies("@:7.1"):
             args.append(
                 self.define("ROCM_OPENMP_EXTRAS_DIR", self.spec["rocm-openmp-extras"].prefix)
             )
