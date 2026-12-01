@@ -355,6 +355,7 @@ class Openfoam(Package):
     version("1706", sha256="7779048bb53798d9a5bd2b2be0bf302c5fd3dff98e29249d6e0ef7eeb83db79a")
     version("1612", sha256="2909c43506a68e1f23efd0ca6186a6948ae0fc8fe1e39c78cc23ef0d69f3569d")
 
+    variant("debug", default=False, description="Build with debug symbols and FULLDEBUG checks")
     variant("int64", default=False, description="With 64-bit labels")
     variant("knl", default=False, description="Use KNL compiler settings")
     variant("kahip", default=False, description="With kahip decomposition")
@@ -832,7 +833,7 @@ class Openfoam(Package):
         Only build if the compiler is known to be supported.
         """
         self.foam_arch.has_rule(self.stage.source_path)
-        self.foam_arch.create_rules(self.stage.source_path, self)
+        self.foam_arch.create_rules(self.stage.source_path, self, debug="+debug" in spec)
 
         args = ["-silent"]
         if self.parallel:  # Build in parallel? - pass as an argument
@@ -1100,8 +1101,7 @@ class OpenfoamArch:
 
     def _rule_add_rpath(self, rpath, src, dst):
         """Create {c,c++}-spack rules in the specified project directory.
-        The compiler rules are based on the respective {cflags,cxxflags}-Opt or
-        {c,c++}Opt rules with additional rpath information for the OpenFOAM libraries.
+        The compiler rules add rpath information to the corresponding OpenFOAM rules.
 
         The '-spack' rules channel spack information into OpenFOAM wmake
         rules with minimal modification to OpenFOAM.
@@ -1129,11 +1129,11 @@ class OpenfoamArch:
                         outfile.write("\n")
         return ok
 
-    def create_rules(self, projdir, foam_pkg):
+    def create_rules(self, projdir, foam_pkg, *, debug=False):
         """Create {c,c++}-spack and mplib{USERMPI} rules in the
         specified project directory.
-        Uses General/common/{c,c++}Opt or arch-specific {c,c++}Opt rules,
-        but with additional rpath information for the OpenFOAM libraries.
+        Uses OpenFOAM optimization or debug rules with additional rpath
+        information for the OpenFOAM libraries.
 
         The '-spack' rules channel spack information into OpenFOAM wmake
         rules with minimal modification to OpenFOAM.
@@ -1152,12 +1152,11 @@ class OpenfoamArch:
         rule_dir = self._rule_directory(projdir)
         comm_dir = self._rule_directory(projdir, False, True)
 
-        # Compiler: copy existing {c,c++}Opt or General/common/{c,c++}Opt
-        # and modify '*DBUG' value to include rpath
-
+        # Copy compiler or common rules, adding the rpath to their '*DBUG' value.
+        option = "Debug" if debug else "Opt"
         for lang in ["c", "c++"]:
-            gen = join_path(comm_dir, "{0}Opt".format(lang))
-            src = join_path(rule_dir, "{0}Opt".format(lang))
+            gen = join_path(comm_dir, f"{lang}{option}")
+            src = join_path(rule_dir, f"{lang}{option}")
             dst = join_path(rule_dir, "{0}{1}".format(lang, self.compile_option))
 
             if not self._rule_add_rpath(rpath, src, dst):
