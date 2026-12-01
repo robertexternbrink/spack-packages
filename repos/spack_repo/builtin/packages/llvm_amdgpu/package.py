@@ -549,8 +549,8 @@ class LlvmAmdgpu(ROCmLibrary, CMakePackage, LlvmDetection, CompilerPackage):
     compiler_version_regex = r"roc-(\d+[._]\d+[._]\d+)"
     installed_dir_regex = r"InstalledDir:\s*(.+)"
     # ROCm 7.13 and later no longer report roc-<version> in --version output.
-    # Fall back to /opt/rocm-<ver>/ or /opt/rocm/core-<ver>/
-    path_version_regex = r"/opt/rocm(?:/core)?-(\d+\.\d+(?:\.\d+)?)"
+    # Fall back to a versioned vendor or Spack installation directory.
+    path_version_regex = r"/(?:opt/rocm(?:/core)?-|llvm-amdgpu-)(\d+(?:\.\d+){1,2})(?=[-/]|$)"
 
     @classmethod
     def runtime_constraints(cls, *, spec, pkg):
@@ -584,10 +584,10 @@ class LlvmAmdgpu(ROCmLibrary, CMakePackage, LlvmDetection, CompilerPackage):
 
     @classmethod
     def determine_version_from_path(cls, path):
-        """Extract the ROCm version from /opt/rocm-<ver> or /opt/rocm/core-<ver>."""
-        match = re.search(cls.path_version_regex, path)
-        if match:
-            parts = match.group(1).split(".")
+        """Extract the ROCm version from the compiler's installation path."""
+        versions = re.findall(cls.path_version_regex, path)
+        if versions:
+            parts = versions[-1].split(".")
             while len(parts) < 3:
                 parts.append("0")
             return ".".join(parts)

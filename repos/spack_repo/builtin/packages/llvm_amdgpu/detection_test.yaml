@@ -131,3 +131,22 @@ paths:
       echo "InstalledDir: /opt/rocm-5.7.1/llvm/bin"
   platforms: [linux]
   results: []
+
+- layout: # A new ROCm compiler installed by Spack and imported from another store.
+  - executables:
+    - "linux-x86_64/llvm-amdgpu-10.1.0-hash/bin/amdclang"
+    - "linux-x86_64/llvm-amdgpu-10.1.0-hash/bin/amdclang++"
+    - "linux-x86_64/llvm-amdgpu-10.1.0-hash/bin/amdflang"
+    script: |
+      echo "AMD clang version 23.0.0git"
+      echo "Target: x86_64-unknown-linux-gnu"
+      echo "Thread model: posix"
+      echo "InstalledDir: $(dirname "$0")"
+  platforms: [linux]
+  results:
+  - spec: llvm-amdgpu@10.1.0
+    extra_attributes:
+      compilers:
+        c: ".*/llvm-amdgpu-10[.]1[.]0-hash/bin/amdclang$"
+        cxx: ".*/llvm-amdgpu-10[.]1[.]0-hash/bin/amdclang[+][+]$"
+        fortran: ".*/llvm-amdgpu-10[.]1[.]0-hash/bin/amdflang$"
