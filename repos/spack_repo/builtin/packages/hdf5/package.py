@@ -357,8 +357,7 @@ class Hdf5(CMakePackage):
                 "testpar/CMakeTests.cmake",
             )
 
-    # The parallel compiler wrappers (i.e. h5pcc, h5pfc, etc.) reference MPI
-    # compiler wrappers and do not need to be changed.
+    # Parallel wrappers are handled separately to keep their MPI compiler drivers.
     # These do not exist on Windows.
     # Enable only for supported target platforms.
 
@@ -681,6 +680,18 @@ class Hdf5(CMakePackage):
                 # No try/except here, fix the condition above instead:
                 symlink("h5fc", "h5pfc")
 
+        if self.spec.satisfies("@2.1: +mpi") and "msmpi" not in self.spec:
+            mpi = self.spec["mpi"]
+            wrappers = [("h5pcc", spack_cc, mpi.mpicc)]
+            if self.spec.satisfies("+cxx"):
+                wrappers.append(("h5pc++", spack_cxx, mpi.mpicxx))
+            if self.spec.satisfies("+fortran"):
+                wrappers.append(("h5pfc", spack_fc, mpi.mpifc))
+            with working_dir(self.prefix.bin):
+                for wrapper, compiler, mpi_compiler in wrappers:
+                    if os.path.isfile(wrapper):
+                        filter_file(compiler, mpi_compiler, wrapper, string=True, backup=False)
+
     @run_after("install")
     def fix_package_config(self):
         # We need to fix the pkg-config files, which are also used by the
@@ -739,7 +750,7 @@ class Hdf5(CMakePackage):
                 # component unless it uses h5hlcc so we symlink h5cc to h5hlcc etc
                 symlink_files = {"h5cc": "h5hlcc", "h5c++": "h5hlc++"}
                 for old, new in symlink_files.items():
-                    if os.path.isfile(old):
+                    if os.path.isfile(old) and os.path.isfile(new):
                         os.remove(old)
                         symlink(new, old)
 
