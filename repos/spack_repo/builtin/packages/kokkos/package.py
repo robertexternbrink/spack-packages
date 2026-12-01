@@ -241,8 +241,8 @@ class Kokkos(CMakePackage, CudaPackage, ROCmPackage):
     cuda_arches = spack_cuda_arch_map.values()
     conflicts("+cuda", when="cuda_arch=none")
 
-    # Kokkos support only one cuda_arch at a time
-    for cond in ("+cuda", "+openacc"):
+    # Kokkos supports one CUDA architecture from its own CMake architecture list.
+    for backend in ("+cuda", "+openacc"):
         variant(
             "cuda_arch",
             description="CUDA architecture",
@@ -250,8 +250,20 @@ class Kokkos(CMakePackage, CudaPackage, ROCmPackage):
             default="none",
             multi=False,
             sticky=True,
-            when=cond,
+            when=backend,
         )
+    # Keep the CUDA build system's version dependency rules valid while rejecting
+    # architectures without a Kokkos CMake option during concretization.
+    for arch in CudaPackage.cuda_arch_values:
+        if arch not in spack_cuda_arch_map:
+            conflicts(f"cuda_arch={arch}", msg=f"Kokkos does not support CUDA architecture {arch}")
+    for arch, (_, condition) in spack_cuda_arch_map.items():
+        if condition:
+            requires(
+                condition,
+                when=f"cuda_arch={arch}",
+                msg=f"CUDA architecture {arch} requires Kokkos {condition}",
+            )
 
     # Since Kokkos supports only one amdgpu_target at a time, the multi-value property is disabled.
     variant(
@@ -481,6 +493,8 @@ class Kokkos(CMakePackage, CudaPackage, ROCmPackage):
         if spec.satisfies("+cuda") or spec.satisfies("+openacc"):
             cuda_arch = spec.variants["cuda_arch"].value
             if cuda_arch != "none":
+                if cuda_arch not in self.spack_cuda_arch_map:
+                    raise SpackError(f"Unsupported CUDA arch: {cuda_arch}")
                 kokkos_arch_name, cond = self.spack_cuda_arch_map[cuda_arch]
 
                 if cond and not self.spec.satisfies(cond):
