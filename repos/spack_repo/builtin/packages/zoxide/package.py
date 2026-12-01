@@ -29,3 +29,14 @@ class Zoxide(CargoPackage):
 
     depends_on("rust@1.85:", type="build", when="@0.9.8:")
     depends_on("rust@1.74.1:", type="build", when="@0.9.4:")
+
+    @run_after("install")
+    def install_completions(self):
+        completions = join_path(self.stage.source_path, "contrib", "completions")
+        for filename, destination in (
+            ("zoxide.bash", bash_completion_path(self.prefix) / "zoxide"),
+            ("zoxide.fish", fish_completion_path(self.prefix) / "zoxide.fish"),
+            ("_zoxide", zsh_completion_path(self.prefix) / "_zoxide"),
+        ):
+            mkdirp(destination.parent)
+            install(join_path(completions, filename), destination)

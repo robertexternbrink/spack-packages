@@ -27,3 +27,18 @@ class Bat(CargoPackage):
     depends_on("rust@1.74:", type="build", when="@0.25:")
     depends_on("rust@1.70:", type="build", when="@0.24:")
     depends_on("rust@1.64:", type="build", when="@0.23:")
+
+    def setup_build_environment(self, env):
+        if self.spec.satisfies("@0.24:"):
+            env.set("BAT_ASSETS_GEN_DIR", join_path(self.stage.source_path, "spack-assets"))
+
+    @run_after("install", when="@0.24:")
+    def install_completions(self):
+        completions = join_path(self.stage.source_path, "spack-assets", "assets", "completions")
+        for shell, destination in (
+            ("bash", bash_completion_path(self.prefix) / "bat"),
+            ("fish", fish_completion_path(self.prefix) / "bat.fish"),
+            ("zsh", zsh_completion_path(self.prefix) / "_bat"),
+        ):
+            mkdirp(destination.parent)
+            install(join_path(completions, f"bat.{shell}"), destination)
