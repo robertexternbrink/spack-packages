@@ -239,6 +239,18 @@ class Silo(autotools.AutotoolsPackage, cmake.CMakePackage):
                 flags.append("-Wno-implicit-function-declaration")
         return (flags, None, None)
 
+    @property
+    def libs(self):
+        name = "siloh5" if self.spec.satisfies("+hdf5") else "silo"
+        if not self.spec.satisfies("platform=windows"):
+            name = "lib" + name
+        libraries = find_libraries(
+            name, root=self.prefix, shared="+shared" in self.spec, recursive=True, runtime=False
+        )
+        if not libraries:
+            raise NoLibrariesError(f"No {name} libraries found under {self.prefix}")
+        return libraries
+
 
 class AutotoolsBuilder(autotools.AutotoolsBuilder):
     @when("@:4.11.1 %clang@9:")
@@ -327,11 +339,6 @@ class AutotoolsBuilder(autotools.AutotoolsBuilder):
             )
 
         return config_args
-
-    @property
-    def libs(self):
-        shared = "+shared" in self.spec
-        return find_libraries("libsilo*", root=self.prefix, shared=shared, recursive=True)
 
 
 class CMakeBuilder(cmake.CMakeBuilder):
