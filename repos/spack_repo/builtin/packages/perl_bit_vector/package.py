@@ -11,12 +11,18 @@ class PerlBitVector(PerlPackage):
     """Efficient bit vector, set of integers and "big int" math library"""
 
     homepage = "https://metacpan.org/dist/Bit-Vector/view/Vector.pod"
-    url = "http://search.cpan.org/CPAN/authors/id/S/ST/STBEY/Bit-Vector-7.4.tar.gz"
+    url = "https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Bit-Vector-7.5.tar.gz"
 
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
+    version("7.5", sha256="23979226b47db204b80eb3358fa49bd27322a239dc109b51bcdebb91548e818e")
     version("7.4", sha256="3c6daa671fecfbc35f92a9385b563d65f50dfc6bdc8b4805f9ef46c0d035a926")
 
     depends_on("c", type="build")  # generated
 
     depends_on("perl-carp-clan", type=("build", "run"))
+
+    def url_for_version(self, version):
+        if version < Version("7.5"):
+            return f"https://cpan.metacpan.org/authors/id/S/ST/STBEY/Bit-Vector-{version}.tar.gz"
+        return super().url_for_version(version)
