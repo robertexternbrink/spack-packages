@@ -11,9 +11,17 @@ class PerlExtutilsDepends(PerlPackage):
     """Easily build XS extensions that depend on XS extensions"""
 
     homepage = "https://metacpan.org/pod/ExtUtils::Depends"
-    url = "http://search.cpan.org/CPAN/authors/id/X/XA/XAOC/ExtUtils-Depends-0.405.tar.gz"
+    url = "https://cpan.metacpan.org/authors/id/E/ET/ETJ/ExtUtils-Depends-0.8002.tar.gz"
 
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
+    version("0.8002", sha256="02b9a46450050ce19b325b23e46bb4ec644229d7f2d95044f67a86d8efacdc29")
     version("0.8001", sha256="673c4387e7896c1a216099c1fbb3faaa7763d7f5f95a1a56a60a2a2906c131c5")
     version("0.405", sha256="8ad6401ad7559b03ceda1fe4b191c95f417bdec7c542a984761a4656715a8a2c")
+
+    def url_for_version(self, version):
+        if version < Version("0.8002"):
+            return (
+                f"https://cpan.metacpan.org/authors/id/X/XA/XAOC/ExtUtils-Depends-{version}.tar.gz"
+            )
+        return super().url_for_version(version)
