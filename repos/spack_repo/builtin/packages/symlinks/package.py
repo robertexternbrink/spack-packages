@@ -10,18 +10,27 @@ from spack.package import *
 class Symlinks(MakefilePackage):
     """Scan or change symbolic links."""
 
-    homepage = "https://ibiblio.org/pub/Linux/utils/file"
+    homepage = "https://github.com/brandt/symlinks"
     url = "https://ibiblio.org/pub/Linux/utils/file/symlinks-1.4.tar.gz"
 
+    license("MIT", when="@1.4.3:")
+
+    version("1.4.3", sha256="27105b2898f28fd53d52cb6fa77da1c1f3b38e6a0fc2a66bf8a25cd546cb30b2")
     version("1.4", sha256="b0bb689dd0a2c46d9a7dd111b053707aba7b9cf29c4f0bad32984b14bdbe0399")
 
     depends_on("c", type="build")  # generated
 
-    def edit(self, spec, prefix):
-        filter_file("/usr/local", prefix, "Makefile", string=True)
-        filter_file("-o root -g root", "", "Makefile")
+    def url_for_version(self, version):
+        if version >= Version("1.4.2"):
+            return f"https://github.com/brandt/symlinks/archive/refs/tags/v{version}.tar.gz"
+        return super().url_for_version(version)
+
+    @property
+    def build_targets(self):
+        return [f"CC={spack_cc}"]
 
     def install(self, spec, prefix):
         mkdirp(prefix.bin)
         mkdirp(prefix.man.man8)
-        make("install")
+        install("symlinks", prefix.bin)
+        install("symlinks.8", prefix.man.man8)
