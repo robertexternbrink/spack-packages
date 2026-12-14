@@ -11,10 +11,11 @@ class PyLazyObjectProxy(PythonPackage):
     """A fast and thorough lazy object proxy."""
 
     homepage = "https://github.com/ionelmc/python-lazy-object-proxy"
-    pypi = "lazy-object-proxy/lazy-object-proxy-1.3.1.tar.gz"
+    pypi = "lazy-object-proxy/lazy_object_proxy-1.13.1.tar.gz"
 
     license("BSD-2-Clause")
 
+    version("1.13.1", sha256="e92e2ab8b239fba9aea66daed97ac2c0c6eeba237329032f1320c0cc2ad12714")
     version("1.7.1", sha256="d609c75b986def706743cdebe5e47553f4a5a1da9c5ff66d76013ef396b5a8a4")
     version("1.7.0", sha256="2185392631e9d1733749d06ee5210438908d46cc04666a0eba5679d885754894")
     version("1.6.0", sha256="489000d368377571c6f982fba6497f2aa13c6d1facc40660963da62f5c379726")
@@ -31,3 +32,11 @@ class PyLazyObjectProxy(PythonPackage):
     depends_on("py-setuptools-scm@3.3.1:5", type="build", when="@1.6.0:1.6")
     depends_on("py-setuptools", type="build")
     depends_on("py-setuptools@30.3.0:", type="build", when="@1.6.0:")
+    depends_on("python@3.11:", type=("build", "run"), when="@1.13:")
+    depends_on("py-setuptools-scm@8:", type="build", when="@1.10:")
+    depends_on("py-setuptools@80:", type="build", when="@1.12:")
+
+    def url_for_version(self, version):
+        if version < Version("1.11.0"):
+            return f"https://files.pythonhosted.org/packages/source/l/lazy-object-proxy/lazy-object-proxy-{version}.tar.gz"
+        return super().url_for_version(version)
