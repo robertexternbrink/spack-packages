@@ -20,13 +20,27 @@ class OsspUuid(AutotoolsPackage):
 
     license("MIT")
 
+    version("1.6.6", sha256="f807d37d2bf8c668275ac300d7b22f273339edc67887b411f0f55a824fbe8f08")
     version("1.6.2", sha256="11a615225baa5f8bb686824423f50e4427acd3f70d394765bdff32801f0fd5b0")
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
+    with when("@1.6.6:"):
+        depends_on("autoconf@2.71:", type="build")
+        depends_on("automake", type="build")
+        depends_on("libtool", type="build")
+        depends_on("m4", type="build")
+        depends_on("pkgconfig", type="build")
+        depends_on("libmd")
+
     if sys.platform not in ["darwin", "win32"]:
         provides("uuid")
+
+    def url_for_version(self, version):
+        if version >= Version("1.6.3"):
+            return f"https://git.sr.ht/~nabijaczleweli/ossp-uuid/archive/UUID_{version.underscored}.tar.gz"
+        return super().url_for_version(version)
 
     @property
     def libs(self):
