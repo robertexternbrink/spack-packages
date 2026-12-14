@@ -18,14 +18,30 @@ class Mxml(AutotoolsPackage):
 
     license("Apache-2.0")
 
-    version("2.10", sha256="267ff58b64ddc767170d71dab0c729c06f45e1df9a9b6f75180b564f09767891")
-    version("2.9", sha256="cded54653c584b24c4a78a7fa1b3b4377d49ac4f451ddf170ebbc8161d85ff92")
-    version("2.8", sha256="0c9369f91a718d82e32cb007c0bd41b6642822c9a0ffe1d10eccbdea9a3011d5")
+    version("4.0.7", sha256="5e2204b7271327e618ab181cf036d4d72dcc393201933060cd34d73d486ee5cc")
+    version(
+        "2.10",
+        sha256="267ff58b64ddc767170d71dab0c729c06f45e1df9a9b6f75180b564f09767891",
+        deprecated=True,
+    )
+    # CVE-2016-4570 and CVE-2016-4571.
+    version(
+        "2.9",
+        sha256="cded54653c584b24c4a78a7fa1b3b4377d49ac4f451ddf170ebbc8161d85ff92",
+        deprecated=True,
+    )
+    version(
+        "2.8",
+        sha256="0c9369f91a718d82e32cb007c0bd41b6642822c9a0ffe1d10eccbdea9a3011d5",
+        deprecated=True,
+    )
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
     def url_for_version(self, version):
+        if version >= Version("2.11"):
+            return f"https://github.com/michaelrsweet/mxml/releases/download/v{version}/mxml-{version}.tar.gz"
         if version <= Version("2.7"):
             return "https://github.com/michaelrsweet/mxml/archive/release-{0}.tar.gz".format(
                 version
@@ -37,7 +53,7 @@ class Mxml(AutotoolsPackage):
 
     def configure_args(self):
         return [
-            # ADIOS build with -fPIC, so we need it too (avoid linkage issue)
+            # Use PIC so the static library can be linked into shared libraries.
             "CFLAGS={0}".format(self.compiler.cc_pic_flag),
             # Default is non-shared, but avoid any future surprises
             "--disable-shared",
