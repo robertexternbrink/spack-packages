@@ -12,9 +12,14 @@ class XcbUtilXrm(AutotoolsPackage):
     for the X resource manager."""
 
     homepage = "https://github.com/Airblader/xcb-util-xrm"
+    url = (
+        "https://github.com/Airblader/xcb-util-xrm/releases/download/v1.3/xcb-util-xrm-1.3.tar.gz"
+    )
     git = "https://github.com/Airblader/xcb-util-xrm.git"
 
     license("MIT")
+
+    version("1.3", sha256="0129f74c327ae65e2f4ad4002f300b4f02c9aff78c00997f1f1c5a430f922f34")
 
     # This GitHub project includes some git submodules, which must be fetched
     # in order to build it.
@@ -29,3 +34,5 @@ class XcbUtilXrm(AutotoolsPackage):
     depends_on("pkgconfig", type="build")
 
     depends_on("libxcb@1.4:")
+    depends_on("libx11")
+    depends_on("xcb-util")
