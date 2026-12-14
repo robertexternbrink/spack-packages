@@ -16,10 +16,11 @@ class Scala(Package):
     """
 
     homepage = "https://www.scala-lang.org/"
-    url = "https://downloads.lightbend.com/scala/2.12.1/scala-2.12.1.tgz"
+    url = "https://github.com/scala/scala/releases/download/v2.13.14/scala-2.13.14.tgz"
 
     license("Apache-2.0")
 
+    version("3.10.1", sha256="02bffb7cb800138fc78f54a42fa802feac50918d2202f58d4cd781abf6e953c9")
     version("2.13.14", sha256="5af0637545f674686697f1ac7c9046bda6db638b07e23d6cf8932fc56bdb84c1")
     version("2.13.10", sha256="b01461599cd0786042c64b533790f45e51babb91c52dc465d846838e97019cc4")
     version("2.13.1", sha256="6918ccc494e34810a7254ad2c4e6f0e1183784c22e7b4801b7dbc8d1994a04db")
@@ -33,9 +34,19 @@ class Scala(Package):
     version("2.11.11", sha256="12037ca64c68468e717e950f47fc77d5ceae5e74e3bdca56f6d02fd5bfd6900b")
     version("2.10.6", sha256="54adf583dae6734d66328cafa26d9fa03b8c4cf607e27b9f3915f96e9bcd2d67")
 
-    depends_on("java")
+    depends_on("java", type=("build", "link", "run"))
+    depends_on("java@17:", when="@3.8:", type=("build", "link", "run"))
+
+    def url_for_version(self, version):
+        if version >= Version("3"):
+            return f"https://github.com/scala/scala3/releases/download/{version}/scala3-{version}.tar.gz"
+        return super().url_for_version(version)
 
     def install(self, spec, prefix):
+        if spec.satisfies("@3:"):
+            install_tree(".", prefix)
+            return
+
         def install_dir(dirname):
             install_tree(dirname, join_path(prefix, dirname))
 
