@@ -23,6 +23,9 @@ class Gnuconfig(Package):
 
     version("master", branch="master")
     version(
+        "2026-05-17", sha256="f4faf07f9a907a0e573d9de0da4e261e76c5501aff862fad566ba7d27f5b17ba"
+    )
+    version(
         "2025-07-10", sha256="7f7425886afe47aa574793f580a67a2d1a49db7c43822bcb72001e8b9797b19d"
     )
     version(
@@ -34,6 +37,11 @@ class Gnuconfig(Package):
     version(
         "2021-08-14", sha256="69b6d2868e70167ba1bdb9030b49beeb20f00b37e30825e83fd04291d96bc5f7"
     )
+
+    def url_for_version(self, version):
+        if version >= Version("2026-05-17"):
+            return f"https://distfiles.gentoo.org/pub/proj/base-system/gnuconfig/gnuconfig-{version.joined}.tar.xz"
+        return super().url_for_version(version)
 
     def install(self, spec, prefix):
         with working_dir(self.stage.source_path):
