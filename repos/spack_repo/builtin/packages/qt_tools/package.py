@@ -19,6 +19,7 @@ class QtTools(QtPackage):
 
     license("BSD-3-Clause")
 
+    version("6.12.1", sha256="0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640")
     # src/assistant/qlitehtml is a submodule that is not in the git archive
     version("6.11.2", commit="8026c0462f19e9549501718152523ea223a19fd3", submodules=True)
     version("6.11.1", commit="947c5f152f4abc06f9e135b411c06a6fbe608aed", submodules=True)
@@ -73,6 +74,9 @@ class QtTools(QtPackage):
     for _v in QtBase.versions:
         v = str(_v)
         depends_on("qt-base@" + v, when="@" + v)
+
+    def url_for_version(self, version):
+        return f"https://download.qt.io/official_releases/qt/{version.up_to(2)}/{version}/submodules/qttools-everywhere-src-{version}.tar.xz"
 
     def cmake_args(self):
         return super().cmake_args() + [
