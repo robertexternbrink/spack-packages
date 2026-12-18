@@ -15,6 +15,8 @@ class PyTyper(PythonPackage):
 
     license("MIT", checked_by="lgarrison")
 
+    version("0.29.5", sha256="10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68")
+    version("0.29.4", sha256="e28fb5e6b0c64359149bd670a79d3b3bd201136613ea94c85ef84c6c86e17ce6")
     version("0.27.3", sha256="d0396f770a560ab1b0a8504e13b5f254b728cedb05c61cf0359e944e50ce8901")
     version("0.20.1", sha256="68585eb1b01203689c4199bc440d6be616f0851e9f0eb41e4a778845c5a0fd5b")
     version("0.15.1", sha256="a0588c0a7fa68a1978a069818657778f86abe6ff5ea6abf472f940a08bfe4f0a")
@@ -32,11 +34,13 @@ class PyTyper(PythonPackage):
     # dependencies and versions differ between pypi and git repo
     # taken the onces from pypi
     with default_args(type=("build", "run")):
+        depends_on("python@3.11:", when="@0.29.2:")
         depends_on("python@3.10:", when="@0.24:")
         depends_on("python@3.8:", when="@0.19.1:")
         depends_on("python@3.7:", when="@0.11:")
         depends_on("python@3.6:")
 
+        depends_on("py-pydantic@2.5.3:", when="@0.29:")
         depends_on("py-shellingham@1.3:", when="@0.12.1:")
         depends_on("py-rich@13.8:", when="@0.25:")
         depends_on("py-rich@10.11:", when="@0.12.1:")
