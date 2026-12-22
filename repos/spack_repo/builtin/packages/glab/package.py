@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
+from tempfile import TemporaryDirectory
+
 from spack_repo.builtin.build_systems.go import GoPackage
 
 from spack.package import *
@@ -17,6 +19,11 @@ class Glab(GoPackage):
 
     license("MIT")
 
+    version(
+        "1.141.0",
+        sha256="08b91792d973eeda566a2baea307f7616669f6e59164a90ec587b02ae7e2b0d1",
+        url="https://gitlab.com/gitlab-org/cli/-/releases/v1.141.0/downloads/glab_1.141.0_source.tar.gz",
+    )
     version("1.109.0", sha256="9b2f2f2249ee64eba87393311ee943a73e194ad34bd63d293e8040e13c7c09e4")
     version("1.92.1", sha256="5c45ee23929932249e6bf04c117a2257511db5459227bf24c6748ac063308160")
     version("1.61.0", sha256="dde7aa48adfa79c88fd76e362ebf16ebf1901b9aaed0c76b3eae0bf874709483")
@@ -45,23 +52,24 @@ class Glab(GoPackage):
     version("1.20.0", sha256="6beb0186fa50d0dea3b05fcfe6e4bc1f9be0c07aa5fa15b37ca2047b16980412")
 
     with default_args(type="build"):
-        depends_on("go@1.26.5:", when="@1.109.0:")
-        depends_on("go@1.26.1:", when="@1.92.1:")
-        depends_on("go@1.24.4:", when="@1.60.1:")
-        depends_on("go@1.24.3:", when="@1.58:")
-        depends_on("go@1.24.2:", when="@1.56:")
-        depends_on("go@1.24.1:", when="@1.54:")
-        depends_on("go@1.23.4:", when="@1.52:")
-        depends_on("go@1.23.2:", when="@1.48:")
-        depends_on("go@1.23.0:", when="@1.46:")
-        depends_on("go@1.22.5:", when="@1.44:")
-        depends_on("go@1.22.4:", when="@1.42:")
-        depends_on("go@1.22.3:", when="@1.41:")
-        depends_on("go@1.21.0:", when="@1.37:")
-        depends_on("go@1.19.0:", when="@1.35:")
-        depends_on("go@1.18.0:", when="@1.23:")
-        depends_on("go@1.17.0:", when="@1.22:")
         depends_on("go@1.13.0:")
+        depends_on("go@1.17.0:", when="@1.22:")
+        depends_on("go@1.18.0:", when="@1.23:")
+        depends_on("go@1.19.0:", when="@1.35:")
+        depends_on("go@1.21.0:", when="@1.37:")
+        depends_on("go@1.22.3:", when="@1.41:")
+        depends_on("go@1.22.4:", when="@1.42:")
+        depends_on("go@1.22.5:", when="@1.44:")
+        depends_on("go@1.23.0:", when="@1.46:")
+        depends_on("go@1.23.2:", when="@1.48:")
+        depends_on("go@1.23.4:", when="@1.52:")
+        depends_on("go@1.24.1:", when="@1.54:")
+        depends_on("go@1.24.2:", when="@1.56:")
+        depends_on("go@1.24.3:", when="@1.58:")
+        depends_on("go@1.24.4:", when="@1.60.1:")
+        depends_on("go@1.26.1:", when="@1.92.1:")
+        depends_on("go@1.26.5:", when="@1.109.0:")
+        depends_on("go@1.27.0:", when="@1.116:")
 
     build_directory = "cmd/glab"
 
@@ -75,14 +83,18 @@ class Glab(GoPackage):
     def install_completions(self):
         glab = Executable(self.prefix.bin.glab)
 
-        mkdirp(bash_completion_path(self.prefix))
-        with open(bash_completion_path(self.prefix) / "glab", "w") as file:
-            glab("completion", "-s", "bash", output=file)
+        # Completion generation initializes the global configuration directory.
+        with TemporaryDirectory(prefix="glab-config-", dir=self.stage.path) as config_dir:
+            glab.add_default_env("GLAB_CONFIG_DIR", config_dir)
 
-        mkdirp(fish_completion_path(self.prefix))
-        with open(fish_completion_path(self.prefix) / "glab.fish", "w") as file:
-            glab("completion", "-s", "fish", output=file)
+            mkdirp(bash_completion_path(self.prefix))
+            with open(bash_completion_path(self.prefix) / "glab", "w") as file:
+                glab("completion", "-s", "bash", output=file)
 
-        mkdirp(zsh_completion_path(self.prefix))
-        with open(zsh_completion_path(self.prefix) / "_glab", "w") as file:
-            glab("completion", "-s", "zsh", output=file)
+            mkdirp(fish_completion_path(self.prefix))
+            with open(fish_completion_path(self.prefix) / "glab.fish", "w") as file:
+                glab("completion", "-s", "fish", output=file)
+
+            mkdirp(zsh_completion_path(self.prefix))
+            with open(zsh_completion_path(self.prefix) / "_glab", "w") as file:
+                glab("completion", "-s", "zsh", output=file)
