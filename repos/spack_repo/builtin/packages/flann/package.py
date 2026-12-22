@@ -75,6 +75,8 @@ class Flann(CMakePackage):
         "boost+mpi+system+serialization+thread+regex+graph+chrono+exception", when="+mpi ^hdf5+mpi"
     )
 
+    depends_on("boost@:1.86", when="@:1.9.2 +mpi ^hdf5+mpi")
+
     # Doc deps
     depends_on("texlive", when="+doc")
 

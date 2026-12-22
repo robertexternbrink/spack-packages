@@ -15,11 +15,23 @@ class PyTempora(PythonPackage):
 
     license("MIT")
 
+    version("5.13.0", sha256="1e6fe03d8c9ccec557e58f18bf3743e6c1a7b09b32bcda07b73be233ef5b24c1")
     version("1.14.1", sha256="cb60b1d2b1664104e307f8e5269d7f4acdb077c82e35cd57246ae14a3427d2d6")
 
-    depends_on("py-setuptools", type="build")
-    depends_on("py-setuptools-scm@1.15.0:", type="build")
-    depends_on("py-six", type=("build", "run"))
-    depends_on("py-pytz", type=("build", "run"))
-    depends_on("py-jaraco-functools@1.20:", type=("build", "run"))
-    depends_on("python@2.7:", type=("build", "run"))
+    with default_args(type="build"):
+        depends_on("py-setuptools@34.4:", when="@:5.9")
+        depends_on("py-setuptools-scm@1.15.0:", when="@:3")
+        depends_on("py-wheel", when="@:4")
+        depends_on("py-flit-core@3.11:3", when="@5.10:")
+
+    with default_args(type=("build", "run")):
+        depends_on("python@2.7:")
+        depends_on("python@3.10:", when="@5.9:")
+        depends_on("py-six", when="@:1")
+        depends_on("py-pytz", when="@:5.5")
+        depends_on("py-python-dateutil", when="@5.7:")
+        depends_on("py-jaraco-functools@1.20:", when="@:5.1,5.2.1:5.8")
+        depends_on("py-jaraco-functools", when="@5.10:")
+        depends_on("py-jaraco-collections", when="@5.10:")
+        depends_on("py-jaraco-context", when="@5.9:")
+        depends_on("py-typing-extensions", when="@5.10:")
