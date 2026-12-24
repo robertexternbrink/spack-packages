@@ -16,6 +16,9 @@ class PyTypesPsutil(PythonPackage):
     license("Apache-2.0")
 
     version(
+        "7.2.2.20261223", sha256="c6b3dedeaf7ec401db8cf2a2965f5dd2e295dd205fd931f3448263af453cac8b"
+    )
+    version(
         "7.2.2.20260408", sha256="e8053450685965b8cd52afb62569073d00ea9967ae78bb45dff5f606847f97f2"
     )
     version(
@@ -25,16 +28,16 @@ class PyTypesPsutil(PythonPackage):
     version("5.9.5.5", sha256="4f26fdb2cb064b274cbc6359fba4abf3b3a2993d7d4abc336ad0947568212c62")
 
     with default_args(type="build"):
-        depends_on("py-setuptools@82.0.1:", when="@7.2.2.20260404:")
-        depends_on("py-setuptools@77.0.3:", when="@7.0.0.20250516:")
         depends_on("py-setuptools")
+        depends_on("py-setuptools@77.0.3:", when="@7.0.0.20250401:")
+        depends_on("py-setuptools@82.0.1:", when="@7.2.2.20260402:")
 
     with default_args(type=("build", "run")):
-        depends_on("python@3.10:", when="@7.2.2.20260404:")
         depends_on("python@3.9:", when="@7.0.0.20250218:")
+        depends_on("python@3.10:", when="@7.2.2.20260402:")
 
     def url_for_version(self, version):
-        if self.spec.satisfies("@6.1.0.20241221:"):
+        if version >= Version("6.1.0.20241221"):
             name = "types_psutil"
         else:
             name = "types-psutil"
