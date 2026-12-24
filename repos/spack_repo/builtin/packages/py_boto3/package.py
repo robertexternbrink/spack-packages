@@ -15,6 +15,7 @@ class PyBoto3(PythonPackage):
 
     license("Apache-2.0")
 
+    version("1.45.8", sha256="0e86307c47e7306b8625554d3c611e5a13024864c7bca670dd25211f20977b22")
     version("1.43.126", sha256="5fda4a3dd2782c134a01d1678911962c2860dd8de8cd10bef168ba1507b371a9")
     version("1.43.17", sha256="8cf48babdd52ff0e2d891dc661143780b361d3776a3be06cd719da0696995074")
     version("1.42.85", sha256="1cd3dcbfaba85c6071ba9397c1804b6a94a1a97031b8f1993fdba27c0c5d6eba")
@@ -48,6 +49,8 @@ class PyBoto3(PythonPackage):
     depends_on("py-setuptools", type="build")
 
     with default_args(type=("build", "run")):
+        depends_on("py-botocore@1.45.8:", when="@1.45.8:")
+        depends_on("py-botocore@:1.45", when="@1.45.8:1.45")
         depends_on("py-botocore@1.43.126:1.43", when="@1.43.126")
         depends_on("py-botocore@1.43.17:1.43", when="@1.43.17")
         depends_on("py-botocore@1.42.85:1.42", when="@1.42.85")
