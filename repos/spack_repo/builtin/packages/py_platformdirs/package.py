@@ -17,6 +17,7 @@ class PyPlatformdirs(PythonPackage):
 
     license("MIT")
 
+    version("4.16.0", sha256="95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef")
     version("4.14.0", sha256="83f009c1e8c5fc36869b5171755b291887bd2cade7965233cdfabd23d754720b")
     version("4.13.0", sha256="1aa0b0d3f224c1f07c295121e312a5a24a180d6ae5a8425ea1784b3e3863e9c0")
     version("4.10.0", sha256="31e761a6a0ca04faf7353ea759bdba55652be214725111e5aac52dfa29d4bef7")
@@ -39,6 +40,7 @@ class PyPlatformdirs(PythonPackage):
     )
 
     with default_args(type="build"):
+        depends_on("py-python-sbom-backend@0.1:", when="@4.15.1: ~wheel")
         depends_on("py-hatch-fancy-pypi-readme@25.1:", when="@4.13.6:")
 
         depends_on("py-hatch-vcs@0.5:", when="@4.5:")
