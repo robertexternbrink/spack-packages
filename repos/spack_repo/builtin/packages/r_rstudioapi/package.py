@@ -17,6 +17,7 @@ class RRstudioapi(RPackage):
 
     license("MIT")
 
+    version("0.19.0", sha256="f1e3bb445a90aadc07b043493022d120493eba7ff30c0b3055442d8b77d8069a")
     version("0.18.0", sha256="9649eef00381d3bde3d96928782e8792d78b9be0a2968e832728b54f5886fdbd")
     version("0.16.0", sha256="74ffa867199e87a54386fbd26919233371f314f73d7338dd4e4695708fed4fe6")
     version("0.14", sha256="469d0987b1ad728a96c363a422fba712a5cebc8b11a5f7e953b4a671044dafc4")
