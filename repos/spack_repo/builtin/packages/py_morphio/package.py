@@ -23,10 +23,13 @@ class PyMorphio(PythonPackage):
 
     version("master", branch="master", submodules=True)
 
+    version("3.5.1", sha256="f3117504a06d11803d46d7ec6a6ab2169544077af421e33316a5cf505f63ebf5")
     version("3.3.7", sha256="7cb6676fcbaa2ac154742ca8aed3fcb03bb4643852e36e368858580133b61732")
     version("3.3.6", sha256="0f2e55470d92a3d89f2141ae905ee104fd16257b93dafb90682d90171de2f4e6")
 
     depends_on("cxx", type="build")  # generated
+    depends_on("c", type="build")
+    depends_on("python@3.9:", when="@3.4.1:", type=("build", "run"))
 
     depends_on("py-setuptools@24.2:", type="build")
     depends_on("py-setuptools-scm", type="build")
@@ -37,3 +40,7 @@ class PyMorphio(PythonPackage):
     depends_on("py-h5py@3", when="platform=windows", type=("build", "run"))
     if sys.platform != "win32":
         depends_on("hdf5")
+
+    def url_for_version(self, version):
+        name = "morphio" if version >= Version("3.3.8") else "MorphIO"
+        return f"https://files.pythonhosted.org/packages/source/m/morphio/{name}-{version}.tar.gz"
