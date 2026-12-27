@@ -18,6 +18,7 @@ class RPng(RPackage):
 
     license("GPL-2.0-only OR GPL-3.0-only")
 
+    version("0.1-9", sha256="0b8502363c6f5c73cf284dee4fd1416f5adf4115b6ae9a1e09531c143b978589")
     version("0.1-8", sha256="5a36fabb6d62ba2533d3fc4cececd07891942cfb76fe689ec0d550d08762f61c")
     version("0.1-7", sha256="e269ff968f04384fc9421d17cfc7c10cf7756b11c2d6d126e9776f5aca65553c")
 
