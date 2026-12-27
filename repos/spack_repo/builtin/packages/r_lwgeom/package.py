@@ -18,6 +18,7 @@ class RLwgeom(RPackage):
 
     license("GPL-2.0-only")
 
+    version("0.2-17", sha256="f25a48ce47546bd37ddc92c5455573e27f712cecc6042ec9588ecf1438e29acc")
     version("0.2-14", sha256="26db6cf7dbc8cf43a70e5e2a34941a1c4b65e182f86f58d64ff9f614b3be929c")
     version("0.2-11", sha256="7fd73cf58981f9566d946bf63ed6575ea0c70634abeaf4e60ef9615040d63419")
     version("0.2-9", sha256="69b2a2efdafb0b32c801932eee7cd2c4b8402cede6487f4dfea4e14873091aa8")
@@ -28,6 +29,7 @@ class RLwgeom(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r@3.3.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@0.2-16:")
     depends_on("r-rcpp", type=("build", "run"))
     depends_on("r-units", type=("build", "run"))
     depends_on("r-sf@0.6-0:", type=("build", "run"), when="@0.1-3:")
