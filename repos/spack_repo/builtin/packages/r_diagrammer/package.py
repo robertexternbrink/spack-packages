@@ -19,6 +19,7 @@ class RDiagrammer(RPackage):
 
     cran = "DiagrammeR"
 
+    version("1.0.12", sha256="4205fbf908d8318cf652dbd57f13c5846b652bab02edbaf543ba97ed25e87e36")
     version("1.0.11", sha256="e873e3d6e198232408161661001ddcb04c9a56065bb4703c925e538462f4c4df")
     version("1.0.9", sha256="64a426fe27110dddd8b0c1223ae4c397a2e553ae5e81ddd4ff67c026cfc40abf")
     version("1.0.8", sha256="b9157b26215edda4fe0a1b9330a597d5b01a5d7e660a9832f593b87c584dd233")
@@ -30,6 +31,7 @@ class RDiagrammer(RPackage):
 
     depends_on("r@3.2.0:", type=("build", "run"), when="@0.9.2:")
     depends_on("r@3.5.0:", type=("build", "run"), when="@1.0.7")
+    depends_on("r@4.1:", type=("build", "run"), when="@1.0.12:")
     depends_on("r-cli", type=("build", "run"), when="@1.0.11:")
     depends_on("r-dplyr@0.7.4:", type=("build", "run"), when="@1.0.0:")
     depends_on("r-dplyr@0.7.6:", type=("build", "run"), when="@1.0.6.1:")
@@ -46,6 +48,7 @@ class RDiagrammer(RPackage):
     depends_on("r-igraph@1.2.2:", type=("build", "run"), when="@1.0.6.1:")
     depends_on("r-igraph@1.2.11:", type=("build", "run"), when="@1.0.7:")
     depends_on("r-igraph@1.4.0:", type=("build", "run"), when="@1.0.11:")
+    depends_on("r-igraph@2.0.0:", type=("build", "run"), when="@1.0.12:")
     depends_on("r-magrittr@1.5:", type=("build", "run"), when="@1.0.0:")
     depends_on("r-purrr@0.2.4:", type=("build", "run"), when="@1.0.0:")
     depends_on("r-purrr@0.2.5:", type=("build", "run"), when="@1.0.6.1:")
