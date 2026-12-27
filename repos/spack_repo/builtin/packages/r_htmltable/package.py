@@ -19,6 +19,7 @@ class RHtmltable(RPackage):
 
     cran = "htmlTable"
 
+    version("2.5.0", sha256="0f61b0f27408fefc09f17fa3270c8f26d10a1e5a7f0dd26c203d3f961268d828")
     version("2.4.3", sha256="3739d01bff313ccd206b63940a8252b037f0521d041c721a4e0d195abd6ef6dd")
     version("2.4.1", sha256="3a7f3e75d886dc398fd1d3cae907b536fff6af3a3d2c18349ef12ec06d310f93")
     version("2.4.0", sha256="4ca2b5616d77cfeee8ae5ca74307b86407d478b12d1ce17ba9c447e233b89a9d")
