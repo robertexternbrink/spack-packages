@@ -15,6 +15,7 @@ class RTmb(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.9.27", sha256="d7224bfccfa9d7c3ed08ecd34d6ab0b9fcb1c5ca1fc3ee8938bf71943c3615d7")
     version("1.9.25", sha256="cf9663b29949cd5eaccb32e11900c9e07caec7d6ac4f17cfd938317dc33acff2")
 
     with default_args(type="build"):
