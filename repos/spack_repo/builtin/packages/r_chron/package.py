@@ -16,6 +16,7 @@ class RChron(RPackage):
 
     license("GPL-2.0-only")
 
+    version("2.3-64", sha256="38526e2e7aed089a9d17763ff201228ca636d817a2cbcba3ebed5fbfa5308878")
     version("2.3-61", sha256="a096957625a0438075b3486322ee07c753c7c4ba3efcd04a3ac92476d6c43b9b")
     version("2.3-60", sha256="0e0675cec55b6cea87fc5776846215e0445442554684120079e66013067491ee")
     version("2.3-58", sha256="057fc628cde330c22b9d20365316d3632c2d217f4f2f97d39b1d1a2c93f766d0")
