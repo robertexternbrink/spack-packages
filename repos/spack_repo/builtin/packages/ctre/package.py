@@ -16,6 +16,7 @@ class Ctre(CMakePackage):
     license("Apache-2.0")
 
     version("master", branch="master")
+    version("3.11.0", sha256="7d4b30d0bdd8864a47cceb2ab8e7c4d1846f0ec62383f8c45122435d32f19530")
     version("3.8.1", sha256="0ce8760d43b3b97b43364cd32ee663e5c8b8b4bfd58e7890042eff6ac52db605")
     version("2.8.4", sha256="99b981857f1b66cab5e71161ae74deca268ed39a96ec6507def92d4f445cadd6")
     version("2.8.3", sha256="5833a9d0fbce39ee39bd6e29df2f7fcafc82e41c373e8675ed0774bcf76fdc7a")
@@ -29,3 +30,4 @@ class Ctre(CMakePackage):
     version("2.6.1", sha256="58c623d9ea1cb7890aaa63c1a87f1a60a8acf31dbd4061ab672bea287ed689ac")
 
     depends_on("cxx", type="build")  # generated
+    depends_on("cmake@3.14:", type="build", when="@3.9.0:")
