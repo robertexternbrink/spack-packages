@@ -26,4 +26,5 @@ class PerlSysSigaction(PerlPackage):
     homepage = "https://metacpan.org/pod/Sys::SigAction"
     url = "https://cpan.metacpan.org/authors/id/L/LB/LBAXTER/Sys-SigAction-0.23.tar.gz"
 
+    version("0.24", sha256="e04c9a7fdf745d3e9cd9e8b2d5a46d826ba958c5e1e0c48b3cd132bb15396255")
     version("0.23", sha256="c4ef6c9345534031fcbbe2adc347fc7194d47afc945e7a44fac7e9563095d353")
