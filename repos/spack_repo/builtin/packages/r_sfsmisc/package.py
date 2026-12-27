@@ -24,6 +24,7 @@ class RSfsmisc(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.1-26", sha256="f74f3a82df5f56b236f032c283f7c7e355d587b2e2e239c02189a88fdc377241")
     version("1.1-19", sha256="869931dd35d2e18cf2f960b86da2638b7a03c92288c6d7a736a10fa5585cf23b")
     version("1.1-15", sha256="4afa42cf83a287f62cac21741fc0559dee9dbd69dee59a740defce9a0e7c81e6")
     version("1.1-13", sha256="a81710357de2dcdaf00d9fa30a29cde0dd83616edc358452fd6105ea88f34218")
