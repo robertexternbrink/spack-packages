@@ -20,6 +20,7 @@ class RDss(RPackage):
     bioc = "DSS"
 
     with default_args(get_full_repo=True):
+        version("2.62.0", commit="5c5dfd3b3c194687e914e94e9e142d8fbe32fc28")
         version("2.48.0", commit="03ceee2656e57b717e4fd7f22ff389f118421ae1")
         version("2.46.0", commit="debfbac4bc741961ba57915d4f2d98534f02cc21")
         version("2.44.0", commit="b9f44106f139c93564dfb4afab50555d24a657ba")
