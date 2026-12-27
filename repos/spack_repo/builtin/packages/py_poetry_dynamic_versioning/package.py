@@ -15,6 +15,7 @@ class PyPoetryDynamicVersioning(PythonPackage):
 
     license("MIT")
 
+    version("1.10.2", sha256="59ab9a0c05702bfcd42f11f8867a6906f685934cbbe897f6e15fe847ff3bd78e")
     version("1.10.0", sha256="52bf9ed57f2d60f4250a1dfe43db7b8144541df2f3ae6e712d12b43ecda71f47")
     version("1.9.1", sha256="d6e7b9df817aa2ca4946cd695c6c89e1379d2e6c640f008a9b6170d081a9da48")
     version("1.4.0", sha256="725178bd50a22f2dd4035de7f965151e14ecf8f7f19996b9e536f4c5559669a7")
