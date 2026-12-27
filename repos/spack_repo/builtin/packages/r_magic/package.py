@@ -25,6 +25,7 @@ class RMagic(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.6-1-1", sha256="32619b056bd0ed80e78e5a97e706c0c7b6352088cd897152b013b7ba7577af5b")
     version("1.6-1", sha256="ca79ec7ae92b736cb128556c081abf547f49956c326e053a76579889cbcb7976")
     version("1.6-0", sha256="4516d48c9618e3f395db873e886f5deb3b66b32ebe10d4c26c1420ac848acbbf")
     version("1.5-9", sha256="fa1d5ef2d39e880f262d31b77006a2a7e76ea38e306aae4356e682b90d6cd56a")
@@ -32,4 +33,5 @@ class RMagic(RPackage):
     version("1.5-6", sha256="1b6c3f5bef0ddc28c4b68894051df5d9c0d4985d9e6ad81892369d0f7fe0298d")
 
     depends_on("r@2.10:", type=("build", "run"))
+    depends_on("r@4.2:", type=("build", "run"), when="@1.6-1-1:")
     depends_on("r-abind", type=("build", "run"))
