@@ -16,6 +16,7 @@ class RAgdex(RPackage):
     bioc = "AGDEX"
 
     with default_args(get_full_repo=True):
+        version("1.62.0", commit="68bd28bcf993c6d85d1bd49d41a3b445a5f8347c")
         version("1.48.0", commit="917920b397493b0ea40093044ebe36fff7c389ad")
         version("1.46.0", commit="d7c38e8bdcaa7b0261117c605e7f61e2b07e8316")
         version("1.44.0", commit="9d3eb90eaf7bf093c7fa73facb3df89506a85185")
