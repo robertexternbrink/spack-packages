@@ -15,6 +15,7 @@ class Meshoptimizer(CMakePackage):
 
     license("MIT", checked_by="cmelone")
 
+    version("1.3", sha256="ca4f47d451201593904b9e3067fa54b65db94bc34ab5173864950862b748a145")
     version("1.0", sha256="30d1c3651986b2074e847b17223a7269c9612ab7f148b944250f81214fed4993")
 
     variant("shared", default=False, description="Build shared libraries")
@@ -23,6 +24,7 @@ class Meshoptimizer(CMakePackage):
         "stable_exports", default=False, description="Only export stable APIs from shared library"
     )
 
+    depends_on("cxx", type="build")
     depends_on("cmake@3.5:", type="build")
 
     def cmake_args(self):
