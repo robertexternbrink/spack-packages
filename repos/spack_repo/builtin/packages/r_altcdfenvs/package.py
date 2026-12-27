@@ -15,6 +15,7 @@ class RAltcdfenvs(RPackage):
     bioc = "altcdfenvs"
 
     with default_args(get_full_repo=True):
+        version("2.76.0", commit="cee17db45d3bd7eb3afcf1dc7bdf9a4fe018e4d0")
         version("2.62.0", commit="aedf0e9f98639d60b327e50957e504cf24b64bbb")
         version("2.60.0", commit="0bc0b4493b8e9fe2eb47fb8e9377123ce8f472bb")
         version("2.58.0", commit="08255a777ffa1e1414d3dd3062d95bfdd3dfd47c")
