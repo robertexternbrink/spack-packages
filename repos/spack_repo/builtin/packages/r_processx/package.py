@@ -21,6 +21,7 @@ class RProcessx(RPackage):
 
     license("MIT")
 
+    version("3.10.0", sha256="3c032ceb1233ef7359d30590800b6a8313386ce5753fde29643e595f5a4331d0")
     version("3.9.0", sha256="cdfef9035405891d8b104b258a40f62656f215aba7dcdc9f3226203c4c8fb354")
     version("3.8.4", sha256="6627672d7fb109f37dc1d0eaef913f4cfc7ad8ac807abf0397e6d37753b1e70b")
     version("3.8.1", sha256="e008472b81d4ca1a37a4ba7dd58e5e944f96ab2e44c8ccc8840d43e9fe99e93c")
