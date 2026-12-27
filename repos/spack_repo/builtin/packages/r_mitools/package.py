@@ -17,6 +17,7 @@ class RMitools(RPackage):
 
     license("GPL-2.0-only")
 
+    version("2.7", sha256="805584eae67e1e9c5af8a707d5d7c8f75a4453cbc0206cf9eaad0b3cf8596deb")
     version("2.4", sha256="f204f3774e29d79810f579f128de892539518f2cbe6ed237e08c8e7283155d30")
 
     depends_on("r-dbi", type=("build", "run"))
