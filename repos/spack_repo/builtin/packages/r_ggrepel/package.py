@@ -18,6 +18,7 @@ class RGgrepel(RPackage):
 
     license("GPL-3.0-only OR custom")
 
+    version("0.9.8", sha256="0317dff5e11d9dae7225d5c1794fe16ea1bedc7d535ac98e990925670724c027")
     version("0.9.5", sha256="d1e600e56c2ad345961ed23f30f04b81c631ff94bd6762a260c62e0206cf8caa")
     version("0.9.3", sha256="b9eba0e2edee84db0276b49e4834b65f5369edc4bc56f4cacc13e0d1c39a005c")
     version("0.9.2", sha256="0a3088c48177528e2a65defebbc4f09a744ebb44408588f688811f8d0d827488")
@@ -30,9 +31,15 @@ class RGgrepel(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r@3.0.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@0.9.7:")
     depends_on("r-ggplot2@2.2.0:", type=("build", "run"))
+    depends_on("r-ggplot2@3.5.2:", type=("build", "run"), when="@0.9.7:")
     depends_on("r-rcpp", type=("build", "run"))
     depends_on("r-rlang@0.3.0:", type=("build", "run"), when="@0.9.0:")
+    depends_on("r-rlang@1.1.6:", type=("build", "run"), when="@0.9.7:")
     depends_on("r-scales@0.3.0:", type=("build", "run"))
     depends_on("r-scales@0.5.0:", type=("build", "run"), when="@0.9.0:")
+    depends_on("r-scales@1.4.0:", type=("build", "run"), when="@0.9.7:")
     depends_on("r-withr@2.5.0:", type=("build", "run"), when="@0.9.3:")
+    depends_on("r-withr@3.0.2:", type=("build", "run"), when="@0.9.7:")
+    depends_on("r-s7", type=("build", "run"), when="@0.9.7:")
