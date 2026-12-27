@@ -15,6 +15,7 @@ class RAgilp(RPackage):
     bioc = "agilp"
 
     with default_args(get_full_repo=True):
+        version("3.46.0", commit="5a0c65454873c724c21aa5696a85aac473f45f45")
         version("3.32.0", commit="8291f7b7c1b6167952568f51593116afc6d0fc27")
         version("3.30.0", commit="a2c898dc901ccdda4b8582caff079ab20b1bfc28")
         version("3.28.0", commit="2c6dfccc76473b5bef13b75fa59adf46b3381f55")
