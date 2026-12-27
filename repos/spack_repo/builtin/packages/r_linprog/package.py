@@ -17,6 +17,7 @@ class RLinprog(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.9-6", sha256="8e5d38217b95795f1af715fd4283d35c74158f4ba6418636e981f7d6636a43e0")
     version("0.9-4", sha256="81a6aa2fdc075f12dc912794d0554f87705a8b872b99c89a90a69ee9ada864b4")
 
     depends_on("r@2.4.0:", type=("build", "run"))
