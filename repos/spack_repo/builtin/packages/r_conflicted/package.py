@@ -20,9 +20,12 @@ class RConflicted(RPackage):
 
     license("MIT")
 
+    version("1.3.0", sha256="f40512b1de09dad26fe1f46cb4d21654dc4f6d521cf4187cc4b1601594307b7e")
     version("1.2.0", sha256="c99b86bb52da3e7d1f4d96d70c77304d0434db5bd906edd8d743e89ac9223088")
 
     depends_on("r@3.2:", type=("build", "run"))
+    depends_on("r@4.1:", type=("build", "run"), when="@1.3.0:")
     depends_on("r-cli@3.4.0:", type=("build", "run"))
     depends_on("r-memoise", type=("build", "run"))
     depends_on("r-rlang@1.0.0:", type=("build", "run"))
+    depends_on("r-rlang@1.1.0:", type=("build", "run"), when="@1.3.0:")
