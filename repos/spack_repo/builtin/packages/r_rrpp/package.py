@@ -26,6 +26,7 @@ class RRrpp(RPackage):
 
     cran = "RRPP"
 
+    version("2.2.6", sha256="4a430f90de526af7f1c8e9d004f8b60554b44f728b94592a183062dee06d499c")
     version("2.0.3", sha256="ff70976d4656c39bb02d842668c4d283bc2a26294d3aa2c6590f86a87fd8a2b5")
     version("1.3.1", sha256="50c7d4b20fb84088b0440c2f55ed146bcb35b0d9dda8581dca28e30b2fecbcd5")
     version("1.2.3", sha256="6eee638af94d69d4dd471a5e01243622dedef3c0c95b3363e21e8e11f0ea564c")
@@ -40,3 +41,4 @@ class RRrpp(RPackage):
     depends_on("r-ape", type=("build", "run"), when="@0.6.2:")
     depends_on("r-ggplot2", type=("build", "run"), when="@1.1.2:")
     depends_on("r-matrix", type=("build", "run"), when="@1.1.2:")
+    depends_on("r-lme4", type=("build", "run"), when="@2.2.0:")
