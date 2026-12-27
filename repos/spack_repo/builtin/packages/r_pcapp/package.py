@@ -17,6 +17,7 @@ class RPcapp(RPackage):
 
     cran = "pcaPP"
 
+    version("2.0-7", sha256="e75f6bbe7f8d8f8d3ed1a155f850898b48b478368118d6f6e568d2541148159c")
     version("2.0-5", sha256="674faed967016a19f9d927506d6b3f4fc7ff2b2ab5679b2368429ee2c61b7c10")
     version("2.0-3", sha256="1aac554f039753bf9d026090e47d66b82bf3f1f75479ed0adefa3f7bbb55d603")
     version("2.0-2", sha256="a18b66974e0bfa5af6505acd777d04fd605b32f06009073488ee2f44280bb54b")
