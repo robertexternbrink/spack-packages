@@ -16,6 +16,7 @@ class RRestfulr(RPackage):
 
     license("Artistic-2.0")
 
+    version("0.0.17", sha256="e50b9c4a9886f3756a9610f89f24d4de97262e7c5769dc3e4824ce888c304057")
     version("0.0.15", sha256="40ff8f1fb2987af2223e1a855bb1680c5ce2143fbce7ebc42f1edb291f80e692")
     version("0.0.13", sha256="7b59f5887aaf02f46a80617f4d1e0ffd4e11e4840e9e2fbd486a9a9c7f2d64b6")
 
