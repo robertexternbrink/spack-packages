@@ -16,6 +16,7 @@ class RFastdummies(RPackage):
 
     license("MIT", checked_by="wdconinc")
 
+    version("1.7.6", sha256="d140bbf3b0189067dd5c553d6f6837e2b9e6097e0e06f8b89e147bc52a2eac4e")
     version("1.7.4", sha256="95904d4b67efc3faafa47cae9473c9d75653bc3fb6ad0083869ebf9f7960dd08")
 
     depends_on("r@2.1:", type=("build", "run"))
