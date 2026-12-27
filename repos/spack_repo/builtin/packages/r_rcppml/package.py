@@ -15,6 +15,7 @@ class RRcppml(RPackage):
 
     cran = "RcppML"
 
+    version("0.3.7.1", sha256="9a2e2556b436504b270ac29b31d7a72c07fe5f34d48562e5930366fb228aae4b")
     version("0.3.7", sha256="325c6515085527eb9123cc5e87e028547065771ed4d623048f41886ae28908c6")
 
     depends_on("cxx", type="build")  # generated
