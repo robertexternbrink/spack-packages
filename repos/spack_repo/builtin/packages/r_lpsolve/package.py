@@ -18,6 +18,7 @@ class RLpsolve(RPackage):
 
     cran = "lpSolve"
 
+    version("5.6.23", sha256="46c39607d3f256e40174c9c81fb476280291c1bcd894d99f9789a3a3d52ca2d7")
     version("5.6.20", sha256="3ffe06a0685123c36cd306b874f89a59a70c864c8f78c5569f82a86abedc21db")
     version("5.6.18", sha256="751e1926fcd81b852b6c0d5ea7ecd9311ef6fbdbce9143b7872fea79590de712")
     version("5.6.17", sha256="f725802bd9dc05c6913daf48f2458441ad4d2996056d0942737886d8b76c9288")
