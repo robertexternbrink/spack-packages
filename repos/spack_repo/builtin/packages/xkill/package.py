@@ -18,6 +18,7 @@ class Xkill(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.0.7", sha256="aec5674d48d1749742e87dfbff30f1abacabe5e2a10c0679c3996882444c9f6d")
     version("1.0.6", sha256="3b35a2f4b67dda1e98b6541488cd7f7343eb6e3dbe613aeff3d5a5a4c4c64b58")
     version("1.0.5", sha256="98fab8a8af78d5aae4e1f284b580c60e3d25ed2a72daa4dbce419b28d8adaf8a")
     version("1.0.4", sha256="f80115f2dcca3d4b61f3c28188752c21ca7b2718b54b6e0274c0497a7f827da0")
