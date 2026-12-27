@@ -17,6 +17,7 @@ class RA4classif(RPackage):
     bioc = "a4Classif"
 
     with default_args(get_full_repo=True):
+        version("1.62.0", commit="50350e8db62d1f110091dd31e792d5c4723295b8")
         version("1.48.0", commit="1e2ff90d5af6332beac630395a7494c8fd30aff4")
         version("1.46.0", commit="96794183a76ab7da7a1863ccd421640254447af5")
         version("1.44.0", commit="df0fce781f9bc480a1159d958c9a63c314a9ed01")
