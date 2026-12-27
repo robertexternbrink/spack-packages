@@ -19,6 +19,7 @@ class RSass(RPackage):
 
     license("MIT")
 
+    version("0.5.0", sha256="fd6b9d97190e2bf6f6f6b8d3c63f7c922c7563cb99e728749ed8f00e09099da7")
     version("0.4.10", sha256="4adb4c243f74d811276529e346deaa064bce28dbfbb837208fc85f2c47b79b30")
     version("0.4.9", sha256="e133049aad7964e0f6150257e1470b3748f36029322265ee797b8caf7517d4d2")
     version("0.4.5", sha256="eba161d982d2db108c8c0b61ec6b41a20d3adec430c7cc39537ab388c1007a90")
