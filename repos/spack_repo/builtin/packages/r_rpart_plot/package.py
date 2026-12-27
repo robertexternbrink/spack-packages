@@ -15,6 +15,7 @@ class RRpartPlot(RPackage):
 
     cran = "rpart.plot"
 
+    version("3.1.5", sha256="e15a40b577ad8eb83c461ec73e0a800cf9b3ec814ba63a6b57c0f66e00155d21")
     version("3.1.2", sha256="3dca2a5d1a8e5eb5129fd6efce9c5f6b2fa241bfb65f2a8823a8db89f4b422b2")
     version("3.1.1", sha256="30736240058df21a96d10912a091d938f821d521a3bc4efb9aa4ef6fb233024d")
     version("3.1.0", sha256="2aaba0c0cabbc17aca9085248b0ad74ee7ff2b8f729e020e84b3917de174c15e")
