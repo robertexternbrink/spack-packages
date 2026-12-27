@@ -13,6 +13,7 @@ class PyPetname(PythonPackage):
     homepage = "https://launchpad.net/python-petname"
     pypi = "petname/petname-2.6.tar.gz"
 
+    version("2.9", sha256="df4e44b37c7907b5a5e1a74062d56a5845d7efb8833b21b557fdff99afff2d0c")
     version("2.6", sha256="981c31ef772356a373640d1bb7c67c102e0159eda14578c67a1c99d5b34c9e4c")
     version("2.2", sha256="be1da50a6aa01e39840e9a4b79b527a333b256733cb681f52669c08df7819ace")
 
