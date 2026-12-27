@@ -30,6 +30,7 @@ class RMulticool(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.0.2", sha256="41b1cfbb9537b0c7c3aef6670d2bdda8a440c9cc1dffc944435cf2b0ecad0ab7")
     version("1.0.1", sha256="bd72de1fbd7ea32018d6af09ac2af80871ebe26bf9dfdf1ba53f87e6cff56c1f")
     version("0.1-12", sha256="487d28d9c3c606be0cf56e2d8f8b0d79fb71949c68886ea9251fbb1c01664a36")
     version("0.1-11", sha256="1c907e64af2ac39facdf431a5691e69649f64af1f50e198ae39da5bf30026476")
@@ -39,3 +40,4 @@ class RMulticool(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r-rcpp@0.11.2:", type=("build", "run"))
+    depends_on("r-gmp", type=("build", "run"), when="@1.0.2:")
