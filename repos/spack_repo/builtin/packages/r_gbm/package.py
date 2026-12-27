@@ -21,6 +21,7 @@ class RGbm(RPackage):
 
     license("GPL-2.0-or-later OR custom")
 
+    version("2.3.2", sha256="a9dd3b7c54c024950e3c61bdcf98edbeb0cfd14db4000d9e25b9234a8daea658")
     version("2.2.2", sha256="029ad2bac10c98979cf69206e94f2cc51a50667ec035f2474c44fb841950c4f4")
     version("2.1.8.1", sha256="8d2456124552658ee9500707c4e9992cf42cb88705008c32ea258efb4f2be80b")
     version("2.1.8", sha256="7d5de3b980b8f23275e86ac9bed48a497c9aa53c58e407dfd676309f38272ec1")
@@ -31,6 +32,7 @@ class RGbm(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r@2.9.0:", type=("build", "run"))
+    depends_on("r@3.5.0:", type=("build", "run"), when="@2.3.0:")
     depends_on("r-lattice", type=("build", "run"))
     depends_on("r-survival", type=("build", "run"))
 
