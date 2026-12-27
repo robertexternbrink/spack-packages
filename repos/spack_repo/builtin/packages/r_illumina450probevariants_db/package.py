@@ -17,6 +17,7 @@ class RIllumina450probevariantsDb(RPackage):
     bioc = "Illumina450ProbeVariants.db"
 
     with default_args(get_full_repo=True):
+        version("1.50.0", commit="15bbe8ec3e78bf662b3e91d3f4eece249dbfc9a1")
         version("1.36.0", commit="aaa4254cebb352730779677cef7a7c99c1447e7a")
         version("1.34.0", commit="6c0f0b4d2bcf13da852b2f132a8ce1229fa5269e")
         version("1.32.0", commit="a15602253e675a104303627957653a08876d8d7c")
