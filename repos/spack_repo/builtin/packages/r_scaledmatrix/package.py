@@ -18,6 +18,7 @@ class RScaledmatrix(RPackage):
     bioc = "ScaledMatrix"
 
     with default_args(get_full_repo=True):
+        version("1.22.0", commit="7d5350ee1644cd1f51fd8de6885300e4a2b951a4")
         version("1.8.0", commit="122f2c43d496bd420f0aff7cd96728a11bd7fa07")
         version("1.6.0", commit="45a29d3662e2766f973b281ed86ce2654be84b70")
         version("1.4.1", commit="15e2efcb6b11e26c31ef2d44968355f71cc1f4fc")
