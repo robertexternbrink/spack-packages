@@ -19,6 +19,7 @@ class RTclust(RPackage):
 
     license("GPL-3.0-only")
 
+    version("2.2-5", sha256="cdc5c1bde9ef7635c9b1045b0ad534d09def5ae7df88feaf0fd24dc0ec1fc490")
     version("2.0-4", sha256="a6667167778b974afc968340161171a7911415bcc1220dc7f0f350552f560578")
     version("1.5-4", sha256="2b55da5e351c5054c9627f57a43084518a138a1d8097e35a364db0eff63471a8")
     version("1.5-2", sha256="492674b30a465e5f4a22ba0ce5556ed4d8e57b29090f9b5b94ad655d064e6f8b")
@@ -41,3 +42,4 @@ class RTclust(RPackage):
     depends_on("r-mass", type=("build", "run"), when="@2.0:")
     depends_on("r-rcpp@1.0.7:", type=("build", "run"), when="@2.0:")
     depends_on("r-rcpparmadillo", type=("build", "run"), when="@2.0:")
+    depends_on("r-rlang", type=("build", "run"), when="@2.1-0:")
