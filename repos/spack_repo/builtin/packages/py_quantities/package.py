@@ -16,14 +16,18 @@ class PyQuantities(PythonPackage):
 
     license("DOC")
 
+    version("0.17.0", sha256="69fd1c5236b416cc524c2d512847bed509d1e78f1fcca59304bfe60f1f1d759e")
     version("0.14.1", sha256="efeafffc0c0364f891a9327239cd12496bccb55cd037a6d1bf44de706f722877")
     version("0.13.0", sha256="0fde20115410de21cefa786f3aeae69c1b51bb19ee492190324c1da705e61a81")
 
     depends_on("python@3.8:", type=("build", "run"), when="@0.14:")
+    depends_on("python@3.11:", type=("build", "run"), when="@0.17:")
 
     depends_on("py-setuptools@61:", type="build", when="@0.14:")
     depends_on("py-setuptools", type="build")
     depends_on("py-setuptools-scm+toml", type="build", when="@0.14:")
+    depends_on("py-setuptools-scm@7:", type="build", when="@0.17:")
 
     depends_on("py-numpy@1.19:", type=("build", "run"), when="@0.14:")
+    depends_on("py-numpy@2:", type=("build", "run"), when="@0.17:")
     depends_on("py-numpy@1.16:", type=("build", "run"), when="@0.13")
