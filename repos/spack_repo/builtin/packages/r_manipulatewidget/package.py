@@ -17,6 +17,7 @@ class RManipulatewidget(RPackage):
 
     cran = "manipulateWidget"
 
+    version("0.11.2", sha256="4b6044517d11bee732cd3a58eabf29b1f1330d328365dbc6cf252f19215684de")
     version("0.11.1", sha256="5b73728d7d6dcc32f32d861375074cd65112c03a01e4ee4fa94e21b063fdefb6")
     version("0.10.1", sha256="9d621192121f6b516bc7f1a18305995bfb7838c6683ac701422afc03a50e27ee")
     version("0.10.0", sha256="3d61a3d0cedf5c8a850a3e62ed6af38c600dc3f25b44c4ff07a5093bf9ca4ffd")
