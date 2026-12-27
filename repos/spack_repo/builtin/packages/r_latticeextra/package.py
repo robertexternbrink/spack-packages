@@ -16,6 +16,7 @@ class RLatticeextra(RPackage):
 
     cran = "latticeExtra"
 
+    version("0.6-31", sha256="be69d8014bf722fab00d1afc7a8b515fdba65b25c7700ef44d76f092c5b6e66e")
     version("0.6-30", sha256="c550a76913624818482bf237d48883c58e368ba356ced8ed5e76146672279eed")
     version("0.6-29", sha256="6cadc31d56f73d926e2e8d72e43ae17ac03607a4d1a374719999a4a231e3df11")
     version("0.6-28", sha256="780695323dfadac108fb27000011c734e2927b1e0f069f247d65d27994c67ec2")
