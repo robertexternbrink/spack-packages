@@ -24,6 +24,7 @@ class RGeometry(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("0.5.2", sha256="c83a1e17ada83112a10ed99d4ddb80e0f1fd1aa70989a4d805480780ed9b46a5")
     version("0.4.7", sha256="96204205f51b4d63c2e7a7b00365def27d131f3c9ec66db56b510046e5d2013b")
     version("0.4.6.1", sha256="52c87a43cdf414c08b8183441c44497039cba92a9cff719debf09ad8d5d7f472")
     version("0.4.6", sha256="910465a8c8043faca73bcc7c81c9249b9938677ee6649468003b438a6503f5d8")
@@ -32,6 +33,7 @@ class RGeometry(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r@3.0.0:", type=("build", "run"))
+    depends_on("r@3.5.0:", type=("build", "run"), when="@0.5.0:")
     depends_on("r-magic", type=("build", "run"))
     depends_on("r-rcpp", type=("build", "run"))
     depends_on("r-lpsolve", type=("build", "run"))
