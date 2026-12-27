@@ -25,6 +25,7 @@ class RFitdistrplus(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.2-6", sha256="e8b7d96303229f70e780187dafc2e1caef825bd0b739413f69eb27e08c89298d")
     version("1.2-1", sha256="68b4215a9dfff65880a3ba6f7febe4929b197611344932b79af05d91dc584558")
     version("1.1-11", sha256="26274f2b710b2417a8bca314d400abf320d4ccf0387ad082743056699501b53d")
     version("1.1-8", sha256="f3c72310f40773b3839a9506c3cb781d044e09b94f2f38d332bb24e5f9960f5a")
