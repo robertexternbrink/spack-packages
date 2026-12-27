@@ -17,6 +17,7 @@ class RRgooglemaps(RPackage):
 
     cran = "RgoogleMaps"
 
+    version("1.5.3", sha256="d03408914a1ed1a999ddda8d84c74fc815513d881c0336a85359bb6bd08bdc64")
     version("1.5.1", sha256="14fe6c37d935a1c5a9ac063c9c9c59a1e93c6f86907480792302f9a9452cf8a4")
     version("1.4.5.3", sha256="d1d5ad8db841754af175d4104a05c5c31e5cc445be314a3ac70483c31798680b")
     version("1.4.3", sha256="44cb62bcd23e5b4807e91c5825352eb8d38aaaeb3b38a8271ca9f21c1e1d4b19")
