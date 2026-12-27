@@ -16,6 +16,7 @@ class RSpem(RPackage):
     bioc = "SPEM"
 
     with default_args(get_full_repo=True):
+        version("1.54.0", commit="7506b96312681ab178a21b4d5579b1cdc8384037")
         version("1.40.0", commit="2eb948950c01ced90ebf27558817e2849da81a32")
         version("1.38.0", commit="43ff6b0a84e7aef947d1a793583d2e9a0119c99d")
         version("1.36.0", commit="75832966ba3e2bae6b56aa138764f7a98c7ba9b1")
