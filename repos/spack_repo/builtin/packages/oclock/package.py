@@ -15,6 +15,7 @@ class Oclock(AutotoolsPackage, XorgPackage):
     homepage = "https://cgit.freedesktop.org/xorg/app/oclock"
     xorg_mirror_path = "app/oclock-1.0.3.tar.gz"
 
+    version("1.0.6", sha256="dbfbcebccb5152a288c847a3bb58563e7bbc5dde33d16c248b99ad295fe35c7f")
     version("1.0.5", sha256="ddd93b48ab91222c071816083b7ff55248c63be9c4ae07cdcc3ffd82bf111ce6")
     version("1.0.4", sha256="cffc414cd0cf0b0e4a9bec3b5e707d9c2e2bcd109629d74bd6dd61381563dd35")
     version("1.0.3", sha256="6628d1abe1612b87db9d0170cbe7f1cf4205cd764274f648c3c1bdb745bff877")
@@ -29,3 +30,7 @@ class Oclock(AutotoolsPackage, XorgPackage):
 
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        # The default points into libXt's installation prefix.
+        return [f"--with-appdefaultdir={self.prefix}/share/X11/app-defaults"]
