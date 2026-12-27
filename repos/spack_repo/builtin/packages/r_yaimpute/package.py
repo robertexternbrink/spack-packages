@@ -23,6 +23,7 @@ class RYaimpute(RPackage):
 
     cran = "yaImpute"
 
+    version("1.0-36", sha256="d85924aa47948e8e3f76b4c95ccaad9b91a54b117113f63b8f940acb6b0ea6e3")
     version("1.0-34", sha256="b4c898c95fca784480bbbc239c78c85dc9f45a96c34c563ea7e81248ef8a8a73")
     version("1.0-33", sha256="58595262eb1bc9ffeeadca78664c418ea24b4e894744890c00252c5ebd02512c")
     version("1.0-32", sha256="08eee5d851b80aad9c7c80f9531aadd50d60e4b16b3a80657a50212269cd73ff")
@@ -32,3 +33,4 @@ class RYaimpute(RPackage):
 
     depends_on("r@3.0:", type=("build", "run"))
     depends_on("r@3.0.0:", type=("build", "run"), when="@1.0-33:")
+    depends_on("r@4.0.0:", type=("build", "run"), when="@1.0-36:")
