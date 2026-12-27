@@ -21,6 +21,7 @@ class RImager(RPackage):
 
     license("LGPL-3.0-only")
 
+    version("1.0.8", sha256="5ca88c253f320ad272df8cf7fc97be2f8442f942eb15d3526b44b805354b33b4")
     version("1.0.2", sha256="7c849086cb17d6c5aefc106217363e14afbcda2a9e0120687d40805b5e1c566a")
     version("0.42.19", sha256="187abccba648ecece5e466ca6333acd5c8fdd1476daa2d04d5fa9ec5400ae1e2")
     version("0.42.13", sha256="d90a9893d11190ba249c7fae5bd6517a77907efbce2941452cb2aec57bb5cf7f")
