@@ -19,6 +19,7 @@ class RDownlit(RPackage):
 
     license("MIT")
 
+    version("0.4.5", sha256="b696ce388a804738b44eb1ceb0e3f0531b309ea91408f40a0cb43c63541b658b")
     version("0.4.4", sha256="55c377dcee4adc48c1060e14079f3d1832453d066a2cf070530caa210c48f828")
     version("0.4.2", sha256="33dff66909104d1a5ba8e57b1288986e82b61fd5e91dce0cd358d53724b37e3c")
 
