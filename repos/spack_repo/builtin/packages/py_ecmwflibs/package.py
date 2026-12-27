@@ -17,11 +17,13 @@ class PyEcmwflibs(PythonPackage):
 
     license("Apache-2.0")
 
+    version("0.7.1", sha256="2fa7fb430fa4fcc09d4d341af74af8379135855fc38db6dd9c3acccf8e35eadf")
     version("0.6.1", sha256="9f2153d1b4a07038b975b7d6bb89bbf9e88d6bc4e2ef4d4e067e58a2fb5270d3")
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
+    depends_on("python@3.10:", type=("build", "run"), when="@0.7:")
     depends_on("py-setuptools", type="build")
     depends_on("py-findlibs", type=("build", "run"))
     depends_on("eccodes")
