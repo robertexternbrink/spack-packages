@@ -20,6 +20,7 @@ class RAdespatial(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.3-30", sha256="be2d8172ca61c2966ad26ceda06c34f6b2e94b1d40a6c560c5d26761412e0ffb")
     version("0.3-23", sha256="70e0878b13212f9c450bf1e2bd1c5be87a1e24fed942941855a8dd2dd0c05f33")
     version("0.3-21", sha256="4ff65f9bc05892a2d37d34ab2b77dbd24f980adc891f5f94f8e56aec771ea79f")
     version("0.3-20", sha256="f88e009563087c52af5be490bd111cc38b0b70437bbfa189e846080a069b64eb")
@@ -39,3 +40,6 @@ class RAdespatial(RPackage):
     depends_on("r-mass", type=("build", "run"))
     depends_on("r-shiny", type=("build", "run"))
     depends_on("r-vegan", type=("build", "run"))
+    depends_on("r-vegan@2.6-4:", type=("build", "run"), when="@0.3-30:")
+    depends_on("r@3.5.0:", type=("build", "run"), when="@0.3-26:")
+    depends_on("fortran", type="build", when="@0.3-26:")
