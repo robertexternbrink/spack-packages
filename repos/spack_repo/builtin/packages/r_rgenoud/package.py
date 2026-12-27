@@ -16,6 +16,7 @@ class RRgenoud(RPackage):
 
     license("GPL-3.0-only")
 
+    version("5.9-0.11", sha256="c69de33e05a73f6092f681e8ef6eb615db773a3b6012343356c0d3edf73cee8a")
     version("5.9-0.10", sha256="e644ee640a097ed2d32be03db3603259981656fa459922035a8c531d692acde9")
     version("5.9-0.3", sha256="31560a8dad791f9c47a673e90d397b3fc60da1a58be1ae1486ace90d988eb55f")
     version("5.8-3.0", sha256="9beb11b5edab3ab3aa6001daa39668b240a8e0328be9d55db4e23ff88ce3235d")
