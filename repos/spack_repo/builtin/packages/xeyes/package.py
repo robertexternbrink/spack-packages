@@ -16,6 +16,7 @@ class Xeyes(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.3.1", sha256="d223283270488b1a6b408d0e97bd69a7704cf6a9596c0320035d807e63cdc084")
     version("1.2.0", sha256="727e651fd4597f6aa131b67474372a081dccd28ea2cdd364f21dae6e59003ee8")
     version("1.1.2", sha256="4a675b34854da362bd8dff4f21ff92e0c19798b128ea0af24b7fc7c5ac2feea3")
     version("1.1.1", sha256="3a1871a560ab87c72a2e2ecb7fd582474448faec3e254c9bd8bead428ab1bca3")
@@ -30,5 +31,6 @@ class Xeyes(AutotoolsPackage, XorgPackage):
     depends_on("libxi@1.7:", when="@1.2:")
     depends_on("libxcb@1.9:", when="@1.2:")
 
+    depends_on("xproto@7.0.22:", type="build", when="@1.3.1:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
