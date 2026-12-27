@@ -19,6 +19,7 @@ class Twm(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.0.13.1", sha256="e16bdbc82ac57c096d606a90e63c42c73a4a8a6a8a04d97b7dad199f919c8471")
     version("1.0.12", sha256="4150c9ec595520167ab8c4efcb5cf82641a4c4db78ce0a1cb4834e6aeb7c87fb")
     version("1.0.11", sha256="410ecabac54e6db7afd5c20a78d89c0134f3c74b149bee71b1fec775e6e060cc")
     version("1.0.10", sha256="679a1d07078c918fa32454498dc15573b299bbb0f001499e213c408e4b2170f5")
