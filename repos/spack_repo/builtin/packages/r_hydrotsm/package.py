@@ -23,6 +23,7 @@ class RHydrotsm(RPackage):
 
     cran = "hydroTSM"
 
+    version("0.8-6", sha256="2b72dffd97b275e8a9cd119f23ac4ac554cd77006b453f082a2f0b39131e89cc")
     version("0.7-0", sha256="a6e1f0f74a5b8f3a7c05d020739342278b0a54e7b63a66a755db5599ebf94a8e")
     version("0.6-0", sha256="5be759845ce05ca579ed2657c85d497b78c3060d737e84fcd457153045db4ad7")
 
@@ -38,3 +39,4 @@ class RHydrotsm(RPackage):
     depends_on("r-automap", type=("build", "run"), when="@:0.6.0")
     depends_on("r-sp@1.1-0:", type=("build", "run"), when="@:0.6.0")
     depends_on("r-maptools", type=("build", "run"), when="@:0.6.0")
+    depends_on("r-timechange", type=("build", "run"), when="@0.8-6:")
