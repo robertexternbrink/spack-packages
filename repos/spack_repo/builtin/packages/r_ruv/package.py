@@ -27,6 +27,7 @@ class RRuv(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.9.7.2", sha256="83556e1a9257b0f2b1e8bbf8eb770ed8224f6f44f8e4308c6296ab4f5c473d23")
     version("0.9.7.1", sha256="a0c54e56ba3d8f6ae178ae4d0e417a79295abf5dcb68bbae26c4b874734d98d8")
 
     depends_on("c", type="build")  # generated
