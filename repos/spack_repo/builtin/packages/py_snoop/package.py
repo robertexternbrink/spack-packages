@@ -15,6 +15,7 @@ class PySnoop(PythonPackage):
 
     license("MIT", checked_by="jmlapre")
 
+    version("0.6.1", sha256="fb2ad19b99c5076889f58f002f22d811841b3066ef65ca2c75579fe100c39bb2")
     version("0.6.0", sha256="c615eddf84d8907f893dec7fde38768aa4b1d88d92d63055b6cfc07e5cde37ec")
     version("0.4.3", sha256="2e0930bb19ff0dbdaa6f5933f88e89ed5984210ea9f9de0e1d8231fa5c1c1f25")
 
