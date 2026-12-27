@@ -21,6 +21,7 @@ class RTximport(RPackage):
     bioc = "tximport"
 
     with default_args(get_full_repo=True):
+        version("1.42.0", commit="6083d08e976718dfedd3bff886bf8c8e5dc50a60")
         version("1.28.0", commit="9acd3640c034655ffba12044ed2982fab57d4fbb")
         version("1.26.0", commit="5ae7139edf9d3445210ea014026813fd030212a8")
         version("1.24.0", commit="58524f39bdd55299cfe80a726f99b714b724be20")
