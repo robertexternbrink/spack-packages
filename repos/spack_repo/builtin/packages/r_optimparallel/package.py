@@ -17,6 +17,7 @@ class ROptimparallel(RPackage):
 
     cran = "optimParallel"
 
+    version("1.0-3", sha256="1c23d8edcba7f10043112acd72be788fbaa44cfedd1b02f85b29b544814d426c")
     version("1.0-2", sha256="0f9bc62c23d9005130f2892bf5eaecf308fa48a727bdd5e19b7dcd1d95f30a9d")
 
     depends_on("r@3.5:", type=("build", "run"))
