@@ -19,6 +19,7 @@ class RVarselrf(RPackage):
 
     cran = "varSelRF"
 
+    version("0.7-9", sha256="05a2e00c90c7c5196138bf1f3c43665a19eef2a182c361f59ebca059ea545f6c")
     version("0.7-8", sha256="719487fb560cb4733816bafe4cbc958a132674825e3b9d4f82ce8f2003cd8940")
 
     depends_on("r@2.0.0:", type=("build", "run"))
