@@ -15,6 +15,7 @@ class RIlluminaio(RPackage):
     bioc = "illuminaio"
 
     with default_args(get_full_repo=True):
+        version("0.56.0", commit="326cbc67b43da3556c378e19847e33ae3888d984")
         version("0.42.0", commit="d72b85c57ea9bcba8d652e3a66fddf5dcc59dda6")
         version("0.40.0", commit="1d7045697eaf09e5c61447a6f61e2eeaaf7a5095")
         version("0.38.0", commit="b16231b7417b4d6e9cff1e2724ed3529871dff92")
