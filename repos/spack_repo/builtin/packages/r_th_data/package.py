@@ -14,6 +14,7 @@ class RThData(RPackage):
 
     cran = "TH.data"
 
+    version("1.1-5", sha256="c4dc350a34c674e6c96ee74c100a071a37a2fe924026f0ca1eed0958138e2660")
     version("1.1-2", sha256="47f94eb57b6fcef42efa30824c1356bf10529c4b94b0d0acdb787b434dddde73")
     version("1.1-1", sha256="edf3ab16b142f4c52d21fc64e41409ed138e5b3e142f2fae964b00f02d53dd7a")
     version("1.1-0", sha256="21b37e251da5635ae91668f64b4c6f6a7ccedbe1f01af769d30fb532af83113e")
