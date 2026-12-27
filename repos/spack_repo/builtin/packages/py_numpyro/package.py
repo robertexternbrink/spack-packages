@@ -17,6 +17,7 @@ class PyNumpyro(PythonPackage):
 
     license("Apache-2.0")
 
+    version("0.23.0", sha256="5feec292d6498b1ee357256116d8a05c0aa43d2bbb1634ef2ff6e4733ac6e7ab")
     version("0.22.0", sha256="d428b688f7c6d1f9089b730c242a3817452609e3672bd62bbc1b02ce17f069bb")
 
     with default_args(type="build"):
