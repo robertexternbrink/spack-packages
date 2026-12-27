@@ -20,6 +20,7 @@ class RGlobals(RPackage):
 
     license("LGPL-2.1-or-later")
 
+    version("0.21.0", sha256="2dd79a7b15a3da1f83ca87b170b6512d6235fa099da5435e8cc1ef68fd8b4145")
     version("0.19.1", sha256="b58d7ea423eb8772aa1be615d97722a6babf836360e01e533d176e108c216979")
     version("0.16.3", sha256="d73ced94248d8b81d29d774bdfc41496274d7da683a5d84440aed6a501a18c5b")
     version("0.16.2", sha256="682c26a95fa6c4e76a3a875be1a3192fc5b88e036c80dfa3b256add0336d770a")
