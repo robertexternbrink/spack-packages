@@ -16,6 +16,7 @@ class RRmysql(RPackage):
 
     cran = "RMySQL"
 
+    version("0.11.3", sha256="c4347bb35a31e96a63e562867a61130e38b9c69763fff366f10a919a8a0d798a")
     version("0.10.27", sha256="f1735b689cd9bdb9c776a16138eaa1f6c5cbdbab5c1d292e1240e3bbf105bfab")
     version("0.10.25", sha256="ed130f9bd80ea9fd5b4fdbb6fa094c35646354507de68eb3d19a3cbc8b5a4794")
     version("0.10.24", sha256="ca1b9aacab6d76866ba09210ae881c3a7555bd5144ea0a0a446fceff80637241")
