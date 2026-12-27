@@ -18,6 +18,8 @@ class PyDoxypypy(PythonPackage):
 
     license("GPL-2.0-only")
 
+    version("0.8.8.7", sha256="671ac8bb06927b78a924726187f6e3dde272ae960856ffc053e6e5bea42cd09e")
     version("0.8.8.6", sha256="627571455c537eb91d6998d95b32efc3c53562b2dbadafcb17e49593e0dae01b")
 
     depends_on("py-setuptools", type="build")
+    depends_on("py-chardet", type=("build", "run"), when="@0.8.8.7:")
