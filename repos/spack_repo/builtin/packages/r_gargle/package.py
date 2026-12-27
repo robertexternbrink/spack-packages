@@ -19,6 +19,7 @@ class RGargle(RPackage):
 
     license("MIT")
 
+    version("1.7.0", sha256="41f3d61cc735299fdf128a9f8380cf9fdd5597ec3eb259ed067613e8854272c8")
     version("1.6.1", sha256="0c72c60e5e448ad9db6d4f224654afa1a1d459d43f31c623c8117eba29850e5c")
     version("1.5.2", sha256="4a5beb046eb50a168b4baf5d1fcd8ac20d698e7fcb6b6ef46a436ded5b039001")
     version("1.4.0", sha256="8e0f1edf5595d4fd27bd92f98af1cc0c1349975803d9d6f3ff0c25ee2440498b")
@@ -49,3 +50,6 @@ class RGargle(RPackage):
 
         # Historical dependencies
         depends_on("r-rstudioapi", when="@:1.2.1")
+
+    depends_on("r@4.2:", type=("build", "run"), when="@1.7.0:")
+    depends_on("r-r6", type=("build", "run"), when="@1.7.0:")
