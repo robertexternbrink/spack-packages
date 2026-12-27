@@ -13,6 +13,7 @@ class PyAvro(PythonPackage):
     homepage = "https://avro.apache.org/docs/current/"
     pypi = "avro/avro-1.8.2.tar.gz"
 
+    version("1.12.2", sha256="e900e7b59a4781f63d9e935e88f6ec50c4d60be3f4adf9c63b51ed39d578fe08")
     version("1.12.0", sha256="cad9c53b23ceed699c7af6bddced42e2c572fd6b408c257a7d4fc4e8cf2e2d6b")
     version("1.11.3", sha256="3393bb5139f9cf0791d205756ce1e39a5b58586af5b153d6a3b5a199610e9d17")
     version("1.11.1", sha256="f123623ecc648d0e20ce14f8ed85162140c13cc4b108865d1b2529fbfa06c008")
@@ -22,7 +23,10 @@ class PyAvro(PythonPackage):
 
     depends_on("py-setuptools", type="build")
     depends_on("py-setuptools@40.8.0:", when="@1.11.1:", type="build")
+    depends_on("py-setuptools@78.1.0:", type="build", when="@1.12.2:")
     depends_on("python@2.7:", type=("build", "run"))
     depends_on("python@3.6:", when="@1.11.1:", type=("build", "run"))
     depends_on("python@3.7:", when="@1.12:", type=("build", "run"))
+    depends_on("python@3.9:", type=("build", "run"), when="@1.12.1:")
+    depends_on("python@3.10:", type=("build", "run"), when="@1.12.2:")
     depends_on("py-typing-extensions", when="^python@:3.7", type=("build", "run"))
