@@ -18,6 +18,7 @@ class RCorrplot(RPackage):
 
     license("MIT")
 
+    version("0.95", sha256="84a31f675041e589201b4d640753302abc10ccc2c0ca0a409b5153861989d776")
     version("0.94", sha256="8e855daf7392dfec8dab7da2845b6d01e24030837a66ce7d8d4673eb0a7e55f4")
     version("0.92", sha256="e8c09f963f9c4837036c439ebfe00fa3a6e462ccbb786d2cf90850ddcd9428bd")
     version("0.84", sha256="0dce5e628ead9045580a191f60c58fd7c75b4bbfaaa3307678fc9ed550c303cc")
