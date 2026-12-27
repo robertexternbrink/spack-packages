@@ -17,6 +17,7 @@ class RPoorman(RPackage):
 
     license("MIT")
 
+    version("0.3.0", sha256="f297c514fbddaeafb730da31fd267dbc94bda1916ffdb893a35d253e54d92350")
     version("0.2.7", sha256="089418293cdfde3b46bf53e891a3a8ad924d953a1a7e5ae981de54ebde62b4aa")
     version("0.2.6", sha256="328e0a3e610f17e845d95cd9c0803e0367d6f5835706e8b0ed921fc500983774")
     version("0.2.5", sha256="b92b30ce0f4f02c4fa4a4e90673ef2e0ed8de9b9080dd064506581989fcc0716")
