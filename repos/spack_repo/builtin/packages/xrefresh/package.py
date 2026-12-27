@@ -16,6 +16,7 @@ class Xrefresh(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.1.1", sha256="59b685a378e55da7b554199f41b4f5a423ed1d86b4d2dfa2290751aa71b4e2ea")
     version("1.1.0", sha256="cbf0d3ed80f03188841a96ceb20e615b40a006e3928be2e179d9d5a0ded639b2")
     version("1.0.7", sha256="f2817920f119bd9146ed3cde223b8a4ab17cb72da4ece7bddde35e18b31aa337")
     version("1.0.6", sha256="0dda726365d341c00aed0f9cfebf3d2cfaa0c661212c73c0114cbb4ce92f357e")
