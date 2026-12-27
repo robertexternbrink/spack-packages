@@ -21,6 +21,7 @@ class RGamlss(RPackage):
 
     license("GPL-2.0-only OR GPL-3.0-only")
 
+    version("5.5-5", sha256="39e0e722915957f59b63b85bbcc97ecf5b48dd1e9a001d359fe1c1acbc9d631e")
     version("5.4-22", sha256="01e6908df92691147b884a8d58025473e18d7bf58d5f5a2d7e4f18b2a451fe2d")
     version("5.4-12", sha256="9f791039f7e5c3cf3f6a2da955994a8c41c43044a2d77d99b289e4f82118a6f0")
     version("5.4-3", sha256="6619d4fdc183ab492615d44961a126c827d18db20a0d59362e54de877f0a3076")
@@ -33,6 +34,7 @@ class RGamlss(RPackage):
     depends_on("c", type="build")  # generated
 
     depends_on("r@3.3.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@5.5-0:")
     depends_on("r-gamlss-data@5.0-0:", type=("build", "run"))
     depends_on("r-gamlss-dist@4.3.1:", type=("build", "run"))
     depends_on("r-nlme", type=("build", "run"))
