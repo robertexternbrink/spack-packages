@@ -17,6 +17,7 @@ class PyWub(PythonPackage):
 
     license("MPL-2.0")
 
+    version("0.5.1", sha256="d09964255a525fd393972078bec5c0c1518bd147e2cb8258ad7bf1cffc2ac0d4")
     version("0.4.0", sha256="1526aa392bccac71b872211c45f5b403ad3d55f5762e0ed34ff9086bc1dab6fd")
 
     depends_on("py-six", type=("build", "run"))
