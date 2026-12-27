@@ -27,6 +27,7 @@ class RGrbase(RPackage):
 
     cran = "gRbase"
 
+    version("2.0.3.1", sha256="5736d8aaec94f90567b3edafa3b95b2424e0723de85124449c1967c7e79927fa")
     version("2.0.2", sha256="36720e49b82e360166386c9b3bf17838aeb6d9b921e7e01d48f8a115f9a02e97")
     version("1.8.9", sha256="dacab442d896e4593c6196e8446b75c4144a1c4ebc3f039dc624516038193d7e")
     version("1.8.8", sha256="fdd5d1ca8adb74e8bd2b210c9a652a10e60a90b40450cd8a295b06af41acf9db")
