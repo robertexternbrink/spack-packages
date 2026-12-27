@@ -18,6 +18,7 @@ class RGgvis(RPackage):
 
     license("GPL-2.0-only OR custom")
 
+    version("0.4.10", sha256="22c0378c7ff3ab9fa8dfde839534eda61853a047e05b551fe701678c85347389")
     version("0.4.9", sha256="69b9d184789c90aedd2f336d43033a8b710a16b052580bf9e7ce229ac25ba12f")
     version("0.4.8", sha256="3d5480a0b97a57c26b595785f826b13d7695dab1f1dd8fcf5d7964fa8546a26a")
     version("0.4.7", sha256="9e6b067e11d497c796d42156570e2481afb554c5db265f42afbb74d2ae0865e3")
