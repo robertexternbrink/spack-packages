@@ -22,6 +22,7 @@ class RRgexf(RPackage):
 
     license("MIT")
 
+    version("0.17.0", sha256="4032f26f439c961fde89d963c970cc04ed8c43f81be928484fd41b05215f0a7e")
     version("0.16.3", sha256="cddcc58a10092cfea32999d7baaf6eae9b34e649a16627ee0b466a7cf2c339b0")
     version("0.16.2", sha256="6ee052b0de99d0c7492366b991d345a51b3d0cc890d10a68b8670e1bd4fc8201")
     version("0.16.0", sha256="2a671df9ac70cfefd4092754317cb28e32a33df345b80e1975bf838e838245ee")
@@ -32,3 +33,5 @@ class RRgexf(RPackage):
     depends_on("r-servr", type=("build", "run"), when="@0.16.0:")
 
     depends_on("r-rook", type=("build", "run"), when="@:0.15.3")
+    depends_on("r-htmlwidgets", type=("build", "run"), when="@0.17.0:")
+    depends_on("r-jsonlite", type=("build", "run"), when="@0.17.0:")
