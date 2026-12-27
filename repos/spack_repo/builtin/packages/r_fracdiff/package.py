@@ -19,6 +19,7 @@ class RFracdiff(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.5-4", sha256="c38ea9c377144a01e72c32f7fd30d6548f9795c1be909aab143b0efb26b42d9e")
     version("1.5-3", sha256="0f90946b4092feff93fad094a2c91bb47c8051595210e86c029c70238dbf7fc0")
     version("1.5-2", sha256="ac5f881330287f5bc68b5cdce4fb74156a95356ffb875ee171538bc44200f437")
     version("1.5-1", sha256="b8103b32a4ca3a59dda1624c07da08ecd144c7a91a747d1f4663e99421950eb6")
