@@ -15,6 +15,7 @@ class PyLanguageData(PythonPackage):
 
     license("MIT")
 
+    version("1.4.0", sha256="800e6457e7beda781c156e02d7707e38db2ded026472e07e2c055dc8446ee574")
     version("1.3.0", sha256="7600ef8aa39555145d06c89f0c324bf7dab834ea0b0a439d8243762e3ebad7ec")
 
     depends_on("py-setuptools@60:", type="build")
