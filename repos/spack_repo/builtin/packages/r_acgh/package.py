@@ -18,6 +18,7 @@ class RAcgh(RPackage):
     bioc = "aCGH"
 
     with default_args(get_full_repo=True):
+        version("1.92.0", commit="0020b862affc7b8bd3a889cc9e0ebed028ae628d")
         version("1.78.0", commit="75df3a4839af66ce177d1bbc3cec4ac03c21dc8e")
         version("1.76.0", commit="c6068522854ed0b1c3feb006619ef25590f70ad6")
         version("1.74.0", commit="e7ba380af0da138788eb6c86f5dbe453269c0810")
