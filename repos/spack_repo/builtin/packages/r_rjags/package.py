@@ -17,6 +17,7 @@ class RRjags(RPackage):
 
     license("GPL-2.0-only")
 
+    version("5-6", sha256="3fb96d1f3bfeea370d545e4f5f79bae17e3512dfa5a1555413c608f0ea6a4252")
     version("5-5", sha256="b9428948ab9a57924ed0602ca3828c89dda4c5032c402d9a881bdb97ba3b1de5")
     version("4-18", sha256="0809cfc23a3b539d8719de345812bb82f288e18617530b7012ec0c151477fdae")
     version("4-16", sha256="369d393e519ae26219ff44e6a8f07d9310a9bb06fa0ec9dcce33ce7c4bc7e7e7")
