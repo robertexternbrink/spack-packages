@@ -18,6 +18,7 @@ class Sessreg(AutotoolsPackage, XorgPackage):
 
     license("ICU")
 
+    version("1.1.4", sha256="b4ddc9aca858a4a31e871b5e133d4f44317292a0c50683511e6795ecab5561a5")
     version("1.1.3", sha256="6e3e917e881132a7a9ccb181ddd83fe08a99668892455d808c911ad38beea215")
     version("1.1.2", sha256="dbfe74c9af90696b2c6800bd58799e937a6a10eb48a49cc22053e3538fbe361a")
     version("1.1.1", sha256="3e38f72ff690eaffc0f5eaff533a236bb5e93d4b91ed4fff60e9a2505347d009")
