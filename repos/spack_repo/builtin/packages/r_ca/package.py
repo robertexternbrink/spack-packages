@@ -18,6 +18,7 @@ class RCa(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.72", sha256="9c3b6abf177d557df8c18316194f95a1e5456259a6d95a460ea052125cd3b153")
     version("0.71.1", sha256="040c2fc94c356075f116cc7cd880530b3c9e02206c0035182c03a525ee99b424")
 
     depends_on("r@3.0.0:", type=("build", "run"))
