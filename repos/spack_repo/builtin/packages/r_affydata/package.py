@@ -17,6 +17,7 @@ class RAffydata(RPackage):
     bioc = "affydata"
 
     with default_args(get_full_repo=True):
+        version("1.62.0", commit="567704043dabda087e4c6a7604d538bfb9d59af6")
         version("1.48.0", commit="037b86c86c114761ff1bcca64ab4e0bcd68063d3")
         version("1.46.0", commit="870745b886df9f1fbbd6130d266c0ef96f3afa66")
         version("1.44.0", commit="f18304a356cee8cd7297bab362b13c40e50439df")
