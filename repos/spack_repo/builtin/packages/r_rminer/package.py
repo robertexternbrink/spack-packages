@@ -30,6 +30,7 @@ class RRminer(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.5.0", sha256="9e9ca940b64c906983bd26312c8a5c042a43b373daa1999c671dc9752619967d")
     version("1.4.6", sha256="1f8bf7b3fbc887fd766568c1ec1f861021c962259354bd8967a61c1d0761cdf7")
     version("1.4.2", sha256="64444dcedcd17f2f26129819d6bd2f84d4bb59c8f65328b6054ef32cb9624fc2")
 
