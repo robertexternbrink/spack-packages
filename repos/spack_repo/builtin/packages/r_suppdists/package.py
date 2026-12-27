@@ -18,6 +18,7 @@ class RSuppdists(RPackage):
 
     cran = "SuppDists"
 
+    version("1.1-9.9", sha256="7fbc0881948841bed1915cd5b998164167b1a265da6d955a8e85a1fcb3dea926")
     version("1.1-9.7", sha256="6b5527e2635c0ff762eb7af8154704c85e66d7f79a9524089a5c98dfa94dab08")
     version("1.1-9.5", sha256="680b67145c07d44e200275e08e48602fe19cd99fb106c05422b3f4a244c071c4")
 
