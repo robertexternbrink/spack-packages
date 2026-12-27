@@ -15,6 +15,7 @@ class RNada(RPackage):
 
     cran = "NADA"
 
+    version("1.6-1.2", sha256="837dc66bc880285985ce1c0da9897f437207fad6ec69c3f0879fbaf4a4ace2b4")
     version("1.6-1.1", sha256="670ff6595ba074ed0a930b7a09624d5ef20616379a20e768c1a7b37332aee44a")
 
     depends_on("r@2.10:", type=("build", "run"))
