@@ -16,6 +16,7 @@ class Xscope(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.4.5", sha256="b9b85fff1c441f8da8831d4d7cc5c8a0f511b2c652a311cc399ba5ebbc8c8939")
     version("1.4.3", sha256="86f9da3cf0422b5964191c9e8f792e107577818de094b38db0a6dbce403a9b54")
     version("1.4.2", sha256="e12d634a69ce1ec36b0afd1d40814215e262801a030ddf83d7d0348cd046b381")
     version("1.4.1", sha256="f99558a64e828cd2c352091ed362ad2ef42b1c55ef5c01cbf782be9735bb6de3")
