@@ -13,6 +13,7 @@ class RMade4(RPackage):
     bioc = "made4"
 
     with default_args(get_full_repo=True):
+        version("1.88.0", commit="fcf22a536384c872ce8e59e2c0e8053432ba2d17")
         version("1.86.0", commit="e95e18a3e90a95f49c864ccfcce7250bd55ef41f")  # bioc 3.23
         version("1.82.0", commit="af8e708e74dff93eee6e67c9c2d73e7941be783f")  # bioc 3.21
 
