@@ -18,9 +18,11 @@ class Args(CMakePackage):
 
     license("MIT")
 
+    version("6.6.1", sha256="61cdbb13f55493e6ffe07018c86b17f9ff68a5c1059eb15f4f079e04429915ff")
     version("6.4.6", sha256="41ed136bf9b216bf5f18b1de2a8d22a870381657e8427d6621918520b6e2239c")
     version("6.2.3", sha256="c202d15fc4b30519a08bae7df9e6f4fdc40ac2434ba65d83a108ebbf6e4822c2")
     version("6.2.2", sha256="8016fb0fc079d746433be3df9cf662e3e931e730aaf9f69f2287eac79ac643c1")
     version("6.2.1", sha256="699b91fae4509b09974274838e2038612da24eeae89e62d0bc580457a9e261b0")
 
     depends_on("cxx", type="build")  # generated
+    depends_on("cmake@3.10:", type="build", when="@6.4.7:")
