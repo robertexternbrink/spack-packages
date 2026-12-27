@@ -21,6 +21,7 @@ class RCrul(RPackage):
 
     license("MIT")
 
+    version("1.6.0", sha256="c58f77ea1b5aae7ad2c10d598d50b1269596d2d78ce1ee9a80e1aca2485c5c09")
     version("1.5.0", sha256="db733778d2815f9d974b00e8df7c821cd638e069e08d73adfa606add201ebd9d")
     version("1.3", sha256="8058617d8b3724acb5b89d0e6e63f381df5c56565128b250a65eceb2b8081e2d")
     version("1.2.0", sha256="be1a149b21cf219ef55adfb56a6a5eb9892a9acf0d5f5421a22e52f2a7066f8c")
@@ -34,3 +35,5 @@ class RCrul(RPackage):
     depends_on("r-httpcode@0.2.0:", type=("build", "run"))
     depends_on("r-jsonlite", type=("build", "run"), when="@0.8.4:")
     depends_on("r-mime", type=("build", "run"))
+    depends_on("r-rlang", type=("build", "run"), when="@1.6.0:")
+    depends_on("r-lifecycle", type=("build", "run"), when="@1.6.0:")
