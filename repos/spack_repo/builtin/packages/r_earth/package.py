@@ -18,6 +18,7 @@ class REarth(RPackage):
 
     license("GPL-3.0-only")
 
+    version("5.3.6", sha256="caa8398705b3eb5d6e8972ab801596f177a30e8de8b821eea2cfbf26568c9fbd")
     version("5.3.3", sha256="786a0fcabb3db13e0e0a4ba61ecccb7e171030b39bc97926f8e7159485d2f572")
     version("5.3.2", sha256="c844d75edf9a2706a911bb05ed4287aad9acf6f3fed357e037763a300eac0bea")
     version("5.3.1", sha256="0bbe06ba974ceb8ec5de1d59cb53f9487d1828d7130fe2503c48b6cb449c4b03")
