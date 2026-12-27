@@ -29,6 +29,7 @@ class RNcdf4(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("1.24", sha256="6cba9907b093bf48e0239a903c64938a57d142e4fd5364eb1ee5e5eb97d959e0")
     version("1.23", sha256="8b05fee9f79dc0605e487dd5d031d2c7dcaedec8f47904983b1c26739894da89")
     version("1.21", sha256="2f5ae7def382c595c66b6ed0ea0529f8337108eb73de39939f9762f3fb21b30d")
     version("1.19", sha256="cb8d139211fc7475c435ce9f6a43e47710603409dc523b053c8b7de9848dfb63")
