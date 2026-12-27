@@ -16,6 +16,7 @@ class RA4reporting(RPackage):
     bioc = "a4Reporting"
 
     with default_args(get_full_repo=True):
+        version("1.62.0", commit="e35734a8c1b204c3dacb05e2cd0096f936aff8e9")
         version("1.48.0", commit="de8c4b76f6b7ef502d77d55289df0d64fe70447c")
         version("1.46.0", commit="00b82d25bef4d518ae92f615d3a6f7931c0618dc")
         version("1.44.0", commit="bfe83507daf53e2e327474ea3012f0dc920efac1")
