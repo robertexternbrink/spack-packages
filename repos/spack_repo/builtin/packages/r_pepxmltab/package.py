@@ -13,6 +13,7 @@ class RPepxmltab(RPackage):
     bioc = "pepXMLTab"
 
     with default_args(get_full_repo=True):
+        version("1.48.0", commit="d6c39562e2132d23ae1eb3d4b5140e8ef390fa0f")
         version("1.46.0", commit="a49de2215c3801a932d52aae976835b471946ae0")
 
     depends_on("r@3.0.1:", type=("build", "run"))
