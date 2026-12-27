@@ -15,6 +15,7 @@ class RMiniui(RPackage):
 
     cran = "miniUI"
 
+    version("0.1.2", sha256="017a481f7584d385241720f568323b8636ddad385e7098ceff5c12ebf879c22f")
     version("0.1.1.1", sha256="452b41133289f630d8026507263744e385908ca025e9a7976925c1539816b0c0")
 
     depends_on("r-shiny@0.13:", type=("build", "run"))
