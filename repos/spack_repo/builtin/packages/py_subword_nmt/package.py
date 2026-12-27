@@ -17,6 +17,9 @@ class PySubwordNmt(PythonPackage):
 
     license("MIT")
 
+    version("0.3.8", sha256="ea90813dc1292724d4cd57426640452e19c5461470a63653743122798d91fd53")
     version("0.3.7", sha256="5c3eafe8d85d872a3bbde722b130fb25db19cc7942561936bfae26b6daf51ba0")
 
     depends_on("py-setuptools", type="build")
+    depends_on("py-mock", type=("build", "run"), when="@0.3.8:")
+    depends_on("py-tqdm", type=("build", "run"), when="@0.3.8:")
