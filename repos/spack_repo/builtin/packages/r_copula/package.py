@@ -27,6 +27,7 @@ class RCopula(RPackage):
 
     license("GPL-3.0-or-later OR custom")
 
+    version("1.1-7", sha256="c988bd6681b5d2ec29682a03d0197298c16258e4e182579f2e97a019abac5b00")
     version("1.1-4", sha256="f4d78b7f4860797620dfe15c62cbeeb319b2dbbacab75062652d467c4ef6504f")
     version("1.1-2", sha256="88f9454d25e4dcdf53d8ca5156daf48e664769f5e13b1e835ed64f37251587d3")
     version("1.1-0", sha256="9ab76e6256534db2a18d3880143b8c67e385767010de861bbde25212aa75d924")
@@ -49,3 +50,4 @@ class RCopula(RPackage):
     depends_on("r-pcapp", type=("build", "run"))
     depends_on("r-pspline", type=("build", "run"))
     depends_on("r-numderiv", type=("build", "run"))
+    depends_on("r-cluster", type=("build", "run"), when="@1.1-7:")
