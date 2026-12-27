@@ -16,6 +16,7 @@ class PySnakemakeExecutorPluginKubernetes(PythonPackage):
 
     license("MIT")
 
+    version("0.5.1", sha256="bb4520264d9fd1dc80ee45ffcc0ce17fe387936c807ff2696c171d324e0bcc9d")
     version("0.2.2", sha256="08f7ea92cc288f0830f7bfc38112c9e4a03d623d84f8f80b0105cc179458fc4c")
     version("0.2.1", sha256="476c423cb33b71bff2ed11d2ec0aace8bb76e1b9667b408880bcbe2c7fdbe6ef")
     version("0.2.0", sha256="83981ad405515880b1b311129fd442c1e17902ee0a673ca14bab5b8ba31d7fbf")
