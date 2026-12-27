@@ -20,6 +20,7 @@ class RYarn(RPackage):
     bioc = "yarn"
 
     with default_args(get_full_repo=True):
+        version("1.40.0", commit="71138c136a3bb18e70c2811a13b330bf3f66788d")
         version("1.26.0", commit="54dac4a6afe6b036bac60482cf268aa0cf28cec4")
         version("1.24.0", commit="d3a9c5cc1f97bff111dc9332f32ded676e3709d3")
         version("1.22.0", commit="0d94152eee4224bf1ca467fad7f2b35c2e1df6b2")
