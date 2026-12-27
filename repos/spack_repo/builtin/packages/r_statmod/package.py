@@ -22,6 +22,7 @@ class RStatmod(RPackage):
 
     license("GPL-2.0-only OR GPL-3.0-only")
 
+    version("1.5.3", sha256="238c29536e2b060c888752d794c67ab71e735f779abff1e76f3f00e9d5354b7c")
     version("1.5.0", sha256="d61c3ef9b09d55b42e038f8d767fa483ebbdec2a9c7172b1b0ccda0ae0016ec9")
     version("1.4.37", sha256="90d2c8a79e0cb291f2685686436bcf4c5b9abd2efb84759a8553d1b1adb76913")
     version("1.4.36", sha256="14e897c83d426caca4d920d3d5bead7ae9a679276b3cb2e227f299ad189d7bc2")
