@@ -25,6 +25,7 @@ class RSseq(RPackage):
     bioc = "sSeq"
 
     with default_args(get_full_repo=True):
+        version("1.52.0", commit="ead2f42a0e0c812fcb0f38d5dbf898807a6f2a8e")
         version("1.38.0", commit="09242bb94d72ff13e3f18c3588934149f27ac374")
         version("1.36.0", commit="0345ac579c4bdcc9c42c24831ad86fc6225c5cb9")
         version("1.34.0", commit="882bea1664f55d85550a7185cbd4a0108c35df36")
