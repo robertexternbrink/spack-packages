@@ -25,6 +25,7 @@ class RLoo(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("2.10.1", sha256="a4c7759ec0923f775fd7b5e4cf8341e7f7c3520d6b68d2d5b3af0aafc465b432")
     version("2.9.0", sha256="e7544188a1d91ac2676109197a53b48624b19a4bec127597fde67419a148c186")
     version("2.8.0", sha256="aab727a95a2e1c0e5005188e7daa6eba52455fa0c5869130d53cee5a8963244c")
     version("2.6.0", sha256="66da60fdf53a62cbc93797fa696a4cc43bce77f1721dd4bc1a58d25b3f981210")
@@ -42,3 +43,5 @@ class RLoo(RPackage):
         depends_on("r-posterior@1.5.0:", when="@2.7.0:")
 
     depends_on("pandoc@1.12.3:")
+    depends_on("r@3.5:", type=("build", "run"), when="@2.10.0:")
+    depends_on("r-posterior@1.7.0:", type=("build", "run"), when="@2.10.0:")
