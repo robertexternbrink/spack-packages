@@ -30,6 +30,7 @@ class RPsych(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("2.6.9", sha256="81cfacc5254b139323275a35cf0238dbefd23783b6deb3f4e01a40b0f2b2147f")
     version("2.4.6.26", sha256="2d191a95e0107a7f402a17729916099dff201d20c4435f8bf43e6e8a2fbbd2be")
     version("2.3.3", sha256="94a9f3c39f8243573752709b89eb8068e11dbe809f86ecf0225fb429556efb6f")
     version("2.2.9", sha256="4cd518bff387fef95067696b0a0b323310e6f4a063c3d242f2a50bcb17675571")
