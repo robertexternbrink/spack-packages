@@ -12,6 +12,7 @@ class RFlashclust(RPackage):
 
     cran = "flashClust"
 
+    version("1.1-4", sha256="4ea74236921a05457bedeb7415323d4ca5479dcfa56f8ba5489de604c33db4e9")
     version("1.01-2", sha256="48a7849bb86530465ff3fbfac1c273f0df4b846e67d5eee87187d250c8bf9450")
 
     depends_on("c", type="build")
