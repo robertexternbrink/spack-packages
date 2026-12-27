@@ -17,5 +17,6 @@ class RBindr(RPackage):
 
     license("MIT")
 
+    version("0.2.0", sha256="02b26e73c2022203a0e6ab0193927e52817e1abdaf7b017ec95641a40383bea0")
     version("0.1.1", sha256="7c785ca77ceb3ab9282148bcecf64d1857d35f5b800531d49483622fe67505d0")
     version("0.1", sha256="cca166612eeafd6e1c961b34aaf177f9b47f8b4bc37520e277b9920eaa8b2535")
