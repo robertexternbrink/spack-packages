@@ -21,6 +21,7 @@ class RGlimma(RPackage):
     license("LGPL-3.0-only")
 
     with default_args(get_full_repo=True):
+        version("2.24.0", commit="959073ae28fe7286567ce656d5c540035565f148")
         version("2.22.1", commit="175f4cddf7aec00054f9519daaf6e6bd1e3f4a03")  # bioc 3.23
         version("2.22.0", commit="a28b515013b9d11b20c07b2501cceb4a2a9c886f")
         version("2.21.0", commit="c7699be21cd052f72182190de09591b8f5c808b5")
