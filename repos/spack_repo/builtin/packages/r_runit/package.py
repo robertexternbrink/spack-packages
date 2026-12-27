@@ -17,6 +17,7 @@ class RRunit(RPackage):
 
     license("GPL-2.0-only")
 
+    version("0.4.33.1", sha256="8528fa3ba8d04a6e71783f01ba3e1163b5900c6b3c2bc81bad2349e220197f05")
     version("0.4.33", sha256="b2a4c5afc7ef9534dac5006f6ef1b2af68630bb73eb74ef70ec7ed53dae6cb5f")
     version("0.4.32", sha256="23a393059989000734898685d0d5509ece219879713eb09083f7707f167f81f1")
 
