@@ -15,6 +15,7 @@ class PerlAlienLibxml2(PerlPackage):
 
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
+    version("0.20", sha256="56aae7b339bbeb02f77c5801f57a821be5791b51f43bf7f9062bb3bfa444c328")
     version("0.19", sha256="f4a674099bbd5747c0c3b75ead841f3b244935d9ef42ba35368024bd611174c9")
     version("0.10_01", sha256="2f45b308b33503292f48bf46a75fe1e653d6b209ba5caf0628d8cc103f8d61ac")
 
