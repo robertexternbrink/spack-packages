@@ -18,6 +18,7 @@ class RAdsplit(RPackage):
     bioc = "adSplit"
 
     with default_args(get_full_repo=True):
+        version("1.84.0", commit="e21cfd9e9e4c3caee35bf27816703cff91064ba6")
         version("1.70.0", commit="a08a994215a459b856eae051c778e2b9144f52d9")
         version("1.68.0", commit="705977b5e1cb7dd69793cc673fa215baaba42af5")
         version("1.66.0", commit="64580a6f7a9bc6b16334267c90df48fbb839cc16")
