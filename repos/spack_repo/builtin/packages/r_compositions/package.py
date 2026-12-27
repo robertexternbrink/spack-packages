@@ -18,6 +18,7 @@ class RCompositions(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("2.0-9", sha256="eda5f23c1ca20d3df454881e3dc45db87a4f408be6cdef2aee51dbed0ae297ff")
     version("2.0-8", sha256="c5063488f456992b5821458b3237322addffd3451ae91f9474707886971ef290")
     version("2.0-6", sha256="45d374ebfdcc2c9f6cc738d196caf83a2297ed2aefe2cc99007fcbeb78a61c34")
     version("2.0-4", sha256="7b9c7a3bf654fb02d9eb1b4a7566469b2f5232f3b2c1b324c02239fd31060faf")
