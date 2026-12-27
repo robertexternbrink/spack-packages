@@ -25,6 +25,7 @@ class RMagick(RPackage):
 
     license("MIT")
 
+    version("2.9.1", sha256="26ac6072279def657f7fef2875b23cff330dc1ab22a410f10daea56ed425219d")
     version("2.8.4", sha256="45c803370f0d96b729db8114b3e2187cbe6fac13133b67b96a91c8eae734ea0a")
     version("2.7.4", sha256="e28d67737590f8c19e4cf00a9c74e59d0e45f9ece363ed105b5f40e821e8f02f")
     version("2.7.3", sha256="83877b2e23ea43fbc1164de9c2422eafbe7858393ac384df5adf3a7eec122441")
@@ -38,3 +39,4 @@ class RMagick(RPackage):
     depends_on("r-magrittr", type=("build", "run"))
     depends_on("r-curl", type=("build", "run"))
     depends_on("imagemagick")
+    depends_on("r@4.1.0:", type=("build", "run"), when="@2.8.6:")
