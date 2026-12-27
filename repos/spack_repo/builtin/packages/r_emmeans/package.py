@@ -22,6 +22,7 @@ class REmmeans(RPackage):
 
     license("GPL-2.0-only OR GPL-3.0-only")
 
+    version("2.0.5", sha256="9d10dfee77a30f2bf711582a0dffb207ce198e1a988c2d7c83378053e99255ac")
     version("2.0.4", sha256="5da4b75d85bd1551e7547b0b39abfc220fc9fcb5ad400e9d58cdfdaa35b428cd")
     version("2.0.2", sha256="58d8586687a2aa4ad3f818904e059ea158e1853f3930994886143c2ce7944a46")
     version("2.0.0", sha256="9064dcd6fd2a6f88b5c77449d2c2d599eefc790c497a5ceb33b144ec8f446656")
