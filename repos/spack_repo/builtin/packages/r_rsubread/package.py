@@ -13,6 +13,7 @@ class RRsubread(RPackage):
     bioc = "Rsubread"
 
     with default_args(get_full_repo=True):
+        version("2.28.0", commit="ee4f9a78fb3eef07918b71721574adb8e663e450")
         version("2.26.0", commit="2c0bab403dc79708587393438b0634a0dc79a929")  # bioc 3.23
         version("2.22.1", commit="f06e38b33a12e2403dd467e4c7969596b6126741")  # bioc 3.21
         version("2.16.0", commit="62b92c9ed3fc2be89ed9f29e3db1809d1e115dbc")
