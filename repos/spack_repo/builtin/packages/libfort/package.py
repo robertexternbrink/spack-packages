@@ -15,6 +15,7 @@ class Libfort(CMakePackage):
 
     license("MIT")
 
+    version("0.5.2", sha256="244a38196162090a81e3b6be94c0451e17c916f0d5e0619a322eb70282d4aedf")
     version("0.4.2", sha256="8f7b03f1aa526e50c9828f09490f3c844b73d5f9ca72493fe81931746f75e489")
 
     variant("enable_astyle", default=False, description="Enable astyle")
@@ -27,6 +28,7 @@ class Libfort(CMakePackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("cmake@3.0.0:", type="build")
+    depends_on("cmake@3.10:", type="build", when="@0.5.0:")
 
     def cmake_args(self):
         args = [
