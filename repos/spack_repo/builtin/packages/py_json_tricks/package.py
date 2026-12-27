@@ -16,6 +16,7 @@ class PyJsonTricks(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("3.20.0", sha256="b363beae6336f405f9e32485e7356e904ff80c6953da3d76d5cf2c098746477a")
     version("3.17.3", sha256="71561eedad7c22dde019e9a38ff8c46ebd91da789e31e2513f627dd2cbbdbf56")
 
     depends_on("py-setuptools", type="build")
