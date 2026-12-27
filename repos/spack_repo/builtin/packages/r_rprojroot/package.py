@@ -18,6 +18,7 @@ class RRprojroot(RPackage):
 
     license("MIT")
 
+    version("2.1.2", sha256="253c58e06b04ea97c5fe0aae57a9c4dc47020b6a1f950325925e86967fc7c1b2")
     version("2.0.4", sha256="b5f463fb25a24dac7a4ca916be57dbe22b5262e1f41e53871ca83e57d4336e99")
     version("2.0.3", sha256="50604247470e910cecfe9b76df754bf96a0d701f81b732f7aa9c90a20d30f897")
     version("2.0.2", sha256="5fa161f0d4ac3b7a99dc6aa2d832251001dc92e93c828593a51fe90afd019e1f")
