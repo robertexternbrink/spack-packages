@@ -20,6 +20,7 @@ class PyParam(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("2.6.0", sha256="23b36fa5ccf4fc65d6d8a4dfbb17e4ab240e4808f33ad3f80eed8602e3acb282")
     version("2.2.1", sha256="ba1f7cec6455ea8ad96f641f4082759bf1057dcbe629aa79d956b25973252422")
     version("2.2.0", sha256="2ef63ef7aef37412eeb8ee3a06189a51f69c58c068824ae070baecb5b2abd0b8")
     version("2.1.1", sha256="3b1da14abafa75bfd908572378a58696826b3719a723bc31b40ffff2e9a5c852")
@@ -28,6 +29,7 @@ class PyParam(PythonPackage):
     depends_on("python@2.7:", when="@1", type=("build", "run"))
     depends_on("python@3.8:", when="@2:", type=("build", "run"))
     depends_on("python@3.9:", when="@2.2:", type=("build", "run"))
+    depends_on("python@3.11:", when="@2.5:", type=("build", "run"))
 
     depends_on("py-setuptools", when="@1", type="build")
 
