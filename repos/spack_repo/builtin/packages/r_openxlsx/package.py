@@ -19,6 +19,7 @@ class ROpenxlsx(RPackage):
 
     license("MIT")
 
+    version("4.2.9", sha256="67df942ce12f7557bfa937647bfbbdfa891608c094b246250b1f0856172001d6")
     version("4.2.6.1", sha256="c208c506a5d6a1d89a18c2b0bedceb467a461939128f2d7916efbf41e7a17aa9")
     version("4.2.5.2", sha256="ee7089e7e5832ef22ee0d0eebf7cca5096ce23afb2bcdb58700be62526fc9b67")
     version("4.2.5.1", sha256="64d224380809d8d19788b02daf9d6dae45262594b81f5e013d37d34daf0945c8")
