@@ -16,6 +16,7 @@ class RHypergraph(RPackage):
     bioc = "hypergraph"
 
     with default_args(get_full_repo=True):
+        version("1.86.0", commit="50c67e358b58b51d378d93188d018b0b6be64322")
         version("1.72.0", commit="1b619b8dfeaf13dca7857013495d52dcfe4276b4")
         version("1.70.0", commit="a5ffeafa8b999b5e7e77f93f4e6284abafc81621")
         version("1.68.0", commit="7d53b5050f4ebe0a7007c02b76e93498195da3a4")
