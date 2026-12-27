@@ -17,7 +17,9 @@ class PyProfilehooks(PythonPackage):
 
     license("MIT")
 
+    version("1.13.0", sha256="54a541cad49ddccee97b61a617404d7d736bf0bf79d36fbe2ac7caa3a1d9daaf")
     version("1.11.2", sha256="41a74c1abdc5eeaf7dec024e9e89627f70e158374d263a3098bef31a06d38ab2")
 
     depends_on("python@2.7:2.8,3.5:", type=("build", "run"))
+    depends_on("python@3.7:", type=("build", "run"), when="@1.13:")
     depends_on("py-setuptools", type="build")
