@@ -22,6 +22,7 @@ class RShinystan(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("2.7.0", sha256="ca57fb4fe0fc926cd903f6a8da920273906b38258db371460064f1619d4f9eb9")
     version("2.6.0", sha256="a084856a2d66d8744f2c72e3e19ca35e600a508ed7ef1f7ebed8c7fc0738d529")
     version("2.5.0", sha256="45f9c552a31035c5de8658bb9e5d72da7ec1f88fbddb520d15fe701c677154a1")
 
@@ -32,6 +33,7 @@ class RShinystan(RPackage):
     depends_on("r-dt@0.2:", type=("build", "run"))
     depends_on("r-dygraphs@1.1.1.2:", type=("build", "run"))
     depends_on("r-ggplot2@2.1.1:", type=("build", "run"))
+    depends_on("r-ggplot2@3.4.0:", type=("build", "run"), when="@2.7.0:")
     depends_on("r-gridextra", type=("build", "run"))
     depends_on("r-gtools", type=("build", "run"))
     depends_on("r-markdown@0.7.4:", type=("build", "run"))
