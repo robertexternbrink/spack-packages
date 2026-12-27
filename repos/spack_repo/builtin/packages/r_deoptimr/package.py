@@ -20,6 +20,7 @@ class RDeoptimr(RPackage):
 
     cran = "DEoptimR"
 
+    version("1.2-2", sha256="d121f283396a90bbdfd7ebcaeb34b6153d36475a1bfbf91d9415c7353fb251de")
     version("1.1-3", sha256="8dd8a61b07b02022493d7021dc62ef2c4dc2d596cff897846713c5f8dd784694")
     version("1.0-12", sha256="6136f98031bceaa691c5725222eca2d0f750a7b7fb60216480633635a9613d79")
     version("1.0-11", sha256="1874b30f4b75f9bfa891986598f1ebe1fce27fdced14f8f417d3535cac08165b")
