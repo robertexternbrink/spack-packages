@@ -21,6 +21,7 @@ class RSpdata(RPackage):
 
     cran = "spData"
 
+    version("2.3.5", sha256="034d35d93445c710a51b0cbd4def2d642791c51d6fc97a9bc721fe7dd3abb015")
     version("2.3.1", sha256="8c377f2123b7b274c5ca0de656ccd30aaba1b5b245be58a842395311ecc70075")
     version("2.2.2", sha256="878a58e98b6cf259432149ecb4e5d66ada59466e1b5b0dafa60ec839e90104ed")
     version("2.2.0", sha256="6e9c0a72f29021a84e9049b147c9e0186f14876a4a1663ad98bbb33440ee901f")
@@ -29,5 +30,6 @@ class RSpdata(RPackage):
     version("0.3.0", sha256="de24ea659541a6c795cd26a1f6a213e15061af9c97a24cba1c24ce30c6c24c98")
 
     depends_on("r@3.3.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@2.3.5:")
     depends_on("r-sp", type=("build", "run"), when="@0.3.8:")
     depends_on("r-raster", type=("build", "run"), when="@0.3.8:2.0.1")
