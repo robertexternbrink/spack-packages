@@ -16,6 +16,7 @@ class Xwd(AutotoolsPackage, XorgPackage):
 
     license("custom")
 
+    version("1.0.10", sha256="27c8f5cf7e3c76badfd5e93c57c347138d9e9e0d63ee7b31c845e7a62aaf45d4")
     version("1.0.8", sha256="066d10a1b66a47efd7caa7d7aa670c0c26ff90c8408f0e30b4dfb29dcb39d4c4")
     version("1.0.7", sha256="1c5e86806234a96a29c90be1872128293c6def5ba69ecb70e161efe325e2ba03")
     version("1.0.6", sha256="ff01f0a4b736f955aaf7c8c3942211bc52f9fb75d96f2b19777f33fff5dc5b83")
