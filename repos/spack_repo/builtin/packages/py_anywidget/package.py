@@ -15,12 +15,14 @@ class PyAnywidget(PythonPackage):
 
     license("MIT")
 
+    version("0.11.0", sha256="6695fbef9449cf8c27f421b96c5837aa37f909ec1f60cfa33add333e1b70b169")
     version("0.9.21", sha256="b8d0172029ac426573053c416c6a587838661612208bb390fa0607862e594b27")
     version("0.9.18", sha256="262cf459b517a7d044d6fbc84b953e9c83f026790b2dd3ce90f21a7f8eded00f")
 
     depends_on("py-hatchling", type="build")
     # from [tool.hatch.build.hooks.jupyter-builder]
     depends_on("py-hatch-jupyter-builder@0.5:", type="build")
+    depends_on("python@3.10:", type=("build", "run"), when="@0.10:")
 
     with default_args(type=("build", "run")):
         depends_on("py-ipywidgets@7.6:")
