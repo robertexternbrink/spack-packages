@@ -14,6 +14,7 @@ class PyDxfile(PythonPackage):
     homepage = "https://github.com/data-exchange/dxfile"
     url = "https://github.com/data-exchange/dxfile/archive/v0.4.tar.gz"
 
+    version("0.5", sha256="6317fa9f1b4f12039ca68eab2d9c96d95930499d084f5802a02bb49c5fb1c88d")
     version("0.4", sha256="b7729eebdc7c99a66a8b339fc10019aa8565e02bd12708540fb3f47935f004c7")
 
     depends_on("py-setuptools", type="build")
