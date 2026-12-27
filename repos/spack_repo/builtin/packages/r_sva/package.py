@@ -32,6 +32,7 @@ class RSva(RPackage):
     bioc = "sva"
 
     with default_args(get_full_repo=True):
+        version("3.62.1", commit="e60d65ad08c17820790a300953eb226c4f5e812e")
         version("3.48.0", commit="f1657af586d402598df71ade10dfeb28aa28b5c4")
         version("3.46.0", commit="4aac49cf806f05bb98e08a6be539adebbecbfdb2")
         version("3.44.0", commit="45ab2c1d6643bcda4de2d95a81b9b28d33a1a8a1")
