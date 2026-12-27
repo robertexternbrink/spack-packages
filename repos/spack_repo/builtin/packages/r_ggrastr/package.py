@@ -19,6 +19,7 @@ class RGgrastr(RPackage):
 
     license("MIT")
 
+    version("1.0.3", sha256="abec7e12b228eaa8999a3728b6cadf48a93d3a1cf81e5df804d64751408610bb")
     version("1.0.2", sha256="cb27406dca99cea6440adf6edb7eb53141b60322452f5a5d4409e36516ad20d1")
     version("1.0.1", sha256="82d6e90fa38dec85e829f71018532ed5b709a50a585455fc07cb3bae282f5d1f")
 
