@@ -19,6 +19,7 @@ class RAnaquin(RPackage):
     bioc = "Anaquin"
 
     with default_args(get_full_repo=True):
+        version("2.38.0", commit="990814dc8380e5cf0e3067d20c60ecc907dfc142")
         version("2.24.0", commit="0eefabdc4036b98505032c460d08375839b1fc3e")
         version("2.22.0", commit="d848a9bd7bf9d1d62202cc477300bf1a65b3e36c")
         version("2.20.0", commit="61598dd3430b09b57f31d7d550ea95126a2d73c8")
