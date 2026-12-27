@@ -15,10 +15,12 @@ class PySubmitit(PythonPackage):
 
     license("MIT")
 
+    version("1.5.4", sha256="7100848bd1cdda79c7196e54ee830793ae75fd7adde0c5bef738d72360a07508")
     version("1.4.5", sha256="d12cbbfc98a8c1777c4f6e87f73f063dafdba15653bca2984223b038d41f8223")
     version("1.3.3", sha256="efaa77b2df9ea9ee02545478cbfc377853ddf8016bff59df6988bebcf51ffa7e")
 
     depends_on("python@3.6:", type=("build", "run"))
+    depends_on("python@3.8:", type=("build", "run"), when="@1.5:")
     depends_on("py-setuptools", type=("build", "run"), when="@:1.4.1")
     depends_on("py-flit-core@3.2:3", type="build", when="@1.4.2:")
 
