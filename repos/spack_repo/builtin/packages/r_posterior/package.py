@@ -24,6 +24,7 @@ class RPosterior(RPackage):
 
     license("BSD-3-Clause")
 
+    version("1.8.1", sha256="cd37d441eedd4b4d3d37a65776364b42417031df9af144984c6b769cfc596bb6")
     version("1.7.0", sha256="430305bcceea4c09e04935e9b48ac1510fed88e89caded882846dc0d225780dc")
     version("1.6.0", sha256="34612a39fb15a8e3ba6ef5c32a041a4b5f77554216dd774563f46db1150bf40c")
     version("1.4.1", sha256="2b8953fa8d6890a105521023c431ddea725465eb95cf9454a88852e43ebb58d3")
