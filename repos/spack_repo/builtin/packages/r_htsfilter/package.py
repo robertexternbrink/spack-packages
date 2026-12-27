@@ -19,6 +19,7 @@ class RHtsfilter(RPackage):
 
     license("Artistic-2.0", checked_by="V-Karch")
 
+    version("1.54.0", commit="9f850094039869f41261d9ee4a019d75a844de4e")
     version("1.52.0", commit="40d85430756cfae72e7fc0ece7e8029266e784c6")
 
     depends_on("r@4.0.0:", type=("build", "run"))
