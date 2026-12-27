@@ -20,6 +20,7 @@ class RRncl(RPackage):
 
     license("BSD-2-Clause")
 
+    version("0.8.10", sha256="8c80ee535786a0bb4b87e27a89dc77b7ef5a4ac1427b5d48e6e8f4652e16db85")
     version("0.8.7", sha256="1d876e4f5f2b8a24cc3ea1002c29eedbc0ca96011b0fa15b085e5b75cfc7993a")
     version("0.8.6", sha256="fcc972c04fb43ace0876eb640a6433caddf6ec8304f7ceee37107d812ce68ffb")
     version("0.8.4", sha256="6b19d0dd9bb08ecf99766be5ad684bcd1894d1cd9291230bdd709dbd3396496b")
