@@ -18,6 +18,9 @@ class RLpsolveapi(RPackage):
     cran = "lpSolveAPI"
 
     version(
+        "5.5.2.0-17.15", sha256="ff5003da340bdd976b0f6d7f94729b3e24af5197086905895f5b07ee0168bd56"
+    )
+    version(
         "5.5.2.0-17.12", sha256="4f00a9d27055ddf3e2a4b0a529b720861b9f916f2ceb1fe0b71e4c52da5b70ef"
     )
     version(
