@@ -18,6 +18,7 @@ class Xbiff(AutotoolsPackage, XorgPackage):
 
     license("X11")
 
+    version("1.0.6", sha256="38d1f0ced514856a905088d7ff5fc6f465842528a6485bedbe9145356d9b14f8")
     version("1.0.4", sha256="8a0ca5628e6893340a2448b461a103b48a174ae777500beb9a9f56f99330ce62")
     version("1.0.3", sha256="b4b702348674985741685e3ec7fcb5640ffb7bf20e753fc2d708f70f2e4c304d")
 
@@ -25,9 +26,11 @@ class Xbiff(AutotoolsPackage, XorgPackage):
 
     depends_on("libxaw")
     depends_on("libxmu")
+    depends_on("libxt@1.1:", when="@1.0.5:")
     depends_on("libxext")
     depends_on("libx11")
 
     depends_on("xbitmaps")
+    depends_on("xproto@7.0.25:", type="build", when="@1.0.5:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
