@@ -20,6 +20,7 @@ class RTmixclust(RPackage):
     bioc = "TMixClust"
 
     with default_args(get_full_repo=True):
+        version("1.36.0", commit="e9bb2e1e33c99d26f6b547905b465134aeff62fa")
         version("1.22.0", commit="bb750ce4682542ba8e2cb5bfbdb5eff839ffacd4")
         version("1.20.0", commit="df27f53d088b02cf596504b44909f2762900ab49")
         version("1.18.0", commit="71f80a7ace481f46471f36c91223effb85e17186")
