@@ -16,6 +16,7 @@ class RGgnewscale(RPackage):
 
     license("GPL-3.0-only")
 
+    version("0.5.2", sha256="d765754060ea00a07c0fe9bb3e82e1f8b6acd18e2cbef084218c720a916358c8")
     version("0.5.0", sha256="b7f0dcb38d0e8cb4179d92f38b20489905ceb2a9602b68e2c72997d795c4df2d")
     version("0.4.8", sha256="c7fefa6941ecbc789507e59be13fa96327fe2549681a938c43beb06ca22a9700")
 
