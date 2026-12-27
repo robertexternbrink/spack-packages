@@ -20,6 +20,7 @@ class RAnnaffy(RPackage):
     license("LGPL-2.1-or-later")
 
     with default_args(get_full_repo=True):
+        version("1.86.0", commit="f0656f4e672ddec5c64797b39bfa36cb23db40fd")
         version("1.72.0", commit="7cb439706a7e93fb5b44ead374010077a44ea78b")
         version("1.70.0", commit="c99e81259adb39b5d8e954fd7afe7f93675229bc")
         version("1.68.0", commit="fa930c0bbdca9828a130ab06d86c65d451380830")
