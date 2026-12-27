@@ -20,6 +20,7 @@ class RKegggraph(RPackage):
     bioc = "KEGGgraph"
 
     with default_args(get_full_repo=True):
+        version("1.74.0", commit="4d9584991c69eb24e72f70fe0a287e9f04ef9385")
         version("1.60.0", commit="9fc1e371309193e7ff47b0e9d9937cbeed830a1c")
         version("1.58.0", commit="7c3f148b57903b8df517f94824f07f38bbd3b591")
         version("1.56.0", commit="e95cbf9f8a095d59b78a053463191b89c00d5ded")
