@@ -16,6 +16,7 @@ class PerlMathCephes(PerlPackage):
 
     license("Artistic-1.0")
 
+    version("0.5308", sha256="e5f6dbbf53d5f750e0e0fbcc751bc381b8642c54e311d227e25e8fa8b6ac1692")
     version("0.5305", sha256="561a800a4822e748d2befc366baa4b21e879a40cc00c22293c7b8736caeb83a1")
 
     depends_on("c", type="build")  # generated
