@@ -34,6 +34,7 @@ class RBayesm(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("3.1-7", sha256="d207debbb7c6a4e37ed2b45336df156e454f3a214d90d24e1bca8a2ba8704999")
     version("3.1-6", sha256="17d72b9cdc090845f98e7a04640380d0baef8bc23d1487c8f64dc192fdb93cb5")
     version("3.1-5", sha256="f223074ca41ede293b48350eac77a565e034f0f8cf3dd72d0e1d126cc58047a2")
     version("3.1-4", sha256="061b216c62bc72eab8d646ad4075f2f78823f9913344a781fa53ea7cf4a48f94")
