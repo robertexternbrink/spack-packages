@@ -18,6 +18,7 @@ class RMarray(RPackage):
     license("GPL-2.0-or-later")
 
     with default_args(get_full_repo=True):
+        version("1.92.0", commit="10d516f89394e5d5e114eb8e35cd91398c04eded")
         version("1.78.0", commit="97d74b2af40568eda445378b4708a2e2d33291cd")
         version("1.76.0", commit="88cb0fd21cc60ac65410ca4314eca2e351933ec5")
         version("1.74.0", commit="9130a936fffb7d2d445ff21d04520e78b62625ac")
