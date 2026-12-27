@@ -19,6 +19,7 @@ class RGgally(RPackage):
 
     cran = "GGally"
 
+    version("2.5.0", sha256="e84a4ee527dbd6d7a74cb90030d0c3ffadd0b93c239e3a89c1ecdf8f412a58ec")
     version("2.4.0", sha256="c8d458160e0c220bfeae49ceacd7762534a9ade7e75dfcd974c88c79aa8f7382")
     version("2.3.0", sha256="fe5eabe9eec66fd578ce244e291d0453846dd2181b39ca9039c157971ba16d09")
     version("2.2.1", sha256="8bb326665936a63f6eef92a2af1a11d1fae78dbd28d6980608d2b38ee1f586c6")
