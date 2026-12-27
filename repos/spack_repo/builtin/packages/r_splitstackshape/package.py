@@ -22,6 +22,7 @@ class RSplitstackshape(RPackage):
 
     license("GPL-3.0-only")
 
+    version("1.4.8.1", sha256="e5755c8fc413c1de632107046e0830606229c97c3ad1b68f49bb8957a127f3e8")
     version("1.4.8", sha256="656032c3f1e3dd5b8a3ee19ffcae617e07104c0e342fc3da4d863637a770fe56")
     version("1.4.6", sha256="b9888f9508babdb8e09f57674facaa8b158a06255ef1e61c8df813f58881860f")
     version("1.4.4", sha256="78c27fb55459b0cc858cef5c2201a10ae2472a1a0be179e05df05ced2f590f6e")
