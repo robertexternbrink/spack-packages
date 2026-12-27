@@ -13,6 +13,7 @@ class RUcscUtils(RPackage):
     bioc = "UCSC.utils"
 
     with default_args(get_full_repo=True):
+        version("1.10.1", commit="aff144d4d9034089c2f5787d59bba5347bcb7923")
         version("1.8.0", commit="e02c191d114d0507bd45df4d4bbbb48220383fbe")  # bioc 3.23
         version("1.4.0", commit="8ff250442d482b89dfc6c5c3449218228d6f8b2e")  # bioc 3.21
 
