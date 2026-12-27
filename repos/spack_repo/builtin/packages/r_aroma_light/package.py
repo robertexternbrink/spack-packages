@@ -18,6 +18,7 @@ class RAromaLight(RPackage):
     bioc = "aroma.light"
 
     with default_args(get_full_repo=True):
+        version("3.44.0", commit="5a50403323d7287dac12afb8ae8181c810bb5d49")
         version("3.30.0", commit="a1882c2126622cb389a7ef1ef5b5c565e603a282")
         version("3.28.0", commit="7749dd7033e9885ec2546a5cac0562bac2fea04d")
         version("3.26.0", commit="7ead7517a77bc8b4b4b42aace69957a17e8fe016")
