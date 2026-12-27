@@ -19,6 +19,7 @@ class RConstruct(RPackage):
 
     cran = "conStruct"
 
+    version("1.0.7", sha256="2101bcd0f69e048e98648517f8d38ea5b0d850730fca2811e2602910e5e8e73d")
     version("1.0.6", sha256="110982ed8036ccefb6bf662909779521e1b9095e9e0b5b99973df23171a5b502")
     version("1.0.5", sha256="4d953073bd1f374a91655b4889ab1b65d92a1c89ea39eb3dac5cd852a42b8a7c")
     version("1.0.4", sha256="4e585b718a361061bc1432cea46fc65f802fb0ef58e4516d33e1af99bbfe90ce")
