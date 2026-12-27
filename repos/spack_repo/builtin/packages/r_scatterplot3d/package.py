@@ -16,6 +16,7 @@ class RScatterplot3d(RPackage):
 
     license("GPL-2.0-only")
 
+    version("0.3-45", sha256="2ad524da39f0cb33547693bed52e3d8e917c28580671568036dc3c7a9ca48340")
     version("0.3-44", sha256="1c9c08348c3ed925f59df40cb73accc9e1a169ccfb1e8571f105f40fa98e6ec2")
     version("0.3-43", sha256="90d7bfb535b76008768306ea9209adfb48e0e07f36eabbb59ab6ddb6522f16a5")
     version("0.3-42", sha256="a9fedde70e1a846c4dcafbff20f115425206d507896d12c2b21ff052556c5216")
