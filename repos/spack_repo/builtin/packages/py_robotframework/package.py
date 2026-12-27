@@ -15,6 +15,7 @@ class PyRobotframework(PythonPackage):
 
     license("Apache-2.0")
 
+    version("7.5.1", sha256="bdbea9c9531cb44a88f1769b844e703fde16525d4d6a12e4bcc2240f3b39c63c")
     version("7.4.1", sha256="6fa65c2708f0d48dd7a05bea2dc96943d0e39fdac9b3eb7290e780200b2cec57")
     version("7.3.2", sha256="82e8bc68dea843a82e710c9b864535811e62bf6e03d3258d8cbb8c78eac30711")
     version("7.2.2", sha256="4581c3a0da0c655b629aa1b56e6ff69256abdfa7ab26ae49e52c264c61f175b0")
@@ -27,4 +28,6 @@ class PyRobotframework(PythonPackage):
     version("3.2.2", sha256="6b2bddcecb5d1c6198999e38aeaf4c0366542a5e7b5bd788c6a3a36b055d5ea2")
     version("3.2.1", sha256="9805faa0990125ff2c9689b673448d5f47e78470e7a8e95af1606a775fa8379f")
 
+    depends_on("python@3.6:", type=("build", "run"), when="@5:")
+    depends_on("python@3.8:", type=("build", "run"), when="@7:")
     depends_on("py-setuptools", type=("build", "run"))
