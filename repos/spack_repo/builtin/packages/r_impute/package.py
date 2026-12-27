@@ -18,6 +18,7 @@ class RImpute(RPackage):
         # This package didn't change since version 1.32.0 (bioc 2.11).
         # The latest 1.86.0 is provided just not to scare the users, although it is also spurious.
 
+        version("1.88.0", commit="30ba40368cdf00bdb6e9ada8c026c7db780eff22")
         version("1.86.0", commit="9d2f1a82ab21cbda0f76f735c07a141c7361dedc")  # bioc 3.23
         version("1.74.0", commit="6dc26573263e337d4b521f006701f022bbad21b9", deprecated=True)
         version("1.72.0", commit="638ac916464f5a392b947ef5bb426b8445d27325", deprecated=True)
