@@ -15,9 +15,12 @@ class PyFindLibpython(PythonPackage):
 
     license("MIT")
 
+    version("0.5.1", sha256="12a0fb39ff8dcc64ad0fd554b1bd142ea4a8c4c18e5da6043a547ce7b25559fe")
     version("0.3.1", sha256="4dd75e54c0828cfa8e97287565d2499a6bd6216140afdf251c87a456e8e52cd3")
     version("0.3.0", sha256="6e7fe5d9af7fad6dc066cb5515a0e9c90a71f1feb2bb2f8e4cdbb4f83276e9e5")
 
     depends_on("py-setuptools@42:", type="build")
     depends_on("py-setuptools@43:", when="@0.3.1:", type="build")
+    depends_on("py-setuptools@61.2:", type="build", when="@0.5:")
     depends_on("py-setuptools-scm+toml", when="@:0.3.0", type="build")
+    depends_on("python@3.9:", type=("build", "run"), when="@0.5:")
