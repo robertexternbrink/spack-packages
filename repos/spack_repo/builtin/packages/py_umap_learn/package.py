@@ -17,6 +17,7 @@ class PyUmapLearn(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("0.6.1", sha256="967fa6538cb24b1146eb2c95fe38c706bba28cdf07ff1a6db0908e534cb6e94d")
     version("0.6.0", sha256="2f56945fdf8470efc12dc79c91d8a091a33d1e03ea3251d76e019da8e3617c38")
     version(
         "0.5.3",
@@ -40,3 +41,4 @@ class PyUmapLearn(PythonPackage):
     depends_on("py-pynndescent@0.7:", type=("build", "run"), when="@0.6:")
     depends_on("py-pynndescent@0.5:", type=("build", "run"))
     depends_on("py-tqdm", type=("build", "run"))
+    depends_on("py-threadpoolctl@3.5:", type=("build", "run"), when="@0.6.1:")
