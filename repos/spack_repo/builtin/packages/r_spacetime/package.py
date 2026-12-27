@@ -21,6 +21,7 @@ class RSpacetime(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.3-4", sha256="0fe6f848f67babc74deb3cf7216d921f3cbf5454409fb28da70900863aa26e3d")
     version("1.3-1", sha256="1942a51949e82d19a652fc09e61d738f8eca6ed992783cc1d0164313d71521cf")
     version("1.3-0", sha256="2e9902a5c6f355f0b8e23237cf3b1553f22d7d79493bdbdb99e49104b9ef541b")
     version("1.2-8", sha256="4297a027ab4cff32e41cec65aa7d92af66c7a885fd2322b010b0af9a14f24c59")
