@@ -24,6 +24,7 @@ class RSparsematrixstats(RPackage):
     # the latest commit (or one of the latest ones) should be the one bumping
     # the r-sparsematrixstats version.
     with default_args(get_full_repo=True):
+        version("1.26.0", commit="f97d4e8c9d93340190039855f5a4566da4b5ba90")
         version("1.18.0", commit="172c63ee6c8fa200d2fda5546750ab5ac8ddd858")
         version("1.16.0", commit="2ad650c393497263c20d67d45d1a56ee6fa3b402")
         version("1.14.0", commit="2923a3bb4e59cf0e05f0e21a8e8df66e670c4abc")
