@@ -18,6 +18,7 @@ class RCallr(RPackage):
 
     license("MIT")
 
+    version("3.8.0", sha256="a16b50e41ddbbf2bac236572e3e68c4ef9c76b88faf5cf840c79524c49000b06")
     version("3.7.6", sha256="e4bce367e869e42eaeea05566d2033d8cee2103179b11cd9a401440b58a351f8")
     version("3.7.3", sha256="567bfedf073a1d4c5785f0553341608a214938110567b9a6495ff20ebb2fd04e")
     version("3.7.2", sha256="12da8a212679e450d8d43c3c6e61ed09b82047f376f316f6f6392f1638580307")
@@ -35,3 +36,4 @@ class RCallr(RPackage):
     depends_on("r-processx@3.5.0:", type=("build", "run"), when="@3.6.0:")
     depends_on("r-processx@3.6.1:", type=("build", "run"), when="@3.7.2:")
     depends_on("r-r6", type=("build", "run"), when="@3.0.0:")
+    depends_on("r-otel@0.2.0:", type=("build", "run"), when="@3.8.0:")
