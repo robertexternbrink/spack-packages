@@ -29,6 +29,7 @@ class RNimble(RPackage):
 
     license("BSD-3-Clause OR GPL-2.0-or-later")
 
+    version("1.4.3", sha256="4fc6001112535c6be6b77e45e67d38a4f3057b557eff375c5ff0ccc5f52d82bc")
     version("1.2.1", sha256="2e8571e73e5b7553ee84db376444c18e211d4ba542ed415004c5128cb6802587")
     version("0.13.1", sha256="dc70caab64a8a4e44fb13fa6d67f6f2a0453fa684669e24718758bb2a8cf8530")
     version("0.12.2", sha256="2af7a3ab159a7f0b3b4b139da1db45be4b602f2c0e115cb0403b060ab0101a1b")
