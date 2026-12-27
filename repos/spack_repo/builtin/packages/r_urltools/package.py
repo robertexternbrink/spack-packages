@@ -21,6 +21,7 @@ class RUrltools(RPackage):
 
     license("MIT")
 
+    version("1.7.3.1", sha256="f85bb761bb85beef98d34cef0030b589bb71c24cfebc1959b5954fb0676c8772")
     version("1.7.3", sha256="6020355c1b16a9e3956674e5dea9ac5c035c8eb3eb6bbdd841a2b5528cafa313")
 
     depends_on("c", type="build")  # generated
