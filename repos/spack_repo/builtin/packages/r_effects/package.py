@@ -17,6 +17,7 @@ class REffects(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("4.2-5", sha256="065318f44b87e5d2d58232843fd77ba38ddf40e50a2ca80e8265d83843b0ebb1")
     version("4.2-2", sha256="2fee322cee8f6eb634bcd54e7793a750c8196443cac176c6793ea854553a925a")
     version("4.2-1", sha256="5397254214d55eb0e0441786f9329f9e3e3ef864366c0a93f0adb941da147640")
     version("4.2-0", sha256="6833dfbc65f3f33191a24e9b0d2aa0c964caeebb6c4fd2036ad94ed2723a7a46")
@@ -29,4 +30,5 @@ class REffects(RPackage):
     depends_on("r-colorspace", type=("build", "run"))
     depends_on("r-survey", type=("build", "run"))
     depends_on("r-estimability", type=("build", "run"))
+    depends_on("r-estimability@1.4.1:", type=("build", "run"), when="@4.2-4:")
     depends_on("r-insight", type=("build", "run"))
