@@ -16,6 +16,7 @@ class RTsne(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.2-0", sha256="bd4cac1c63fbb04cd94eef05c451913bb87fd7a1a953d350d82a7065d468c5f2")
     version("0.1-3.1", sha256="14abc65bc0a3f3ed63c04dda19620e483a21d1f5f33feb74aba9f3221434d888")
     version("0.1-3", sha256="66fdf5d73e69594af529a9c4f261d972872b9b7bffd19f85c1adcd66afd80c69")
     version("0.1-2", sha256="c6c3455e0f0f5dcac14299b3dfeb1a5f1bfe5623cdaf602afc892491d3d1058b")
