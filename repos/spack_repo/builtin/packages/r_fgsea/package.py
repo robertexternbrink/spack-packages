@@ -20,6 +20,7 @@ class RFgsea(RPackage):
     license("MIT")
 
     with default_args(get_full_repo=True):
+        version("1.40.0", commit="a32f8144cce639416bd5e3e99dca19a8f4bbc74e")
         version("1.38.0", commit="1fe46448457d30235f6de4ab963026aed4a8edf0")  # bioc 3.23
         version("1.34.2", commit="6b80a59a37de433caaa735cb003177ccd3294b8a")  # bioc 3.21
         version("1.26.0", commit="102b439e2208ae415dc19d3d1ac8936f9c5999f1")  # bioc 3.17
