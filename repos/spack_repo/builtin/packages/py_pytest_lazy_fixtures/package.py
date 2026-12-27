@@ -15,6 +15,7 @@ class PyPytestLazyFixtures(PythonPackage):
 
     license("MIT")
 
+    version("1.4.1", sha256="8684abfd4914ea01f1e2f7b24524739344421d8f3f12286fb3100fb5681e1181")
     version("1.4.0", sha256="f544b60c96b909b307558a62cc1f28f026f11e9f03d7f583a1dc636de3dbcb10")
     version("1.3.4", sha256="7dd2c110830897b83f041d3a503cbdda10c98ced6dca7602fc43e2f6017c27ed")
 
