@@ -16,6 +16,7 @@ class RGoogleauthr(RPackage):
 
     cran = "googleAuthR"
 
+    version("2.0.2.1", sha256="c0d4f7e1189fb384e9ffd38a06c1b89dc5fc13b3e1246fe7c0eec8f3c2b9e07e")
     version("2.0.2", sha256="fd55c85b5f78aa52b6e5cabd4143162cb497ab7288c8db3676acf58a0f393996")
     version("2.0.1", sha256="9b19a63bc250151674f20b27389baa95c10cc62dc7c3c0ff12a8d684bdb8a14b")
     version("2.0.0", sha256="ba504baf3bde2e1b3e988bee7602df5765cc6ca542cf0ab76a782c4e60966feb")
