@@ -16,6 +16,7 @@ class RGamlssData(RPackage):
 
     cran = "gamlss.data"
 
+    version("6.0-7", sha256="8028c2453541a6dea92d587ca23cf7f79bae8fc9f3588bbff6ff7eea71d86771")
     version("6.0-6", sha256="bae0db19d95500b3f49f855d4ebd3ddb071c5e2d9104b27e0a73865f4909ab22")
     version("6.0-2", sha256="dbb3b6f855540928ccdbda497f8d552144895e34565799e8b595e704096db71e")
     version("5.1-4", sha256="0d3777d8c3cd76cef273aa6bde40a91688719be401195ed9bfd1e85bd7d5eeb5")
