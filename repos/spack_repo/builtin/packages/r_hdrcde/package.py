@@ -19,6 +19,7 @@ class RHdrcde(RPackage):
 
     license("GPL-3.0-only")
 
+    version("3.5.0", sha256="3affe9cafe987fd0973b54ed50a423de60ec6412aa1416733543448cddc5b32a")
     version("3.4", sha256="4341c6a021da46dcae3b1ef6d580e84dcf625c2b2139f537d0c26ec90899149b")
 
     depends_on("c", type="build")  # generated
