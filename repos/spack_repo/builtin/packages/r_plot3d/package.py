@@ -16,6 +16,7 @@ class RPlot3d(RPackage):
 
     cran = "plot3D"
 
+    version("1.4.2", sha256="88b17af8b0eeb16e0ab69378c800eb843f5834acc100eb79e54338b9f1a5fd75")
     version("1.4.1", sha256="db6df74844dda9177f2be024762b2f0e63182916e987a09480514d078d55d1f4")
     version("1.4", sha256="d04a45197646fb36bc38870c1c2351cb56b912bd772b1ebfa25eaeef35fda9c0")
     version("1.3", sha256="b9e4ec2789e34ad249318900e186868650e1a33466b385cb492a45466db3dfc9")
