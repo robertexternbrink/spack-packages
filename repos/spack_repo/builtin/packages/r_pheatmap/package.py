@@ -17,6 +17,7 @@ class RPheatmap(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.0.13", sha256="4ac34d4c5f787624f45cc98a97b8c28295c57eb635d1523554252c5a583142f7")
     version("1.0.12", sha256="579d96ee0417203b85417780eca921969cda3acc210c859bf9dfeff11539b0c1")
 
     depends_on("r@2.0:", type=("build", "run"))
