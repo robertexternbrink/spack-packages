@@ -24,6 +24,7 @@ class RRrcov(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("1.7-7", sha256="0b2f5a047903db0ace8f260d97e5aba56790619524883c0782c4aeb1eacd70f5")
     version("1.7-6", sha256="b8a2c07c42e4e76e9f90cb016cb72a40f6d2ce1f10d1753c06e3344f38e148de")
     version("1.7-2", sha256="0f01ed07cbc9e55dfcba27040a3f72237fb2fb86eda899472c2f96500220ecae")
     version("1.7-1", sha256="e115a09997b46c7eed33017f748632c7d50a95ad621f1f452f22dfc714c9a4e5")
