@@ -21,6 +21,9 @@ class RMemisc(RPackage):
 
     license("GPL-2.0-only OR GPL-3.0-only")
 
+    version(
+        "0.99.31.8.3", sha256="0dd517df7dc41e9d96dd857ddac8195141e09949dff91ebe688273b85400ae92"
+    )
     version("0.99.31.7", sha256="b403185850520db18ebd608df85c76df80e6c64af428cdc4e49c2fe487483637")
     version("0.99.31.6", sha256="52336b4ffc6e60c3ed10ccc7417231582b0d2e4c5c3b2184396a7d3ca9c1d96e")
 
