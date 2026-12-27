@@ -18,6 +18,7 @@ class RRmixmod(RPackage):
 
     license("GPL-3.0-only", checked_by="V-Karch")
 
+    version("2.1.12", sha256="f6941c839d46a6db5f399372ddd386b19c413625e4a5912ed320534ffaf448da")
     version("2.1.10", sha256="96d592c36a456ab744b5e885dbbc929e4d1d2a5f4d8489c9c224fe353f0af189")
 
     depends_on("c", type="build")
