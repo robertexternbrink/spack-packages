@@ -19,6 +19,7 @@ class RDbplyr(RPackage):
 
     license("MIT")
 
+    version("2.6.1", sha256="329ed7ca2ce851a452d5e28872d0cbee5a344052cbb8bc698d062689027ce15a")
     version("2.5.2", sha256="215ae869bcdfb55ea9391086a816185fdd7174579437252d5f96ba87ef6d3b89")
     version("2.5.0", sha256="bb475bdbe89487b189ecc257b5c92007a7458803c81aa77bfc4ed46f5f24bcff")
     version("2.3.2", sha256="0ddc00595ec6b21962d0bb6f470f5f7c9d61c74a4f92681a37e94e1295707fac")
@@ -94,3 +95,6 @@ class RDbplyr(RPackage):
         # Historical dependencies
         depends_on("r-ellipsis", when="@2.1.1")
         depends_on("r-assertthat", when="@:2.2.1")
+
+    depends_on("r@4.1:", type=("build", "run"), when="@2.6.0:")
+    depends_on("r-dplyr@1.2.0:", type=("build", "run"), when="@2.6.1:")
