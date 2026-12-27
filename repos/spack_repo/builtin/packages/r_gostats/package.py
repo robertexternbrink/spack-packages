@@ -17,6 +17,7 @@ class RGostats(RPackage):
     bioc = "GOstats"
 
     with default_args(get_full_repo=True):
+        version("2.80.0", commit="cadac1ff35ebee94a702ec632b606402672d5de7")
         version("2.66.0", commit="dbfc8a7646b53db53b0c329e0e1c77c0f202f08f")
         version("2.64.0", commit="62813253249dc02d2ddaafa7f0249e69d6f2c6b0")
         version("2.62.0", commit="217db032272010ebb8fe3af4647153428f42cd47")
