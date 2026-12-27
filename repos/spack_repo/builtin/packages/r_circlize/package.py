@@ -26,6 +26,7 @@ class RCirclize(RPackage):
 
     license("MIT")
 
+    version("0.4.18", sha256="3e875b9138763eefaa85599e287c6c1f1399f988522bc2c6270075d2cde5481b")
     version("0.4.16", sha256="16dc32c7704906d13a9e5281bb396e92fb89a6b17fa5e201953240726b650b67")
     version("0.4.15", sha256="d602d55313fe7c675109153d6ed3b99bdba5292e1deefed71d5a21e0db595cc7")
     version("0.4.13", sha256="6cbadbf8e8b1abbd71a79080677d2b95f2bdd18f2e4d707c32d5c2ff26c5369b")
