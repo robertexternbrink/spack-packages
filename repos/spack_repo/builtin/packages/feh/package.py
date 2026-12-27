@@ -21,12 +21,14 @@ class Feh(MakefilePackage):
 
     license("MIT-feh")
 
+    version("3.14", sha256="18d720b19b71f1c37fa730d73ae5fca00887266c75865fd4023c5a1226e42fa7")
     version("3.10", sha256="1d71d1f6dcfe9ffee5e2766969a11978f7eb4fac7d7ae556f104c11f9c57cc98")
     version("3.9.1", sha256="455c92711b588af149b945edc5c145f3e9aa137ed9689dabed49d5e4acac75fa")
     version("3.3", sha256="f3959958258111d5f7c9fbe2e165c52b9d5987f07fd1f37540a4abf9f9638811")
     version("3.1.1", sha256="61d0242e3644cf7c5db74e644f0e8a8d9be49b7bd01034265cc1ebb2b3f9c8eb")
 
     depends_on("c", type="build")  # generated
+    depends_on("coreutils~gprefix", type="build")
 
     depends_on("imlib2")
     depends_on("curl")
