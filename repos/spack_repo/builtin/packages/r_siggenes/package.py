@@ -18,6 +18,7 @@ class RSiggenes(RPackage):
     bioc = "siggenes"
 
     with default_args(get_full_repo=True):
+        version("1.88.0", commit="7ce6f6cc5dfcaba4762b64ad2c6566eacea928ea")
         version("1.74.0", commit="02e0e825eae0e1fa8ffda0c826ddc176cb67cb0a")
         version("1.72.0", commit="4f93d1a28087c941b275e6c6bae9e42d721cf422")
         version("1.70.0", commit="c263daa14cf87c61b41e3a9e88573ba339c66179")
