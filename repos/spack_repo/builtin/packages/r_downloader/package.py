@@ -21,6 +21,7 @@ class RDownloader(RPackage):
 
     license("GPL-2.0-only")
 
+    version("0.4.1", sha256="74595ff67e9600e3bbe25fa2daf2eec770fab9eaaea12e63b61a32086e035175")
     version("0.4", sha256="1890e75b028775154023f2135cafb3e3eed0fe908138ab4f7eff1fc1b47dafab")
 
     depends_on("r-digest", type=("build", "run"))
