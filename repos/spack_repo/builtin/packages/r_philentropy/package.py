@@ -23,6 +23,7 @@ class RPhilentropy(RPackage):
 
     license("GPL-2.0-only")
 
+    version("0.10.1", sha256="9d69d95382e3c060de8f5b1bc4453637a1e9d4ac8379e82344256d9ebccfa6ff")
     version("0.8.0", sha256="3aa6d4918168f4fe2c56ea3f26381b0ffc02f1d5b9b95e294bac1a34bf66be3e")
     version("0.7.0", sha256="ce72e2327aee80aeeb630caa33be6a35e4f2b8a7491842d8c21099b9c43584b7")
     version("0.6.0", sha256="138acf2aedab17c9d367def378e35c8aba80d9e786284b2866955cea1c24eeb6")
@@ -37,3 +38,4 @@ class RPhilentropy(RPackage):
     depends_on("r-poorman", type=("build", "run"), when="@0.6.0:")
 
     depends_on("r-dplyr", type=("build", "run"), when="@:0.5.0")
+    depends_on("r-rcppparallel", type=("build", "run"), when="@0.10.0:")
