@@ -22,6 +22,7 @@ class RDistributional(RPackage):
 
     license("GPL-3.0-only")
 
+    version("0.9.0", sha256="1ed9f98e6366665db372b6a048c1b598c66a03e104e572472c96417642bf7226")
     version("0.7.0", sha256="15f10bc388de532ba93a53af5048a4ecad9cde8d429e07299be70e05db7895a7")
     version("0.4.0", sha256="09b5f3279bed4c79575f75d5f7f5e3e593c7838434a78c89f0b7184e8f20e602")
     version("0.3.2", sha256="c883d633398233aee5a8ca6b587687f765bdfe0732a84e4961e7f71ac0d008f8")
