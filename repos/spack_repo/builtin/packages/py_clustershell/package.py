@@ -17,6 +17,7 @@ class PyClustershell(PythonPackage):
 
     license("LGPL-2.1-or-later")
 
+    version("1.10.1", sha256="dc56ba1dcee453914b6ee2783dcee6a5b220db64f8cb91fdfd8a73d57875cfb3")
     version("1.10", sha256="fda39e4fba3e6ae8f8c5b83c440d867de959a5dc24947ebf50d4cb092c1d282d")
     version("1.9.3", sha256="94c97e8de4d701ceb953772a4cfd88b60323dd5b50bfd9ad765e92fe543303f3")
     version("1.8.4", sha256="763793f729bd1c275361717c540e01ad5fe536119eca92f14077c0995739b9d7")
