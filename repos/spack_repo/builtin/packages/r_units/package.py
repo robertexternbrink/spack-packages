@@ -23,6 +23,7 @@ class RUnits(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.1-2", sha256="83e1c189b2aa115ee367e6886359877f15a56ced5b7ad355e151a1fb7f7bd237")
     version("1.0-1", sha256="09ec534a9d4ab7f171809cad1788074452f9b30620d5f54d959d799f5952fbf3")
     version("0.8-5", sha256="d95e80af760b053e10a1e33ce1f0c1280a84e84bd4b1d9c34d1fe9fc153603b1")
     version("0.8-1", sha256="d3e1ba246b4c97205bc3da3cf45d6b5bd5c196b8d421b84b4e94b2090985cd9a")
