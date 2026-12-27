@@ -21,6 +21,7 @@ class RSeuratobject(RPackage):
 
     cran = "SeuratObject"
 
+    version("5.4.0", sha256="11a748f7845115312021ee4e1e4c88f5a37546aa7d066f61652f09d81908f256")
     version("5.0.2", sha256="ded30d21f445b7e353fe4a0c4954d45ad19fbe162615d9addf6732f9318ba0cf")
     version("4.1.3", sha256="585d2754f6165a367f0f458523f0a25d4d4160c929c931b27c5603cc6bd986d3")
     version("4.1.2", sha256="6a5945f501b573dbe44a15e7d969e63fd5be0c4f8e9d716b71ca29f695236d0d")
