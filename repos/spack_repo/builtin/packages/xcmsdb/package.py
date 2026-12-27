@@ -19,6 +19,7 @@ class Xcmsdb(AutotoolsPackage, XorgPackage):
 
     license("custom")
 
+    version("1.0.7", sha256="2de6f66e1a25b7f6cbfb8f86b0e8da3fab454fc53a71b55a7705caf1a9d5677c")
     version("1.0.6", sha256="640b42c746eb34bdd71ca2850f2bc9fb0ade194c9f152a8d002425a0684df077")
     version("1.0.5", sha256="8442352ee5eb3ea0d3a489c26d734e784ef6964150c2a173401d0dc6638ca236")
 
