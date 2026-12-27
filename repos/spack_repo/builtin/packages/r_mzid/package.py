@@ -19,6 +19,7 @@ class RMzid(RPackage):
     bioc = "mzID"
 
     with default_args(get_full_repo=True):
+        version("1.52.0", commit="ffcc55acd71338782785ee2d0677628c15118f91")
         version("1.38.0", commit="d87d8b83d27876d3c12cd437499b87a5856f397d")
         version("1.36.0", commit="d6525edce3389fd4a05ff5fd42e9d611f00a545d")
         version("1.34.0", commit="bef64db159a0a4d241ba2ba271f70266c1522b2b")
