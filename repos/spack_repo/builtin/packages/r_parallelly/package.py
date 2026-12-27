@@ -25,6 +25,7 @@ class RParallelly(RPackage):
 
     license("LGPL-2.1-or-later")
 
+    version("1.50.0", sha256="a2f32b304f82d9d175084070e1937f5a845b3effd59f83cb341830b355bc6c7e")
     version("1.47.0", sha256="88c0f4515c71dfe70c3b22f488daa55d4c410865e0885e2df71fb6e3877797c4")
     version("1.45.1", sha256="6b5d3c0487fd8f9b05d98077c08919dc282bc9046c305efe49b34487ffbf485d")
     version("1.38.0", sha256="632c823c64d1bb840b2a5ff2cb2f5ffc743d62d5090a3cde55a2ebdde230d1aa")
@@ -36,3 +37,4 @@ class RParallelly(RPackage):
     version("1.23.0", sha256="376ce2381587380a4da60f9563710d63084a605f93aa364e9349f2523e83bc08")
 
     depends_on("c", type="build")
+    depends_on("r@3.3.0:", type=("build", "run"), when="@1.50.0:")
