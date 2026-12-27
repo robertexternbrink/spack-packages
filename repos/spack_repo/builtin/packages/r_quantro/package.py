@@ -20,6 +20,7 @@ class RQuantro(RPackage):
     bioc = "quantro"
 
     with default_args(get_full_repo=True):
+        version("1.48.0", commit="46e554fffc6479508b3f7f539f8654f124544e32")
         version("1.34.0", commit="c769d21ce5ccb6f33c35e6e1dbb901ea8afad4b1")
         version("1.32.0", commit="0c70b787866d915abb720f2ab326a83eb1e775b7")
         version("1.30.0", commit="e756c439cdc5a6fb4d7879aff56a8368475513b5")
