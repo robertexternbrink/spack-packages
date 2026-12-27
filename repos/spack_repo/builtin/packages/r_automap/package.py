@@ -18,6 +18,7 @@ class RAutomap(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.1-20", sha256="9f17322f57e5439df1a8cbaeacec605c6685558cf62f4dec0529bf900c6d98ed")
     version("1.1-9", sha256="f3070aed385352d2595ceddd74cb03cd71965f2e60b675832d16ec2ead6f3a43")
 
     depends_on("r@2.10.0:", type=("build", "run"))
