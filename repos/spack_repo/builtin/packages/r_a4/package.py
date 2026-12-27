@@ -16,6 +16,7 @@ class RA4(RPackage):
     bioc = "a4"
 
     with default_args(get_full_repo=True):
+        version("1.62.0", commit="45479430ebd08e65687d49796febf458d06b85f0")
         version("1.48.0", commit="89ef9f4afdde5270acecc7c65be3752b71237eba")
         version("1.46.0", commit="1b8f1300025fb0940e7f24cff7ffec9fca02d0e4")
         version("1.44.0", commit="5b0fc5a9971d8f3688ad1f88a4f5ee1498e91633")
