@@ -20,6 +20,7 @@ class RAffyrnadegradation(RPackage):
     bioc = "AffyRNADegradation"
 
     with default_args(get_full_repo=True):
+        version("1.60.0", commit="1c2c0ec4cb6aec72769d2288e5ee44d7bf17ce6c")
         version("1.46.0", commit="431ae61c9b3809829697ef71672c57171d93311e")
         version("1.44.0", commit="63881f41fc67cc7322b189446dcffb4e1060e303")
         version("1.42.0", commit="5775f41f538b3c8ee4d07d38cec1b49c548cebe6")
