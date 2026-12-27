@@ -22,6 +22,7 @@ class RTfisher(RPackage):
 
     cran = "TFisher"
 
+    version("0.2.1", sha256="48f3bf75b62d59561d39097862c9d2861afae5130ec8dcc1f6334fa1607a8584")
     version("0.2.0", sha256="bd9b7484d6fba0165841596275b446f85ba446d40e92f3b9cb37381a3827e76f")
 
     depends_on("r-sn", type=("build", "run"))
