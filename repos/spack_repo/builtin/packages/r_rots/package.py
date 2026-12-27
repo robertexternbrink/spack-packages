@@ -16,6 +16,7 @@ class RRots(RPackage):
     bioc = "ROTS"
 
     with default_args(get_full_repo=True):
+        version("2.6.0", commit="433064e407beb2b6bf272e32003b0c069bd92120")
         version("2.4.0", commit="a2b50206bab429a357ec81854c6a8226a78ceaba")  # bioc 3.23
         version("2.0.0", commit="d7e5c3989e56f46d80a43826d2e1e1c9d5cd80a5")  # bioc 3.21
         version("1.28.0", commit="032cb97ed6fe303758856c669a4f63fb9e43d124")  # bioc 3.17
