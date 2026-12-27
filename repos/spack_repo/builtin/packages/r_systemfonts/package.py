@@ -22,6 +22,7 @@ class RSystemfonts(RPackage):
 
     license("MIT")
 
+    version("1.3.6", sha256="a2696226793c8bd8eba401afc93c29f997e6e6e93ebc069c60e6a9e351e1d9fb")
     version("1.3.2", sha256="828a1780e540bd05107cd0a1ddfac6727de8aef1d6d82b43591dabaf753dd135")
     version("1.3.1", sha256="4392cbf7f97d335b61f7a70257faead2d45a3beeb76249d75a41e9ed82e4456d")
     version("1.1.0", sha256="1941069bd20320284ec026a38c53cb736be60bda431303ceaf8fd27ae13fb644")
