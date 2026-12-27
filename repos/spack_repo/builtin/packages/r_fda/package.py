@@ -20,6 +20,7 @@ class RFda(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("6.3.0", sha256="73ff60918267986b630cccda31beeb212fc5c7d6164e4cb3f7629d2583a76637")
     version("6.1.8", sha256="ef8d858a2879491aa2c441d171ba14462bf27852d16e8420fa49aab83f42c407")
     version("6.0.5", sha256="14445776fc65284cd6cae98e5b4dd14c2626d96db5f78c0fcc6aabce5419b8f1")
     version("6.0.3", sha256="205814b9812664e8201221f99e0e8391aa49dba2ae287dc404c57c0c492477d3")
