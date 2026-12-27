@@ -22,6 +22,7 @@ class REcp(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("3.1.6", sha256="e5c3ea82afd11452c6069ac27744f3de81e7e633189e1e5a5941dae1d786aac6")
     version("3.1.5", sha256="9e2389632447a80a5e9937f15a98c092c33f5460e6ceb904971fcff3eda8a29e")
     version("3.1.4", sha256="1b98bf25a7659517dc98d1b950fe2a5fed9ef8f750893b3a9e06e9c6d59cc04d")
     version("3.1.3", sha256="a80ab10bafe30cc96287b9220e44c4b4eda40f5dd0546e4d2a2e1baab514c058")
