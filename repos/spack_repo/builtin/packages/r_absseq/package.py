@@ -19,6 +19,7 @@ class RAbsseq(RPackage):
     bioc = "ABSSeq"
 
     with default_args(get_full_repo=True):
+        version("1.68.0", commit="dafb3bb8d940b6ac78db1dde16864c34d1c56e64")
         version("1.54.0", commit="5e7de8c2a6532073012660f22243c9f7a5568ef6")
         version("1.52.0", commit="07038c047775e17d5d29909927d2143efb63e9cb")
         version("1.50.0", commit="4f384d04ebaae6ea0b56e5cff9a9dcdcb6c8afb0")
