@@ -21,6 +21,7 @@ class RMockery(RPackage):
 
     license("MIT")
 
+    version("0.4.5", sha256="3a958424e908ec7e29a224c1754218970225ea019e959ee688d64215bebc64d4")
     version("0.4.4", sha256="072220a0f2455fca91649fc7ce4ed503cfaa965aa769d1bd0fd6622b222845c3")
     version("0.4.3", sha256="9fc9f1565c51e51b33634e9fc5328211559a561f095bc4d0fa8bd8b7533d476a")
     version("0.4.2", sha256="988e249c366ee7faf277de004084cf5ca24b5c8a8c6e3842f1b1362ce2f7ea9b")
@@ -29,3 +30,4 @@ class RMockery(RPackage):
     version("0.3.0", sha256="6d23461ce6ffdc707ac2fcef58c5942587fab4b2a794a3085ac858fe1beeaff9")
 
     depends_on("r-testthat", type=("build", "run"))
+    depends_on("r@3.6:", type=("build", "run"), when="@0.4.5:")
