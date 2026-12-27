@@ -20,6 +20,7 @@ class RRstantools(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("2.7.1", sha256="d8339de70d3b42c4fe77e53ba5a47a96abbffbcfe31619c608f67c44116b7d14")
     version("2.6.0", sha256="6fe4d8f48e42bb48a0d65aedf017b4e1a919a29e3431301cc0295f7777a7f837")
     version("2.4.0", sha256="bff72ca2f0352c6c5d2868823e286fdb73a6ead74508a4124cbcb222c83b4faa")
     version("2.3.1", sha256="82d4f2e884ffc894463bd37765606d5a9bef2ee631758840ec58636acdca6975")
@@ -36,3 +37,4 @@ class RRstantools(RPackage):
         depends_on("r-rcppparallel@5.0.1:", when="@2.1.1:")
 
     depends_on("pandoc")
+    depends_on("r-quickjsr", type=("build", "run"), when="@2.7.0:")
