@@ -31,6 +31,7 @@ class RParty(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.3-23", sha256="c35be7d9163effd2792ede17a8bddfe4312d6355132d19e3aa4e1defddad2867")
     version("1.3-17", sha256="f0e076b1e743cf50274b57d3a69526461fac5e499fc33d73825f293076f27d4b")
     version("1.3-13", sha256="def05e7f0c59f1b1ecf0ab3929cff75ae8c2691aaf52292cad4371281b897e7b")
     version("1.3-11", sha256="3ea41a1775d40bc6d0bdf657b98d939d99f98925ac985a31c969735c56618c9c")
