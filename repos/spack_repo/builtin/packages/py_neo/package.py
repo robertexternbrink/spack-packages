@@ -17,6 +17,7 @@ class PyNeo(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("0.14.6", sha256="450ee8704c61929ca85ce0e62c338c3c461c2325318703627d8a573f23779ab6")
     version("0.12.0", sha256="3b6ca4fc05dfdb4e953e253e70994bfbbc8fe2e90958fbda7fa5860caf3fa63a")
     version("0.11.1", sha256="f4a206044b332ad00b10072b0dc7a70b359fa365ec786f92ab757ef4ae588474")
     version("0.11.0", sha256="cdf8e1324a3fbbd1efd5618dcd37cfc497b1997923bd710b598472c1d846674a")
@@ -29,19 +30,23 @@ class PyNeo(PythonPackage):
     version("0.3.3", sha256="6b80eb5bdc9eb4eca829f7464f861c5f1a3a6289559de037930d529bb3dddefb")
 
     depends_on("python@3.8:", type=("build", "run"), when="@0.12.0:")
+    depends_on("python@3.10:", type=("build", "run"), when="@0.14.4:")
 
     # py-setuptools@:61 doesn't support PEP 621
     depends_on("py-setuptools@62:", type="build", when="@0.12:")
+    depends_on("py-setuptools@78.0.2:", type="build", when="@0.14.1:")
     depends_on("py-setuptools", type="build")
 
     depends_on("py-packaging", type=("build", "run"))
 
     depends_on("py-numpy@1.19.5:", type=("build", "run"), when="@0.12.0:")
+    depends_on("py-numpy@1.25.2:", type=("build", "run"), when="@0.14.4:")
     depends_on("py-numpy@1.18.5:", type=("build", "run"), when="@0.11.0:0.11.1")
     depends_on("py-numpy@1.16.1:", type=("build", "run"), when="@0.10.0:0.10.2")
     depends_on("py-numpy@1.13.0:", type=("build", "run"), when="@0.9.0")
     depends_on("py-numpy@1.7.1:", type=("build", "run"), when="@0.5.2:0.8.0")
 
     depends_on("py-quantities@0.14.1:", type=("build", "run"), when="@0.12.0:")
+    depends_on("py-quantities@0.16.4:", type=("build", "run"), when="@0.14.4:")
     depends_on("py-quantities@0.12.1:", type=("build", "run"), when="@0.9.0:0.11.1")
     depends_on("py-quantities@0.9.0:", type=("build", "run"), when="@0.5.2:0.8.0")
