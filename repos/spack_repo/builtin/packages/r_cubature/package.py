@@ -21,6 +21,7 @@ class RCubature(RPackage):
 
     license("GPL-3.0-only")
 
+    version("2.1.4-1", sha256="b0cf51f9179dc6d1efe4c0f548322c26119bee503e78f9a0d89aa465e8f8c257")
     version("2.1.1", sha256="b37220e733f4e610e089e69896f66dc5bc461478a040321c19600ec5d07ea684")
     version("2.0.4.6", sha256="330c9dc2be9bf6815473fd40efa8c2de47c1ed286cb097d0ff846b56c9e9f95a")
     version("2.0.4.5", sha256="a81f118e5b7950a4a29e5509f8a40d7b87544fb25783917242000561379c9023")
