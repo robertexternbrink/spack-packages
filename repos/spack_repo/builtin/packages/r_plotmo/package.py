@@ -18,6 +18,7 @@ class RPlotmo(RPackage):
 
     license("GPL-3.0-only")
 
+    version("3.7.1", sha256="c5ffd8b2a5e2156ab4182ae1f8501850eb60b72aba1cb5ca185e6661854e86cf")
     version("3.6.3", sha256="6917cd8185325f1f2998fb14def9e6a8d93f1b708cf70d7c443d3960c9189b7b")
     version("3.6.2", sha256="cde33a8ec558b12d8e11d7d0531e73f6678a25ee589b79897d2fc425a3fd353c")
     version("3.6.1", sha256="245a0c87f0cca08746c6fdc60da2e3856cd69b1a2b7b5641293c620d4ae04343")
