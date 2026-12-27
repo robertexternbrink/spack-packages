@@ -17,6 +17,7 @@ class RLhs(RPackage):
 
     license("GPL-3.0-only")
 
+    version("1.3.0", sha256="a820140d3da98a20440f6ffeac8322cc9fa7453d13bcd56c896f38c5b47a8d76")
     version("1.2.0", sha256="6b4b773c6b322f1ffb3e2ef49c244ec8a3958a0346a1cc8f42f0d0951e8b0724")
     version("1.1.6", sha256="e37fce44efe6a371677ba2f72f9e1e48270a0fdc60872d05def89270586cd23f")
     version("1.1.5", sha256="7a3c6fdcc953490e51026e17a0b1a9dc0ca8d03e6fc989457a7cdda2075b6339")
@@ -31,4 +32,5 @@ class RLhs(RPackage):
 
     depends_on("r@3.3.0:", type=("build", "run"))
     depends_on("r@3.4.0:", type=("build", "run"), when="@1.0:")
+    depends_on("r@4.1.0:", type=("build", "run"), when="@1.3.0:")
     depends_on("r-rcpp", type=("build", "run"), when="@1.0:")
