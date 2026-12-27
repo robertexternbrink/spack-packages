@@ -31,6 +31,7 @@ class RFpc(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("2.2-15", sha256="4361424308d85d51ea0898d62dea0b7c30a52c01d1062db0714f99f0f83597ca")
     version("2.2-12", sha256="555996b4c7e78a28067df25ac657b5065ec79b6b2cd76080382c2d5b43104787")
     version("2.2-10", sha256="99b4548f2eca1a092a31bc2fa4e4bd1d6b50fdfacf3218588c879ceec99147d2")
     version("2.2-9", sha256="29b0006e96c8645645d215d3378551bd6525aaf45abde2d9f12933cf6e75fa38")
