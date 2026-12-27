@@ -19,6 +19,7 @@ class RForeign(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.8-92", sha256="9f5742908755a90681766a68c5cd6a914b777edff7df04eda36615fc0f103cf8")
     version("0.8-87", sha256="1a24acf4c8e87acc740599e950388b88e5beab7e54f699a015366fbd86db2856")
     version("0.8-84", sha256="17edf302c7568a122dc496a61a4a886ef7c02224a235d945b473611c79c98549")
     version("0.8-83", sha256="87eae73f780b6bbcf0a45b3e21d1c87be0404aa2d5b455df92ab45516030721b")
