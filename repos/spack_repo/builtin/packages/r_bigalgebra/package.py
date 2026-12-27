@@ -23,6 +23,7 @@ class RBigalgebra(RPackage):
 
     license("LGPL-3.0-only OR Apache-2.0")
 
+    version("3.1.1", sha256="3b57d4c64ce5ce1274c9296b7b199734fb931c1e3c79e003e30c138335ef9120")
     version("1.1.1", sha256="fc6a48b940cca86caf8372648a1b1e4066f2f6d618a77303a1c8766c5b7bbf1f")
     version("1.1.0", sha256="e51530287a64826a3dfb55f41594bc8123b7b4c9b2074f6c8de218fa8b525734")
     version("1.0.1", sha256="ff7e261d0aa0e0f498e926d923ac62fc5cb783fa1f74bb2ff76a09167388a9d2")
