@@ -19,6 +19,7 @@ class RMapplots(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.5.3", sha256="3dae42ae4f6fbcb4483cd57c3ba93054d1bde78b4c75842d8330e8088ad99280")
     version("1.5.2", sha256="ed0e151d6865549d1a10882984a7fb29bc89a7b94ad69e512f90937b981c8a18")
     version("1.5.1", sha256="37e96d34f37922180e07bb63b4514e07d42eee5bbf0885b278286ee48cf142a3")
 
