@@ -15,6 +15,7 @@ class PyPytestMemray(PythonPackage):
 
     license("Apache-2.0")
 
+    version("1.11.0", sha256="d40a7914f63cf53d9cd3d1ed5bdaeb9039dde4821d80054fd678f3d4f2c1f13d")
     version("1.8.0", sha256="c0c706ef81941a7aa7064f2b3b8b5cdc0cea72b5277c6a6a09b113ca9ab30bdb")
 
     with default_args(type="build"):
@@ -22,5 +23,8 @@ class PyPytestMemray(PythonPackage):
         depends_on("py-hatch-vcs@0.3:")
 
     with default_args(type=("build", "run")):
-        depends_on("py-pytest@7.2:")
+        depends_on("python@3.8:")
         depends_on("py-memray@1.12:")
+        depends_on("py-memray@1.19.1:", when="@1.9:")
+        depends_on("py-pytest@7.2:")
+        depends_on("py-pytest@8:", when="@1.9:")
