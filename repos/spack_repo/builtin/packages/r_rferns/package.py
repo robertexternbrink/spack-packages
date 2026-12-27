@@ -17,6 +17,7 @@ class RRferns(RPackage):
 
     cran = "rFerns"
 
+    version("6.0.0", sha256="d55e69d6287d84abb2cf7296718767ce390c6a7720f7276d3c72daf705780bc9")
     version("5.0.0", sha256="78da671e18dc1fb499eddcc6db7eedd69cef673ba0b46c873bd95615cbb583fb")
     version("4.0.0", sha256="cc8cea0893390bf5db0fb0f59748d5bf6f29537d68bedca900268fd551489128")
     version("3.0.0", sha256="35e7e31a6497e415a0fe578678cf9b2f537b21319e4c015a1e2dade00310227c")
