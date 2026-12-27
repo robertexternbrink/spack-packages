@@ -25,6 +25,7 @@ class RJanitor(RPackage):
 
     license("MIT")
 
+    version("2.2.1", sha256="27c401302a62cafe8e68e66a51073834bc7930872282e0feb151d13629ae6cdf")
     version("2.2.0", sha256="29d5d0185e4e824bb38f905b158162a12f52dc01c2e8a487fc730ce46bf6baae")
     version("2.1.0", sha256="d60615940fbe174f67799c8abc797f27928eca4ac180418527c5897a4aaad826")
     version("1.2.0", sha256="5e15a2292c65c5ddd6160289dec2604b05a813651a2be0d7854ace4548a32b8c")
