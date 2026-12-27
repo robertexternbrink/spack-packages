@@ -17,6 +17,7 @@ class RMda(RPackage):
 
     license("GPL-2.0-only")
 
+    version("0.5-5", sha256="3351047bc55e678ba3cfb4590d1c253885c8cbcd4e3411582b9bde0a8a4062ce")
     version("0.5-4", sha256="f25f7f28807d0fa478b1b55eb9d026ebc30577d9d5ff288f9abfe1f3fdb8a759")
     version("0.5-3", sha256="bda6409c17f385fae97da458cc742334e7b47aab8217a975b7551e2e18d38463")
     version("0.5-2", sha256="344f2053215ddf535d1554b4539e9b09067dac878887cc3eb995cef421fc00c3")
