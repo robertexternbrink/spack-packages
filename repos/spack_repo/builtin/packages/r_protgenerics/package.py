@@ -15,6 +15,7 @@ class RProtgenerics(RPackage):
     bioc = "ProtGenerics"
 
     with default_args(get_full_repo=True):
+        version("1.46.0", commit="ed8a07caaa9c0f300833fc58f126312f08f224a6")
         version("1.32.0", commit="30c6458568c43fc7d769b0aef855d6e90b314eaa")
         version("1.30.0", commit="fcd566bf04034cf52db3338b5d6de7447443cf77")
         version("1.28.0", commit="cfcd0a9ebd642515764ba70c5c4e9c2a0f2f07ac")
