@@ -26,6 +26,7 @@ class RVsn(RPackage):
     bioc = "vsn"
 
     with default_args(get_full_repo=True):
+        version("3.82.0", commit="84f4741cb3a23077822f7cf8e1be4f1b1bdb5b2c")
         version("3.80.0", commit="6ef8b943d84723ce4b11fa8116ffc1dd22d46195")  # bioc 3.23
         version("3.76.0", commit="34cbab4d16e1c5d48ba45ae3c6c4fee2b7c9419c")  # bioc 3.21
         version("3.68.0", commit="b8c9cef9730a00a810e8ec08e472b26d0bff5357")  # bioc 3.17
