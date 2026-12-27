@@ -18,6 +18,7 @@ class RArgparse(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("2.3.3", sha256="e034345fa802f14deb32e53f9c7eecb5af3f25ccfc508b08c46718e3b1481ce0")
     version("2.2.3", sha256="a50cc4e1221f063e472a8cfe7e881a1d4abed5ef93cf40d5f65a2528cdfd2674")
     version("2.2.2", sha256="b62c9bf5e6ca35fb7a2e614a916815c04cbf6c6db3f89f99b4df76470a4a856d")
     version("2.1.6", sha256="2ad7faad795878b88969ac5d91ba38f4e96deb85dfea7148c3510f0eaa3de592")
