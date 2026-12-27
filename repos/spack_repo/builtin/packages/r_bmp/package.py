@@ -18,4 +18,5 @@ class RBmp(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.3.1", sha256="9e6c630e1bf9f516ea380a8da13de4c323c0dbfba48c59ad76b2d518e1c2b364")
     version("0.3", sha256="bdf790249b932e80bc3a188a288fef079d218856cf64ffb88428d915423ea649")
