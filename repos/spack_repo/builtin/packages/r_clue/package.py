@@ -14,6 +14,7 @@ class RClue(RPackage):
 
     license("GPL-2.0-only")
 
+    version("0.3-69", sha256="800e4c4bbf94e7ceb87fade16b6af5c964a3f4e07084e9fe025805b6e69a3fa8")
     version("0.3-65", sha256="bdf8fdd35fb2b1c65d09766da79d930fa664a00aa497f03b636400eecb623ef8")
     version("0.3-64", sha256="f45cb7a84c87ddca2b9f7c2ea9505016d002e6fda23322e6d57466c7a4de28af")
     version("0.3-62", sha256="575a3fa2c4aa1ae5c7e35f4462f2f331d291d87916aa12f0d11f61988d5e1ed2")
