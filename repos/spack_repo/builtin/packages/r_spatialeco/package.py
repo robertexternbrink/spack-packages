@@ -20,6 +20,7 @@ class RSpatialeco(RPackage):
 
     cran = "spatialEco"
 
+    version("2.0-5", sha256="ae12d6293dc13f160e396fd0b61d63fe4ec252d74ce3400da13fd40b5ba16eb8")
     version("2.0-2", sha256="533b8e938df196609a6c85270c0bdc279287c5ee222de9e05ac745713a3ab57c")
     version("2.0-0", sha256="9a2384e875ec465d1a2ccd392acc90d4469eb62babd32bb90e30b27a921153f6")
     version("1.3-7", sha256="38688466d9a2a56675e2fe45cf69833a163133ad3afb6f95e9ac2e8eab221b7a")
