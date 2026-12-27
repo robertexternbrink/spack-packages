@@ -19,6 +19,7 @@ class RLibcoin(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.0-13", sha256="bd93789d7a093b8d629d1052112feb6d84f0664bbcfb6bab7a3d5e6f1afde182")
     version("1.0-10", sha256="3023e0495d0789765bdf04c0ef0990a57b48fefa322c55f20e250d2d70d67eaf")
     version("1.0-9", sha256="2d7dd0b7c6dfc20472430570419ea36a714da7bbafd336da1fb53c5c6463d9eb")
     version("1.0-6", sha256="48afc1415fc89b29e4f2c8b6f6db3cffef1531580e5c806ad7cacf4afe6a4e5a")
