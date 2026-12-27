@@ -19,6 +19,7 @@ class RRcppziggurat(RPackage):
 
     cran = "RcppZiggurat"
 
+    version("0.1.8", sha256="2eb09c74ea01532f099fa44776f7f1e66ef6ef28d17c55744c254f8832b63e10")
     version("0.1.6", sha256="9c78255ca476c945c05a564d1e4da363de714d890e0e27f3b252fd73c50eed71")
 
     depends_on("c", type="build")  # generated
