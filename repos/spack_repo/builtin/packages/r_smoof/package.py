@@ -20,6 +20,7 @@ class RSmoof(RPackage):
 
     license("BSD-2-Clause")
 
+    version("1.7.0", sha256="c5a26f69ed23b16aa3ee98f045deb0de0b97a0bd1d2aac101c31e684afcb2801")
     version("1.6.0.3", sha256="af8664b152876c545f6545528de6e05a289d0714103fac7afc52960a9a855fb1")
     version("1.6.0.2", sha256="d82dba9702eade00afb84c2c12167de6cec790be7d23ac227f8fe705bdcefc93")
     version("1.5.1", sha256="cfb6f6460e9593351428656b225b5ba3867a216d35a05f2babdb20db6ba35306")
@@ -33,6 +34,7 @@ class RSmoof(RPackage):
     depends_on("r-checkmate@1.1:", type=("build", "run"))
     depends_on("r-bbmisc@1.6:", type=("build", "run"))
     depends_on("r-ggplot2@2.2.1:", type=("build", "run"))
+    depends_on("r-ggplot2@3.0.0:", type=("build", "run"), when="@1.7.0:")
     depends_on("r-rcpp@0.11.0:", type=("build", "run"))
     depends_on("r-rcpparmadillo", type=("build", "run"))
     depends_on("r-mco", type=("build", "run"), when="@:1.6.0.2")
