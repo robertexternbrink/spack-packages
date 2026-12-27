@@ -19,14 +19,22 @@ class PyVispy(PythonPackage):
 
     license("BSD-3-Clause", checked_by="Markus92")
 
+    version("0.17.0", sha256="20c2b51c3fc6f2700a648ede8560376dabdc5d258184cef8f6a34b3b4c80e46f")
     version("0.16.1", sha256="b93c32c85d08c06ae8f5e3177f9cfd6c495e1745f2120b777830adee5d9c3648")
     version("0.15.2", sha256="d52d10c0697f48990555cea2a2bad3f9f5a772391856fda364ea4bbc69fd075c")
     version("0.12.2", sha256="141c2ddccc1158555bc89f09010c4b1d754487e816357333f31e795a7146a024")
 
-    depends_on("py-setuptools@69.4.0:", when="@0.15:", type="build")
+    depends_on("python@3.10:", when="@0.17:", type=("build", "run"))
+    with when("@0.17:"):
+        depends_on("c", type="build")
+        depends_on("py-hatchling", type="build")
+        depends_on("py-hatch-vcs", type="build")
+        depends_on("py-hatch-cython", type="build")
+
+    depends_on("py-setuptools@69.4.0:", when="@0.15:0.16", type="build")
     depends_on("py-setuptools@30.3.0:", type="build")
-    depends_on("py-setuptools-scm@8.1: +toml", when="@0.15:", type="build")
-    depends_on("py-setuptools-scm", type="build")
+    depends_on("py-setuptools-scm@8.1: +toml", when="@0.15:0.16", type="build")
+    depends_on("py-setuptools-scm", when="@:0.16", type="build")
 
     depends_on("py-numpy@2:", when="@0.14.3:", type=("build", "run"))
     depends_on(
