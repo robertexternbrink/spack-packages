@@ -17,6 +17,7 @@ class RLavaan(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.7-4", sha256="e12f269a7272b6ca61dd1f0f116e1c8c8ff37122b31ccfb4a4b26b8236561be0")
     version("0.6-18", sha256="b907cacd6c4a2320138cb2206f17b60acf077453540bcb9cc94659fc9a48df51")
     version("0.6-15", sha256="9a43f3e999f9b3003a8c46a615902e01d6701d28a871d657751dd2ff3928ed9b")
     version("0.6-12", sha256="8048273e4102f8355ba123c8aff94a9e5a8e9ac9e02a73e986b106ceed4d079e")
