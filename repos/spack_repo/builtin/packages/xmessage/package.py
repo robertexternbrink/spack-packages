@@ -18,6 +18,7 @@ class Xmessage(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.0.7", sha256="273bf3a3d6bc874ad4cd9e6da6ca26942a9dbf8f2c3016b3ebb906420aeb00fb")
     version("1.0.6", sha256="46acfb25c531f59a24abc85b14b956c9c03c870757dddae4d6d083833924a071")
     version("1.0.5", sha256="99533a90ab66e268180a8400796950a7f560ea9421e2c3f32284cabc1858806b")
     version("1.0.4", sha256="883099c3952c8cace5bd11d3df2e9ca143fc07375997435d5ff4f2d50353acca")
@@ -29,3 +30,7 @@ class Xmessage(AutotoolsPackage, XorgPackage):
 
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        # The default points into libXt's installation prefix.
+        return [f"--with-appdefaultdir={self.prefix}/share/X11/app-defaults"]
