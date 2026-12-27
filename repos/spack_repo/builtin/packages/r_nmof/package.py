@@ -20,6 +20,7 @@ class RNmof(RPackage):
 
     cran = "NMOF"
 
+    version("2.12-0", sha256="f7c44c7570296ac50f1a1af7bf36e9ffc08b5e2adb9c31de502548d96aa6f0ef")
     version("2.8-0", sha256="6dc53a9be41e673e9b2fcb2783aa82090db5455f079b8aac4c388d679f6ec28a")
     version("2.7-1", sha256="b03e309df35b3fb0980c8a171e1cd1c69739fa6ab7a8992c043166fae4644e23")
     version("2.7-0", sha256="11eeda730262418f22d24d8f72d363a05ac4c3c1130b88f4eafb1b8d81c83160")
