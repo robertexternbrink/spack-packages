@@ -22,6 +22,7 @@ class RSpam(RPackage):
 
     license("LGPL-2.0-only OR BSD-3-Clause")
 
+    version("2.11-4", sha256="e206414c4220f0716fdc49654a3b450483920a5046f840f97452e1d93a689886")
     version("2.10-0", sha256="719c86a23801ecf051ffd8291912ee3567af4010e74af470fbf09e274728ac79")
     version("2.9-1", sha256="c32e219279988b1bfc258aaf64f5a46efa558202848a9ae64946ffbe8b497ddb")
     version("2.8-0", sha256="d98177435b028d1c706d0197ea8132bfaffae6052c3ce6064a7f64178512d6aa")
@@ -34,5 +35,6 @@ class RSpam(RPackage):
 
     depends_on("r@3.1:", type=("build", "run"))
     depends_on("r@3.5:", type=("build", "run"), when="@2.9-1:")
+    depends_on("r@4.0:", type=("build", "run"), when="@2.11-0:")
     depends_on("r-dotcall64", type=("build", "run"))
     depends_on("r-rcpp@1.0.8.3:", type=("build", "run"), when="@2.10-0:")
