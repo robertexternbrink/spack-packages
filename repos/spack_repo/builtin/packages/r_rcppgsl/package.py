@@ -25,6 +25,7 @@ class RRcppgsl(RPackage):
 
     cran = "RcppGSL"
 
+    version("0.3.14", sha256="1ff7fc159375ae063b434a8c509cffe2435d7ff7e19c7fa79538219db5905aaa")
     version("0.3.13", sha256="fe5e73bc119c6424e1a40b6fea17417a7bba93e81dbe9b7cf86dde9b8e8d93e7")
     version("0.3.12", sha256="9504effd4929101c20de2852c62180ae5e70bb2bbabcce2f5c7c02f641e3b9e2")
     version("0.3.11", sha256="f094ea26c99b04d9e203986a1f2003f02472ceca0e2ef1c3beefd3ae80aeada8")
@@ -34,4 +35,5 @@ class RRcppgsl(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r-rcpp@0.11.0:", type=("build", "run"))
+    depends_on("r-rcpp@1.1.1:", type=("build", "run"), when="@0.3.14:")
     depends_on("gsl")
