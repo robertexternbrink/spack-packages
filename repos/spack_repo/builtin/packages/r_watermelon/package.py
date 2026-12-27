@@ -16,6 +16,7 @@ class RWatermelon(RPackage):
     bioc = "wateRmelon"
 
     with default_args(get_full_repo=True):
+        version("2.20.0", commit="225091c1923b6934fb670b4a0e97d7a61c93a06a")
         version("2.6.0", commit="a46541ffcc08efebf08ea29cb214a45f51f5cb72")
         version("2.4.0", commit="31c15255511940b8b83d039c42ec89e43ceb0885")
         version("2.2.0", commit="6ec49efe98aef31d0789b31ab048eb46edec762c")
