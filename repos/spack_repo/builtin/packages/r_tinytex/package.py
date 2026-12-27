@@ -21,6 +21,7 @@ class RTinytex(RPackage):
 
     license("MIT")
 
+    version("0.62", sha256="c524363656ee4ebbc37242aa51f2f0efc8f3f14aeb976142a58f6774eecc89ce")
     version("0.59", sha256="0e855c6b5fbd5f1318eb5fdef24db1c71bd4c8f9478e352a2966e80227f3743e")
     version("0.52", sha256="932a713b9fdd52fe8869e8c38d03f15602f2c02ec543d4dabffde2a3981f513a")
     version("0.45", sha256="0c2fbbd09e80af80ca6b685bf0653f070da97b85413d39af966aba28f376e92c")
