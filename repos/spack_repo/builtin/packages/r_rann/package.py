@@ -19,6 +19,7 @@ class RRann(RPackage):
 
     cran = "RANN"
 
+    version("2.6.3", sha256="df64fe85e4ea0431bd10a33807dca1294d665aef7d5d27ed71527ab7c6ca4b65")
     version("2.6.1", sha256="b299c3dfb7be17aa41e66eff5674fddd2992fb6dd3b10bc59ffbf0c401697182")
 
     depends_on("c", type="build")  # generated
