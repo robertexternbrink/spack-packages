@@ -15,6 +15,7 @@ class PerlTextFormat(PerlPackage):
 
     license("Artistic-1.0")
 
+    version("0.63", sha256="fc64654f7d8da7071760ea0116e112b6d661b0a7bc3188dff1b2d52fb6a663cb")
     version("0.62", sha256="7d429057319e123c590ba0765334f0ade4a5eb9ea8db7c0ec4d3902de5f90404")
     version("0.61", sha256="bb8a3b8ff515c85101baf553a769337f944a05cde81f111ae78aff416bf4ae2b")
 
