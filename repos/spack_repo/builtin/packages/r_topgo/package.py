@@ -18,6 +18,7 @@ class RTopgo(RPackage):
     bioc = "topGO"
 
     with default_args(get_full_repo=True):
+        version("2.66.0", commit="2fa3352db18ff02d462ac2865e46b9520b5e94cc")
         version("2.64.0", commit="b79677356160ce5243f61c0bf4daf7b22e4d2e97")  # bioc 3.23
         version("2.60.1", commit="da4fb0f67b5b2650f737d50d9fa82d4f7ef3d05e")  # bioc 3.21
         version("2.52.0", commit="214db210d1757231eb9b2889288dc385553525cd")  # bioc 3.17
