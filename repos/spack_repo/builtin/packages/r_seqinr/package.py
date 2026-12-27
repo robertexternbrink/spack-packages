@@ -19,6 +19,7 @@ class RSeqinr(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("4.2-44", sha256="09dc45c9c3c23317c4bf3f661d9f6333a90818f29b32075b28dedf310febfd19")
     version("4.2-36", sha256="931a62a091a7aaaa5efadb1fe85f29e861e2506b75710ba3a6be9b58cb14b225")
     version("4.2-30", sha256="faf8fe533867eeef57fddfa6592e19d5984954d0670c6c7dbeab6411d55fee4b")
     version("4.2-16", sha256="c4f3253832fc255197bdce7b4dd381db606c6b787d2e888751b4963acf3a4032")
