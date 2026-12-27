@@ -25,6 +25,7 @@ class RMlr(RPackage):
 
     license("BSD-2-Clause")
 
+    version("2.19.4", sha256="957e15219b7bb2eddc5a3917fc1ba9835b6b8b62b749c0a917e9fe24c052dd11")
     version("2.19.2", sha256="85e67049f1067a7eae0f0e5b5c4e4e46a25407a17750512220f438a0fa5097c5")
     version("2.19.1", sha256="9d52afd54d9d5746e798134d5675818cee65caa53d7eaf317d46ba88d5865202")
     version("2.19.0", sha256="1149c9b453896481c85906045aa82d511d96979ddecbe5a3faf04f9f4a5e6113")
