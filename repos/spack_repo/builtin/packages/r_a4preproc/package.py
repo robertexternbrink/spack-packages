@@ -16,6 +16,7 @@ class RA4preproc(RPackage):
     bioc = "a4Preproc"
 
     with default_args(get_full_repo=True):
+        version("1.62.0", commit="6f70159d2862f5cf0babd92ca1d6c8ef0a80e26a")
         version("1.48.0", commit="d3bf8b82d7cabd2ef77253bb9a741dcde3ca3a41")
         version("1.46.0", commit="8463958692c73fd655a6dfec39ea99c915513719")
         version("1.44.0", commit="252381265b96b83803a93e0c2014dd6b0574e57f")
