@@ -16,6 +16,7 @@ class RAffycomp(RPackage):
     bioc = "affycomp"
 
     with default_args(get_full_repo=True):
+        version("1.90.0", commit="c0d80c19bc1880839fb550a4fdbfb9b5a42f0ae5")
         version("1.76.0", commit="8bfc628de26a739c5e0cb47aa22bfda7c8d0a922")
         version("1.74.0", commit="1160d6395f23085456938ba2bd38fb45597fc92f")
         version("1.72.0", commit="c52baea98b80abd4a99380ac9d4b68ef91869d40")
