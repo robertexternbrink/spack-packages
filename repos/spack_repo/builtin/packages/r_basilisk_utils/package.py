@@ -23,6 +23,7 @@ class RBasiliskUtils(RPackage):
     license("GPL-3.0-only")
 
     with default_args(get_full_repo=True):
+        version("1.26.0", commit="b2a3be64b710c68c9fd2e6c916c4d4b5f69d7529")
         version("1.12.0", commit="8314f9a72ecc0f20b180431aec93647320de8c2c")
 
     depends_on("r-dir-expiry", type=("build", "run"))
