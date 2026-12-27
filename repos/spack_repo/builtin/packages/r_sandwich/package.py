@@ -28,6 +28,7 @@ class RSandwich(RPackage):
 
     license("GPL-2.0-only OR GPL-3.0-only")
 
+    version("3.1-3", sha256="960006cf4fcbada936b43acd04ddd8c0d1255570f41dda046ce778873f546134")
     version("3.1-0", sha256="96b0e105ee50391a1fd286e9556ba6669f08565fa30788b1a21bc861b0a023fa")
     version("3.0-2", sha256="6e30b6b554eb19430a60c45a8132fb7918ddb0013577bf6a62caeb163bdfe2b4")
     version("3.0-1", sha256="f6584b7084f3223bbc0c4722f53280496be73849747819b0cb4e8f3910284a89")
