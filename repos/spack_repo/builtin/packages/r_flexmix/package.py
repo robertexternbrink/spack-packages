@@ -20,6 +20,7 @@ class RFlexmix(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("2.3-21", sha256="17428315f1cdb9d0b9e785c2557f77f1ab49b545c70c3770f85e5fef8b4163e6")
     version("2.3-19", sha256="adf5a40cbb6d45e3652c1666cb3ccdb9654e501fd685c091cad0686e62bc12e9")
     version("2.3-18", sha256="462201ef49088845c83083e4ed6725cf069aafb12a814041618aaf09ebd69b51")
     version("2.3-17", sha256="36019b7833032409ac61720dd625fa5a581a1d8bcba9045b04979c90907b5649")
