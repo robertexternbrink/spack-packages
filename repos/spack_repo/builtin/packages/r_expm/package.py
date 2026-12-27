@@ -17,6 +17,7 @@ class RExpm(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.0-1", sha256="2ebd117ac56b4581f3624c7f796af6460e71c655a7b3102b0d51de1e01534e4e")
     version("1.0-0", sha256="02c536f8f6af55b132210a50b1e9694a3549806bf97c49e0fe03595945aab254")
     version("0.999-7", sha256="28f249b914b8dd33eee16663fc793e57afd0e301e16067bf9f27fa8e591ba0f1")
     version("0.999-6", sha256="2c79912fd2e03fcf89c29f09555880934402fcb2359af8b4579d79b4f955addc")
