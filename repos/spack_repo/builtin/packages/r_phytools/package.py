@@ -33,6 +33,7 @@ class RPhytools(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("2.5-2", sha256="3c4facf55d3fffe97b9453bac3f6d398abed8b5896bc2b83bf6811957be27f01")
     version("2.3-0", sha256="973020a695be3fef94a37d7d6732d9352b66e44d30feb554d267b6aeb646d081")
     version("1.5-1", sha256="f8be59abbff1f5032be4523c361da53b0d5b71677fedebba6d7cbae2dca7e101")
     version("1.2-0", sha256="ba3c684118c0eaab4601b21988c553ce7ee019df1714d2ac8d4451075f843b86")
