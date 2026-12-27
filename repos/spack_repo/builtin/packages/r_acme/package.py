@@ -23,6 +23,7 @@ class RAcme(RPackage):
     bioc = "ACME"
 
     with default_args(get_full_repo=True):
+        version("2.70.0", commit="c00e445a7f15355b08d580031cfa44930a85f0af")
         version("2.56.0", commit="083af1249e67db11fd471babe67b146eb9c1700c")
         version("2.54.0", commit="8d39d9d6623adf427f5eba308790e1de01213870")
         version("2.52.0", commit="14a97c722d0201654af9e583e7e462b458c28a77")
