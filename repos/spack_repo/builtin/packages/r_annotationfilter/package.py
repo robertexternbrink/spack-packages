@@ -17,6 +17,7 @@ class RAnnotationfilter(RPackage):
     bioc = "AnnotationFilter"
 
     with default_args(get_full_repo=True):
+        version("1.38.0", commit="208180eb1b885a882c873e8bde46b96a78421196")
         version("1.24.0", commit="172d9c149d9025154f7b26982d07f571499b03e8")
         version("1.22.0", commit="c9fea4a829ce9419b6e0af987915b2d469358597")
         version("1.20.0", commit="2818aff6502fd6fe819521cd8d97695ef6f9198e")
