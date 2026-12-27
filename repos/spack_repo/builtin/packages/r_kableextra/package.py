@@ -19,6 +19,7 @@ class RKableextra(RPackage):
 
     cran = "kableExtra"
 
+    version("1.4.1", sha256="0bb002ac3151fdfe1cf9e2482c449710b620674a698e10d7a3f0e7242e90eb08")
     version("1.4.0", sha256="8fe2cc9fc2e8991685c4dc9e4904459e6f572c945319befde36d76f3ab527409")
     version("1.3.4", sha256="091ffac282cf9257edcec1a06da38b5e6516f111296bedb934e32f5692ffbbb0")
 
