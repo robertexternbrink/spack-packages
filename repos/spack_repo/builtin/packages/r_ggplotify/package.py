@@ -20,6 +20,7 @@ class RGgplotify(RPackage):
 
     license("Artistic-2.0")
 
+    version("0.1.4", sha256="19000b0273d792dffb6862d417fe7d259a3708b72bcce43623c1b14e0707e384")
     version("0.1.2", sha256="01bae5759e14e211bddb04413e094ba31399b513989894ea08602d202f990e87")
     version("0.1.0", sha256="178f73d6d3dc391c3efb1a62c95fe38587044f9e3288dffb915d3687941bb38a")
     version("0.0.5", sha256="035ea6a70023c4819c8a486d0fd94c2765aa4d6df318747e104eeb9829b9d65d")
@@ -31,3 +32,4 @@ class RGgplotify(RPackage):
     depends_on("r-yulab-utils", type=("build", "run"), when="@0.1.0:")
 
     depends_on("r-rvcheck", type=("build", "run"), when="@:0.0.5")
+    depends_on("r-rlang", type=("build", "run"), when="@0.1.3:")
