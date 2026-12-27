@@ -17,6 +17,7 @@ class RSeqlogo(RPackage):
     bioc = "seqLogo"
 
     with default_args(get_full_repo=True):
+        version("1.80.0", commit="b8490683719e00e129794571d7b6ae878793921f")
         version("1.66.0", commit="6214c1733fe25da86071afba4210068816e4d74f")
         version("1.64.0", commit="75ff6c0689fce541f054d33750acb6224d14ed4e")
         version("1.62.0", commit="f2d0b53b1411ea98299201a8125a85f4cbf7c9cd")
