@@ -22,6 +22,7 @@ class Flatcc(CMakePackage):
 
     license("Apache-2.0")
 
+    version("0.6.4", sha256="463c1cbc95777a01e103a6c961325f28e8876cb44a195b5c0f8d1117ae019580")
     version("0.6.1", sha256="2533c2f1061498499f15acc7e0937dcf35bc68e685d237325124ae0d6c600c2b")
     version("0.5.3", sha256="d7519a97569ebdc9d12b162be0f9861fdc2724244f68595264a411ac48e4e983")
     version("0.5.2", sha256="02dac93d3daf8d0a290aa8711a9b8a53f047436ec5331adb1972389061ec6615")
@@ -38,6 +39,7 @@ class Flatcc(CMakePackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("cmake@2.8:", type="build")
+    depends_on("cmake@3.16:", type="build", when="@0.6.2:")
 
     def cmake_args(self):
         # Spack handles CMAKE_INSTALL_PREFIX and CMAKE_BUILD_TYPE automatically
