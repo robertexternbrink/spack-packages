@@ -16,6 +16,7 @@ class RCompquadform(RPackage):
 
     cran = "CompQuadForm"
 
+    version("1.4.4", sha256="84af2087bf7cd6dfb7aa9468fd88939267559f46c0dc7bea9d010314f42fa143")
     version("1.4.3", sha256="042fc56c800dd8f5f47a017e2efa832caf74f0602824abf7099898d9708660c4")
 
     depends_on("c", type="build")  # generated
