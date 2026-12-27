@@ -19,6 +19,7 @@ class RTaxizedb(RPackage):
 
     license("MIT")
 
+    version("0.3.2", sha256="e9c2f7ca2bc6e7d6814f48a1237f5f7caf8cd904e744debf2ca412414638a521")
     version("0.3.1", sha256="452a1b8079e370c1f29a1ff40d731a5b04c935068b1d6b1c5d808e8bebbafd94")
     version("0.3.0", sha256="5f28338a233f0021097147e74c5f83107e5847de3413eceb308208e39af9fcb4")
     version("0.1.4", sha256="5a40569a2b5abe56201f112a10220150353412df39b7e8d21ea8698f424cf295")
@@ -36,3 +37,5 @@ class RTaxizedb(RPackage):
 
     depends_on("r-rpostgresql@0.4.1:", type=("build", "run"), when="@:0.1.4")
     depends_on("r-rmysql@0.10.11:", type=("build", "run"), when="@:0.1.4")
+    depends_on("r@4.1:", type=("build", "run"), when="@0.3.2:")
+    depends_on("r-vroom", type=("build", "run"), when="@0.3.2:")
