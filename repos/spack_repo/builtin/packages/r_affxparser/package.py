@@ -22,6 +22,7 @@ class RAffxparser(RPackage):
     bioc = "affxparser"
 
     with default_args(get_full_repo=True):
+        version("1.86.0", commit="8e9918a20ec0e6cab02bbc9a5d5ef0f8e7f519e0")
         version("1.72.0", commit="6e976af32f77835143f6b4e0c01c6016dc1b331c")
         version("1.70.0", commit="28f94cd3477e9500942be89cbcb5cad1bbb369fe")
         version("1.68.1", commit="821a01a2df18115a3b7864b3f45418255b7123eb")
