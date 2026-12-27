@@ -18,6 +18,7 @@ class RNetwork(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.20.0", sha256="55d956be5b4e0f56931fdf1f44ca66c7f1aaafd2b859a01901c2ff248cec851f")
     version("1.18.2", sha256="bf33892db9cabba9cd1597f09ef0e1277d63520a8cebd2d919e0d41fc706a27b")
     version("1.18.1", sha256="c80d70352967d8480cfa801f2a31bfe130e2ad4dbf2c07b0046e57f3013cd243")
     version("1.18.0", sha256="59f4b10174c87c8742c6b3c93c5e47833042375f5f872fdd23155b4a5244ce5b")
