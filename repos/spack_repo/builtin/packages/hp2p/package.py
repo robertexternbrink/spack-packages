@@ -19,6 +19,7 @@ class Hp2p(AutotoolsPackage):
     url = "https://github.com/cea-hpc/hp2p/releases/download/4.1/hp2p-4.1.tar.gz"
     git = "https://github.com/cea-hpc/hp2p.git"
 
+    version("4.2", sha256="bc20fd34e2d18d78c7c9b099c46095263bee11fef3d00be0b29a42460da8974f")
     version("4.1", sha256="e74fa1d442f4378a31f4b875760aaad98e23f6942f7de4cc1702ed9e95585c5e")
 
     depends_on("mpi", type=("build", "link", "run"))
