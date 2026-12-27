@@ -21,6 +21,7 @@ class RLeafem(RPackage):
 
     license("MIT")
 
+    version("0.2.5", sha256="6cab254e0c987495b517e550fa22b20128218195a87e98822a7750297f705246")
     version("0.2.3", sha256="defd5baa4383da4182e97d41145c7a9633a987de05c465eb99a7a452fbf375e3")
     version("0.2.0", sha256="97eb78b3eaf6012940f2c4f73effd8ff2d39aa46fef5f2ddf0005990b07dba8d")
     version("0.1.6", sha256="ca50e0a699f564449248511857a2df0d48cd07de3157e099478a19b533088156")
@@ -35,3 +36,4 @@ class RLeafem(RPackage):
     depends_on("r-raster", type=("build", "run"))
     depends_on("r-sf", type=("build", "run"))
     depends_on("r-png", type=("build", "run"))
+    depends_on("r-jsonlite", type=("build", "run"), when="@0.2.4:")
