@@ -22,6 +22,7 @@ class RArrangements(RPackage):
 
     license("MIT")
 
+    version("1.1.10", sha256="db564c30dcd42b36f3098a2dd522bbdea239213a5c42fa3a9a48453fce72780e")
     version("1.1.9", sha256="e9b5dcb185ec9b28201b196384b04a8d5a15f4ddb9e0b0b2a0c718635ff7345b")
 
     depends_on("c", type="build")  # generated
