@@ -15,6 +15,7 @@ class PyDataladNeuroimaging(PythonPackage):
 
     license("MIT")
 
+    version("0.3.9", sha256="78bf2cf917d76e89ee34699cd96b48a9842be82c9eab69323d05f2af762826da")
     version("0.3.7", sha256="a13bfb10c60701d6551dec974e4460828f5c2167cd11c00c216136dc09341383")
     version("0.3.3", sha256="49a6852e68892e6cd13f245bca2d400abded5ea4fd2a69c9be41c710d0c49bb1")
     version("0.3.1", sha256="aaf7a3d10e8e7df1d8dee09e485bbe26787f496fb2302ed7ddea55a470a0f96e")
