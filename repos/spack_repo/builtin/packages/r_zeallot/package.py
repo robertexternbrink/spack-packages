@@ -19,4 +19,7 @@ class RZeallot(RPackage):
 
     license("MIT")
 
+    version("0.2.0", sha256="7f6b97dbb7cd762f76f7319b3e2b38f3d4206fe625d363da1b5f96c928da92bb")
     version("0.1.0", sha256="439f1213c97c8ddef9a1e1499bdf81c2940859f78b76bc86ba476cebd88ba1e9")
+
+    depends_on("r@3.2:", type=("build", "run"), when="@0.2.0:")
