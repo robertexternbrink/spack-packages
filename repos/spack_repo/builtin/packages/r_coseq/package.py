@@ -20,6 +20,7 @@ class RCoseq(RPackage):
 
     license("GPL-3.0-only", checked_by="V-Karch")
 
+    version("1.38.0", commit="b92945a11ca4f14ac939f02634e1d09cc2ec6464")
     version("1.36.0", commit="7ba4b17889c8c303853b20cfb507ab80e3ef2c37")
 
     depends_on("r@4.0.0:", type=("build", "run"))
