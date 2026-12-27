@@ -28,6 +28,7 @@ class RMixtools(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("2.0.0.1", sha256="9aa341d85e418d481105da267f92a3def4504f7c143583617770c5d6aa8c97c1")
     version("2.0.0", sha256="854e7482230b9a5dde61bab191b78e06aa8f9b0cdfe3c03e046afa133b317e0d")
     version("1.2.0", sha256="ef033ef13625209065d26767bf70d129972e6808927f755629f1d70a118b9023")
     version("1.1.0", sha256="543fd8d8dc8d4b6079ebf491cf97f27d6225e1a6e65d8fd48553ada23ba88d8f")
