@@ -15,6 +15,7 @@ class RStatnetCommon(RPackage):
 
     cran = "statnet.common"
 
+    version("4.13.0", sha256="66787cbada206c85d884af5ffa234aedec9aa96634230380322a30c7951dd33f")
     version("4.9.0", sha256="a485dc6e363a993d87336fbd1027adb1cd7b9103447fd63904cae4dc3bfc2dd7")
     version("4.8.0", sha256="def999130673fbcb315fecf3620a2559864f51961a828625aa5cd5fded7946f0")
     version("4.7.0", sha256="b69731a606b56b729b1917375efafb572b960ce5000a0fc2ec5222fd7d80a1b3")
@@ -28,6 +29,8 @@ class RStatnetCommon(RPackage):
     depends_on("c", type="build")  # generated
 
     depends_on("r@3.5:", type=("build", "run"), when="@4.2.0:")
+    depends_on("r@4.1:", type=("build", "run"), when="@4.12.0:")
     depends_on("r-coda", type=("build", "run"), when="@4.1.2:")
 
     depends_on("r-rle", type=("build", "run"), when="@4.4.1")
+    depends_on("r-matrix", type=("build", "run"), when="@4.10.0:")
