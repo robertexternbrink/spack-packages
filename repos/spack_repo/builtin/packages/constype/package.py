@@ -18,6 +18,7 @@ class Constype(AutotoolsPackage, XorgPackage):
     homepage = "https://cgit.freedesktop.org/xorg/app/constype"
     xorg_mirror_path = "app/constype-1.0.4.tar.gz"
 
+    version("1.0.6", sha256="fc256d6290b72d06a1bfe98fc994099480473e0da42b51a32e7856b31437b013")
     version("1.0.5", sha256="ec7d07204dd5abf8d21d0a89408be17ab316a017838c88b087b127082f02c051")
     version("1.0.4", sha256="ec09aff369cf1d527fd5b8075fb4dd0ecf89d905190cf1a0a0145d5e523f913d")
 
