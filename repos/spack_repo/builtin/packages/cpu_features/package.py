@@ -17,6 +17,7 @@ class CpuFeatures(CMakePackage):
     license("Apache-2.0")
 
     version("main", branch="main")
+    version("0.11.0", sha256="ab2463f2d38fcaff1ce806be8e4c91333449931f5e02009d543b2569a3fa471a")
     version("0.10.1", sha256="52639b380fced11d738f8b151dbfee63fb94957731d07f1966c812e5b90cbad4")
     version("0.9.0", sha256="bdb3484de8297c49b59955c3b22dba834401bc2df984ef5cfc17acbe69c5018e")
     version("0.7.0", sha256="df80d9439abf741c7d2fdcdfd2d26528b136e6c52976be8bd0cd5e45a27262c0")
