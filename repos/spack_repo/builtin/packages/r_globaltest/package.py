@@ -20,6 +20,7 @@ class RGlobaltest(RPackage):
     bioc = "globaltest"
 
     with default_args(get_full_repo=True):
+        version("5.68.0", commit="3353ab83d131807b8a0dc4f4b1d8d0a3387828e0")
         version("5.54.0", commit="bb8bc5f757c8b7c020da31b6a3f500075715ab8e")
         version("5.52.0", commit="a1fc3ad206454d1151bcc940644fd8a5c4164d63")
         version("5.50.0", commit="08612a06eb1cc7381f9bf70f6fe198bb401a21df")
