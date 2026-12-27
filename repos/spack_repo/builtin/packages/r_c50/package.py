@@ -16,6 +16,7 @@ class RC50(RPackage):
 
     cran = "C50"
 
+    version("1.0.1", sha256="79596d8fa98f561fd181d92129ec582ca7890b29a875000ff45e7c61fe2c265e")
     version("0.1.8", sha256="bbd1bd5ed0ed5257529396697bea2a5841c8159470ba09d2066411d4aeda9c15")
     version("0.1.6", sha256="cc20c0e2656287e6ca76ea341a703c816798b212ea4658f249ec047dbbf18cb4")
     version("0.1.5", sha256="f0c17b4830371832ca64f5fcc702351a394ee90b384e0865307de9447f3f16d7")
@@ -31,3 +32,5 @@ class RC50(RPackage):
     depends_on("r-cubist@0.2.1:", type=("build", "run"))
     depends_on("r-cubist@0.2.3:", type=("build", "run"), when="@0.1.3.1:")
     depends_on("r-cubist@0.3.0:", type=("build", "run"), when="@0.1.5:")
+    depends_on("r-cli", type=("build", "run"), when="@1.0.0:")
+    depends_on("r-rlang", type=("build", "run"), when="@1.0.0:")
