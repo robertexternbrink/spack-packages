@@ -20,6 +20,7 @@ class RSplines2(RPackage):
 
     license("GPL-3.0-or-later", checked_by="wdconinc")
 
+    version("0.5.4", sha256="5b11a60e2b87cfcb5df887a331b84d323a1b6676e2fa14493dab8cc8d965f247")
     version("0.5.3", sha256="c27e7bd12d615095f765f4c1ed3cb9e39b922653aabbe88c4ca3ac31e6a01ddc")
 
     depends_on("cxx", type="build")  # generated
