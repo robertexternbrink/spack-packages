@@ -19,6 +19,7 @@ class RMapview(RPackage):
 
     license("GPL-3.0-or-later OR custom")
 
+    version("2.11.4", sha256="61c44b7bcf2692a6d24015f0ddb98d20df307460a577cca1754c7c9447483069")
     version("2.11.2", sha256="414d7f732b3aaf62005e279d7b0febf50aed2183bf05522c4fccaa92117328b0")
     version("2.11.0", sha256="87f8cf562a0918201082a743438b9af47429bdb8871511235d72505107f4d30a")
     version("2.10.0", sha256="b597902c654b9abf1163bb9d4f1044fef85d0a52c8dc6538ca46b0024f63baaa")
