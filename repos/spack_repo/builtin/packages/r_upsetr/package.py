@@ -17,6 +17,7 @@ class RUpsetr(RPackage):
 
     cran = "UpSetR"
 
+    version("1.4.1", sha256="91c1fdfbb5dccaf29e57f159d752a846f73d01a40e05f542f64f4841d48e549e")
     version("1.4.0", sha256="351e5fee64204cf77fd378cf2a2c0456cc19d4d98a2fd5f3dac74b69a505f100")
 
     depends_on("r@3.0:", type=("build", "run"))
