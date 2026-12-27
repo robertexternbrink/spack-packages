@@ -29,6 +29,7 @@ class RVgam(RPackage):
 
     cran = "VGAM"
 
+    version("1.1-15", sha256="b46af8b4679f79131be0737238896bba3b9ff98a7a99d1528a4a57b7b1bbf7d0")
     version("1.1-11", sha256="de9d909bd2bcfccf55d24f96999e0780ca45ec29030e227a722eb24e378b33a5")
     version("1.1-8", sha256="d4c0f1d4e356d88ab6f39c05076ff97ebef6d20b7fbf1b0fa31d40c73d0ad1cc")
     version("1.1-7", sha256="a4c52d392332477eac557c84b732f3c03dd48f75db3884e23c71cf99d991757e")
@@ -50,3 +51,4 @@ class RVgam(RPackage):
     depends_on("r@3.4.0:", type=("build", "run"), when="@1.0-4:")
     depends_on("r@3.5.0:", type=("build", "run"), when="@1.1-5:")
     depends_on("r@4.0.0:", type=("build", "run"), when="@1.1-8:")
+    depends_on("r@4.1.0:", type=("build", "run"), when="@1.1-12:")
