@@ -23,6 +23,7 @@ class RBroom(RPackage):
 
     license("MIT")
 
+    version("1.0.13", sha256="f946601f57b4d90e7d2ea88c55c1516dacb8220cb12a980ba1e0fa1832320f61")
     version("1.0.12", sha256="29c483cc0d39d402f4d35415e054cab7733ad8e543629b29cc8f1e26aee0f79b")
     version("1.0.10", sha256="5ffabd4890dbe133c20f19feba6c687bcadb878c7a5404e0d088d87710630031")
     version("1.0.6", sha256="24cf36248dffbde38d3d81befa679e362bfd0526b9843bc536a85452a19fbccf")
