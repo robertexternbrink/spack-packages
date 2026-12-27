@@ -19,6 +19,7 @@ class RAims(RPackage):
     bioc = "AIMS"
 
     with default_args(get_full_repo=True):
+        version("1.46.0", commit="8a332bae2f63fa87872bc516ef9d18ac4181bf65")
         version("1.32.0", commit="019415a6362e805465d43c157606e1774aed9e51")
         version("1.30.0", commit="2ab61159c5aa0902cc33fc1502f7853b66912cce")
         version("1.28.0", commit="84608df638b5694c08158ed77ad2c8a64c4e594b")
