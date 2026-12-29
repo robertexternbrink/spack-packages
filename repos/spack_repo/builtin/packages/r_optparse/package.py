@@ -18,6 +18,7 @@ class ROptparse(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.9.1", sha256="3dd05dea32eb68d413aadd2aea465ce9829669b29b6cb4beae11333a0063bb1f")
     version("1.7.5", sha256="0cc917505780786e69b8ceca4b3840ed7b0c011495108ec05af3871965415712")
     version("1.7.3", sha256="6287e1af051d4a65037900ce7b30bd962039450dd4eab63b6f2491eace6a07ed")
     version("1.7.1", sha256="324e304c13efd565d766766193d4ccd75e2cd949dfcfb416afc3939489071fe7")
@@ -28,4 +29,4 @@ class ROptparse(RPackage):
 
     depends_on("r@2.9.0:", type=("build", "run"))
     depends_on("r@3.6.0:", type=("build", "run"), when="@1.7.3:")
-    depends_on("r-getopt@1.20.2:", type=("build", "run"))
+    depends_on("r-getopt@1.20.2:", type=("build", "run"), when="@:1.7.5")
