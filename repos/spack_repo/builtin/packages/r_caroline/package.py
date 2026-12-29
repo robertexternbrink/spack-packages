@@ -25,6 +25,7 @@ class RCaroline(RPackage):
 
     license("Artistic-2.0")
 
+    version("1.1.2", sha256="5a276eb3b01bfc251911021d15095ec86bf13129af3cf09cd8eb2611cc887b66")
     version("0.9.2", sha256="04dfc574b5f763b8c09e57b68657b8ae7e6aae36083dd71819c96f971d660297")
     version("0.9.0", sha256="7231daacf2f0e89d9363ea919071f8352ae487011f56e84a4054de11a9243ac8")
     version("0.8.0", sha256="58f464711f7279ca2aa173e6ce29d3308e01db37dccefbbf14cd7720c0231976")
