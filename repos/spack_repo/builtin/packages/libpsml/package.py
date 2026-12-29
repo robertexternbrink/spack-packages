@@ -17,12 +17,14 @@ class Libpsml(AutotoolsPackage):
 
     license("BSD-3-Clause")
 
+    version("2.1.1", sha256="254cca266128726b8753b7a7a0e815218446ba680258375c993a2d01891db329")
     version("1.1.10", sha256="ba87ece7d443a42a5db3a119c555a29a391a060dd6f3f5039a2c6ea248b7fe84")
     version("1.1.9", sha256="04b8de33c555ae94a790116cd3cf7b6c9e8ec9a018562edff544a2e04876cf0c")
     version("1.1.8", sha256="77498783be1bc7006819f36c42477b5913464b8c660203f7d6b7f7e25aa29145")
     version("1.1.7", sha256="b3f5431fd3965b66fe01b899c0c3ef73d9f969d67329cd1f5aba84fb056b5dd1")
     version("1.1.6", sha256="521647dbd945b208e5d468fceeb2bc397737d9a659e2c7549597bf4eb29f60df")
 
+    depends_on("c", type="build")
     depends_on("fortran", type="build")  # generated
 
     depends_on("autoconf@2.69:", type="build")
@@ -33,3 +35,8 @@ class Libpsml(AutotoolsPackage):
 
     def configure_args(self):
         return ["--with-xmlf90=%s" % self.spec["xmlf90"].prefix]
+
+    def url_for_version(self, version):
+        if version >= Version("1.1.12"):
+            return f"https://gitlab.com/siesta-project/libraries/libpsml/-/archive/{version}/libpsml-{version}.tar.gz"
+        return super().url_for_version(version)
