@@ -18,6 +18,7 @@ class RRversions(RPackage):
 
     license("MIT")
 
+    version("3.0.0", sha256="da80259d5feb5701db24a8507b36f38ba9fd01e3b460e45edc378cb6930933e1")
     version("2.1.2", sha256="de5818233e8271132fe8ea70145618950b35786e0d2f270e39bf3338f3b8b160")
     version("2.1.1", sha256="79aaacf5a1258d91ac0ddedf3c8c16a2d10d39010993dcc7b0a2638afee27cb1")
     version("2.0.2", sha256="3523f4b7393365341d429500b01ba3a224056e89d134635b81dfb4918ba2173e")
@@ -30,4 +31,4 @@ class RRversions(RPackage):
     version("1.0.0", sha256="ce1e5368ff1d15665ca2db700521a96cf44f0e78daaab68aabbdaf7ed7393b4d")
 
     depends_on("r-curl", type=("build", "run"))
-    depends_on("r-xml2@1.0.0:", type=("build", "run"))
+    depends_on("r-xml2@1.0.0:", type=("build", "run"), when="@:2.1.2")
