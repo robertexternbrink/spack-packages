@@ -19,6 +19,7 @@ class RXts(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.14.3", sha256="152643830df5fbdb8c9d7fbda70352c1edc142a3a54cd14d04f4d309ed524735")
     version("0.14.2", sha256="d4b68584b2b64664163850af6cb936b9bf14485bfb725d048c272cee0812dc6f")
     version("0.14.0", sha256="d28b16eefa9876a815bad3fc204779c197e3a0d7796b8dae8856fe153f5fcfd9")
     version("0.13.1", sha256="2c3907c6d0162e48d1898647105bbb32cfe0cb005788481a64ee675a941d825d")
