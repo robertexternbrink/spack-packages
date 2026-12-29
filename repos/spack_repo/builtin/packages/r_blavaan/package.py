@@ -19,6 +19,7 @@ class RBlavaan(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("0.6-1", sha256="2bc7035a4034ceb5f8b731671f4136504fad3e2021fc221ee653c0a73a20b59f")
     version("0.5-5", sha256="a8d3bc5e9d15a2e8496950e87ed3c6bc6d769e761ec068e1f063f2d255330b6d")
     version("0.4-7", sha256="43577264a1faff3cf98fce2c03b729816b40a82d36846458b8026b62da3008c3")
     version("0.4-3", sha256="a9f9f7b32aab7e7f179340c9f0f9d154b5fac51352c4fd590d317c201fe81b74")
@@ -29,15 +30,23 @@ class RBlavaan(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r@3.5.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@0.5-10:")
     depends_on("r-lavaan@0.6-5:", type=("build", "run"))
-    depends_on("r-lavaan@0.6-7:", type=("build", "run"), when="@0.3-18:")
+    depends_on("r-lavaan@0.6-7:", type=("build", "run"), when="@0.3-16:")
+    # lavaan 0.7 renamed the missing-data helpers used by these releases.
+    depends_on("r-lavaan@:0.6", type=("build", "run"), when="@0.3-16:0.5")
     depends_on("r-lavaan@0.6-10:", type=("build", "run"), when="@0.4-1:")
     depends_on("r-lavaan@0.6-14:", type=("build", "run"), when="@0.4-7:")
     depends_on("r-lavaan@0.6-17:", type=("build", "run"), when="@0.5-3:")
+    depends_on("r-lavaan@0.6-18:", type=("build", "run"), when="@0.5-8:")
+    depends_on("r-lavaan@0.7-1:", type=("build", "run"), when="@0.6-1:")
     depends_on("r-rcpp@0.12.15:", type=("build", "run"))
     depends_on("r-coda", type=("build", "run"))
+    depends_on("r-future", type=("build", "run"), when="@0.6-1:")
     depends_on("r-mnormt", type=("build", "run"))
     depends_on("r-nonnest2@0.5-5:", type=("build", "run"))
+    depends_on("r-nonnest2@0.5-6:", type=("build", "run"), when="@0.5-6:")
+    depends_on("r-nonnest2@0.5-7:", type=("build", "run"), when="@0.5-8:")
     depends_on("r-loo@2.0:", type=("build", "run"))
     depends_on("r-rstan@2.19.2:", type=("build", "run"))
     depends_on("r-rstan@2.21.2:", type=("build", "run"), when="@0.3-18:")
@@ -47,6 +56,8 @@ class RBlavaan(RPackage):
     depends_on("r-bayesplot", type=("build", "run"))
     depends_on("r-matrix", type=("build", "run"))
     depends_on("r-future-apply", type=("build", "run"))
+    depends_on("r-generics", type=("build", "run"), when="@0.6-1:")
+    depends_on("r-igraph", type=("build", "run"), when="@0.5-9:")
     depends_on("r-tmvnsim", type=("build", "run"), when="@0.3-18:")
     depends_on("r-stanheaders@2.18.1:", type=("build", "run"))
     depends_on("r-stanheaders@2.26.0:", type=("build", "run"), when="@0.5-2:")
