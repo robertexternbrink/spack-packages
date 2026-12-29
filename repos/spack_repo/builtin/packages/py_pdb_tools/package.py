@@ -15,6 +15,11 @@ class PyPdbTools(PythonPackage):
 
     license("Apache 2.0")
 
+    version(
+        "2.7.3",
+        sha256="a1c1396477826a33e12096d1f32afd22c529bd8ea25841d879d282cca21564b0",
+        url="https://files.pythonhosted.org/packages/source/p/pdb-tools/pdb_tools-2.7.3.tar.gz",
+    )
     version("2.5.0", sha256="b76c4cd6304a15e545eff2737a76b71db31b881573e5ba3a93dba9a71a79653b")
 
     depends_on("py-setuptools", type="build")
