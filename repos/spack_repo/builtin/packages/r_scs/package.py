@@ -23,6 +23,7 @@ class RScs(RPackage):
 
     license("GPL-3.0-only")
 
+    version("3.3.2", sha256="87ef25b17d55d9b6ab515762eadde4d47c25a0ceaa4f4b33ffd48d60519d10e6")
     version("3.2.4", sha256="c3f39874bf4532fa8c2f2e2c41533ba4fe20b61cf6dfc6314407dc981621298f")
     version("3.0-1", sha256="d6881eeec7282f8bfbf60847327786e7f90299e4b8c0b084d8bd11fec7705913")
 
