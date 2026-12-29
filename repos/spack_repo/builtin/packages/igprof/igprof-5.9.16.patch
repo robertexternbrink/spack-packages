@@ -108,15 +108,13 @@
 
 --- src/profile.cc.orig 2018-07-13 12:03:48.000000001 +0200
 +++ src/profile.cc  2018-07-11 15:08:49.000000001 +0200
-@@ -577,7 +577,7 @@
-   igprof_debug("profiler options: %s\n", options);
+@@ -578,5 +578,5 @@
  
    // Report override function use.
 -  if (igprof_abort != &abort)
 +  if ((void (*)())igprof_abort != (void (*)()) &abort)
      igprof_debug("abort() from system %p, app had %p\n",
                   __extension__ (void *) igprof_abort,
-         __extension__ (void *) &abort);
 
 --- CMakeLists.txt.orig	2015-10-12 18:36:10.000000000 +0200
 +++ CMakeLists.txt	2021-03-31 10:06:59.776974100 +0200

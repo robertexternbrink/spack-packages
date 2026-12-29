@@ -17,12 +17,15 @@ class Igprof(CMakePackage):
     homepage = "https://igprof.org/"
     url = "https://github.com/igprof/igprof/archive/v5.9.16.tar.gz"
 
+    version("6.0.1", sha256="52daf4ef7e5f8123f7220e978f8680f2391c2bf49bab5c0b95c3efd45c888e66")
     version("5.9.18", sha256="f3e378a358469cd269aa5cb3312adc4f5ca89b90c0de89dc070d803c6b68f7b5")
     version("5.9.16", sha256="cc977466b310f47bbc2967a0bb6ecd49d7437089598346e3f1d8aaf9a7555d96")
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
+    # CMake added C_STANDARD 17 in 3.21.
+    depends_on("cmake@3.21:", type="build", when="@6:")
     depends_on("libunwind")
 
     # Three patches in one: C++11 compatibility (src/analyse.cc),
@@ -37,3 +40,9 @@ class Igprof(CMakePackage):
             flags.extend(("-Wno-unused-variable", "-Wno-error=unused-result"))
 
         return (None, None, flags)
+
+    def cmake_args(self):
+        if self.spec.satisfies("@6:"):
+            # Avoid picking up an undeclared PCRE2 installation for regexp filters.
+            return [self.define("PCRE_INCLUDE_DIR", ""), self.define("PCRE_LIBRARY", "")]
+        return []
