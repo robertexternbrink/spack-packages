@@ -17,11 +17,13 @@ class RArm(RPackage):
 
     license("GPL-2.0-or-later", checked_by="wdconinc")
 
+    version("1.15-4", sha256="c6e7bc57ae45f9450088933c1bd4b00d7c0daaf356433522e3f256ffe7a3a0cc")
     version("1.14-4", sha256="425bcb0afea2efb668d15ed8daa430bb356c62587eba806fd91e37afac1807bd")
 
     depends_on("r@3.1.0:", type=("build", "run"))
     depends_on("r-mass", type=("build", "run"))
     depends_on("r-matrix@1.0:", type=("build", "run"))
+    depends_on("r-matrix@1.6-1.1:", type=("build", "run"), when="@1.15-1:")
     depends_on("r-lme4@1.0:", type=("build", "run"))
     depends_on("r-abind", type=("build", "run"))
     depends_on("r-coda", type=("build", "run"))
