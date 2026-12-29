@@ -17,6 +17,7 @@ class RBookdown(RPackage):
 
     license("GPL-3.0-only")
 
+    version("0.48", sha256="ef77ad0f3d9116f8fccc08a358d538943e37ac55e60994e7bd18387cd05eba7c")
     version("0.40", sha256="58df4a044704b6c42a397f4e430a7fc8f6171bad1447872119aceafd158eac39")
     version("0.33", sha256="2288e1d0c383e6ab49202a18db6cc1a04c3adc1b25da646cc46167bc6c2892c3")
     version("0.29", sha256="5b4e3dc44a5c6574e3d9e19ebe7897d3ddcf6eaffe8214e1d272b545929ff723")
@@ -44,6 +45,7 @@ class RBookdown(RPackage):
     depends_on("r-xfun@0.22:", type=("build", "run"), when="@0.24:")
     depends_on("r-xfun@0.29:", type=("build", "run"), when="@0.26:")
     depends_on("r-xfun@0.39:", type=("build", "run"), when="@0.34:")
+    depends_on("r-xfun@0.60:", type=("build", "run"), when="@0.48:")
     depends_on("r-tinytex@0.12:", type=("build", "run"), when="@0.12:")
     depends_on("r-yaml@2.1.14:", type=("build", "run"))
     depends_on("r-yaml@2.1.19:", type=("build", "run"), when="@0.21:")
