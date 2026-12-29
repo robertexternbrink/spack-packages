@@ -18,6 +18,7 @@ class RSinglecellexperiment(RPackage):
     bioc = "SingleCellExperiment"
 
     with default_args(get_full_repo=True):
+        version("1.36.0", commit="7236bad1f3ed2ebe5a3411d3aade58cc354ad942")
         version("1.22.0", commit="d477e8ef442dec60576e08bb660081b8bccc978c")
         version("1.20.0", commit="467f02c0346e3ca5ec8825a6faa80a90d20fcd29")
         version("1.18.1", commit="db7768a7cb5eca724bcf7e4cea3234992ac714a1")
