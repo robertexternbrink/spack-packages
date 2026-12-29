@@ -18,8 +18,15 @@ class PyPytestRandomOrder(PythonPackage):
 
     license("MIT")
 
+    version(
+        "1.2.0",
+        sha256="12b2d4ee977ec9922b5e3575afe13c22cbdb06e3d03e550abc43df137b90439a",
+        url="https://files.pythonhosted.org/packages/source/p/pytest-random-order/pytest_random_order-1.2.0.tar.gz",
+    )
     version("1.0.4", sha256="6b2159342a4c8c10855bc4fc6d65ee890fc614cb2b4ff688979b008a82a0ff52")
 
     depends_on("python@3.5:", type=("build", "run"))
+    depends_on("python@3.9:", type=("build", "run"), when="@1.2.0:")
     depends_on("py-setuptools", type="build")
     depends_on("py-pytest@3.0.0:", type=("build", "test", "run"))
+    depends_on("py-setuptools-scm@8:", type="build", when="@1.2.0:")
