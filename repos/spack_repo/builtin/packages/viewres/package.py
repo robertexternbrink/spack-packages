@@ -17,6 +17,7 @@ class Viewres(AutotoolsPackage, XorgPackage):
 
     license("X11")
 
+    version("1.0.8", sha256="132b7733f2e577a1c678e8e77d2fa83f79992eb67f45c8ac82c5f7e138affae4")
     version("1.0.7", sha256="5dd63ee19575dd1d40360242ecc1ff96e222d9b80a2b7b8b89e6d1e0f2367d78")
     version("1.0.6", sha256="2c9f1892dbb5563b704fd06f45cd9d263d8176027033d8438c79a2ceddac200f")
     version("1.0.5", sha256="9dee5e6b0a18961bb5c33f3f654605d45912087b6ba781cb2277d1941fa35a4b")
@@ -28,5 +29,9 @@ class Viewres(AutotoolsPackage, XorgPackage):
     depends_on("libxmu")
     depends_on("libxt")
 
+    depends_on("xproto@7.0.22:", type="build", when="@1.0.8:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        return [f"--with-appdefaultdir={self.prefix.share}/X11/app-defaults"]
