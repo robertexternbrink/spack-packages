@@ -16,6 +16,7 @@ class Xmag(AutotoolsPackage, XorgPackage):
 
     license("custom")
 
+    version("1.0.9", sha256="01d4460aadc09024d265ae1c97280e22de9c39c1334a0ede60a7477f4673e42e")
     version("1.0.7", sha256="bf94f5ac6ad0dd423b3ee8fb78710d1e47ad7e9fc8b4cf561851fba5370e38eb")
     version("1.0.6", sha256="07c5ec9114376dcd9a3303a38779e79b949d486f3b832d4a438550357d797aa5")
 
@@ -26,5 +27,9 @@ class Xmag(AutotoolsPackage, XorgPackage):
     depends_on("libxt")
     depends_on("libx11")
 
+    depends_on("xproto@7.0.22:", type="build", when="@1.0.8:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        return [f"--with-appdefaultdir={self.prefix.share}/X11/app-defaults"]
