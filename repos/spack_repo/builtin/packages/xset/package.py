@@ -14,8 +14,9 @@ class Xset(AutotoolsPackage, XorgPackage):
     homepage = "https://gitlab.freedesktop.org/xorg/app/xset"
     xorg_mirror_path = "app/xset-1.2.3.tar.gz"
 
-    license("MIT")
+    license("MIT-open-group")
 
+    version("1.2.6", sha256="b63c6e3dc531b054284cc14b9cae57cfa1ac99804d7ae1f2fe2f48a1adf260cf")
     version("1.2.5", sha256="2068d1356d80c29ce283f0fff5895667b38f24ea95df363d3dde7b8c8a92fffe")
     version("1.2.4", sha256="3a05e8626298c7a79002ec5fb4949dcba8abc7a2b95c03ed5e0f5698c3b4dea0")
     version("1.2.3", sha256="5ecb2bb2cbf3c9349b735080b155a08c97b314dacedfc558c7f5a611ee1297f7")
