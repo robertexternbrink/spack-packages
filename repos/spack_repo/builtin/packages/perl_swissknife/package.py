@@ -15,6 +15,11 @@ class PerlSwissknife(PerlPackage):
 
     license("GPL-2.0-only")
 
+    version(
+        "1.81",
+        sha256="c43c093f41089cb692159ea1a3edf52f29d30413c2ae1feb0bd77fad1964778c",
+        url="https://downloads.sourceforge.net/project/swissknife/swissknife/1.81/swissknife_1.81.tar.gz",
+    )
     version("1.75", sha256="3d9af0d71366c90698488f6dae54118e6a4dba087b3c33d1bfa8245663cba53a")
 
     depends_on("perl-module-build", type="build")
