@@ -18,6 +18,7 @@ class Gffcompare(MakefilePackage):
 
     license("MIT")
 
+    version("0.12.10", sha256="509ee6604e68b7c7c87e7680b2abb77ac39b3a474cef936e08eedb9e1ffe8e3a")
     version("0.12.6", sha256="0e713bc9177d874c935802d11669776da5e9377a8c4d031153b48a783d3391d0")
 
     depends_on("cxx", type="build")  # generated
