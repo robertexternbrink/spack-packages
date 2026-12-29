@@ -14,6 +14,7 @@ class Xsm(AutotoolsPackage, XorgPackage):
     homepage = "https://gitlab.freedesktop.org/xorg/app/xsm"
     xorg_mirror_path = "app/xsm-1.0.3.tar.gz"
 
+    version("1.0.6", sha256="8fc27ef29467e44a303cb66c9ae5cd9a0e20c073f3a11282221db7201555bf08")
     version("1.0.5", sha256="e8a2f64b5a37be39a81877cd4069745a226a31493080f03ae74b76fb3f17b7a6")
     version("1.0.4", sha256="d12fb0071719de5845d41602963988e4b889f482427c13ce8e515f5ca51c0564")
     version("1.0.3", sha256="f70815139d62416dbec5915ec37db66f325932a69f6350bb1a74c0940cdc796a")
@@ -26,5 +27,9 @@ class Xsm(AutotoolsPackage, XorgPackage):
     depends_on("libsm")
     depends_on("libxaw")
 
+    depends_on("xproto@7.0.17:", type="build", when="@1.0.5:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        return [f"--with-appdefaultdir={self.prefix.share}/X11/app-defaults"]
