@@ -20,6 +20,7 @@ class Opencoarrays(CMakePackage):
 
     license("BSD-3-Clause")
 
+    version("2.11.0", sha256="854d2968fdc4a890c63a44bac075699f66918ddd8c76ab7ab7023ff84511f391")
     version("2.10.2", sha256="e13f0dc54b966b0113deed7f407514d131990982ad0fe4dea6b986911d26890c")
     version("2.10.1", sha256="b04b8fa724e7e4e5addbab68d81d701414e713ab915bafdf1597ec5dd9590cd4")
     version("2.9.3", sha256="eeee0b3be665022ab6838c523ddab4af9c948d4147afd6cd7bc01f028583cfe1")
@@ -42,10 +43,17 @@ class Opencoarrays(CMakePackage):
     depends_on("c", type="build")  # generated
     depends_on("fortran", type="build")  # generated
 
+    depends_on("cmake@3.19:", type="build", when="@2.10:")
     depends_on("mpi")
-    # This patch removes a bunch of checks for the version of MPI available on
-    # the system. They make the Crays hang.
-    patch("CMakeLists.patch", when="^cray-mpich")
+    depends_on("openmpi+fortran", when="%mpi=openmpi")
+
+    # GFortran 15 passes MPI window handles between images. Open MPI uses local addresses.
+    conflicts("%fortran=gcc@15:", when="@2.11: %mpi=openmpi")
+
+    # Probing the launcher can hang on Cray MPICH. Since 2.11 this checks mpi.h instead.
+    patch("cray-mpich-1.patch", when="@:1 ^cray-mpich")
+    patch("cray-mpich-2.patch", when="@2:2.9 ^cray-mpich")
+    patch("cray-mpich-2.10.patch", when="@2.10 ^cray-mpich")
 
     def cmake_args(self):
         args = []
