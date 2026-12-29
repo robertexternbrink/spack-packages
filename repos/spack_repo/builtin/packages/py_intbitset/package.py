@@ -19,6 +19,7 @@ class PyIntbitset(PythonPackage):
 
     license("LGPL-3.0-or-later")
 
+    version("4.1.2", sha256="f82fafe0bcb4fe7a010d942099b5a84d721d37c897538ed632f788962c1411f8")
     version("3.0.1", sha256="f1e6d03c6729922a223c51849df65b9e916e625aefb911784e7f9acd4c207d53")
 
     depends_on("c", type="build")  # generated
