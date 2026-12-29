@@ -15,6 +15,7 @@ class PyStarsessions(PythonPackage):
 
     license("MIT")
 
+    version("2.2.1", sha256="ce5e4448d9bf2c76222e56cd099ad92d22313e8a4def612e22b71a122cc11da0")
     version("2.1.1", sha256="cb250de84ebc6159ad187cab69e6fe60eab11684b40349457e74dcfb7656c805")
     version("1.3.0", sha256="8d3b509d4e6d235655f7dd495fcf0afc1bd86da84de3a8d434e6f82137ebcde8")
 
