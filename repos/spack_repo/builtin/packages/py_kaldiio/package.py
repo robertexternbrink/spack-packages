@@ -13,6 +13,7 @@ class PyKaldiio(PythonPackage):
     homepage = "https://github.com/nttcslab-sp/kaldiio"
     pypi = "kaldiio/kaldiio-2.17.2.tar.gz"
 
+    version("2.18.1", sha256="0283d197fac6ac683f7a9e6af8d18aad9dbd2c4a997f22e45294f2ac1ee3c432")
     version("2.17.2", sha256="51bc2d805ed5b15403501d410adcb2e79fe2bd7f5ef63c20b4ddb345c6a8de01")
 
     depends_on("py-setuptools", type="build")
