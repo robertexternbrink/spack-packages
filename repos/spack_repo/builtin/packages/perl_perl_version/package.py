@@ -13,6 +13,11 @@ class PerlPerlVersion(PerlPackage):
     homepage = "https://metacpan.org/pod/Perl::Version"
     url = "http://search.cpan.org/CPAN/authors/id/B/BD/BDFOY/Perl-Version-1.013_03.tar.gz"
 
+    version(
+        "1.019",
+        sha256="a45a6e3f0d92fcb33214248a52d443e2b8ffd5fffdaf09b54cb7cb9dff588004",
+        url="https://cpan.metacpan.org/authors/id/B/BR/BRIANDFOY/Perl-Version-1.019.tar.gz",
+    )
     version("1.017", sha256="3d85283bc5411af0f71fd75284a0b2e1ff3a7ec13f16464046f1fd77aa8647e4")
     version("1.013_03", sha256="6b5978f598dcdf8a304500c1b7bcdce967ca05e7b38673cebfdb4237531c2ff9")
 
