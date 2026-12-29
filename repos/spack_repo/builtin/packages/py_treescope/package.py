@@ -18,6 +18,7 @@ class PyTreescope(PythonPackage):
 
     license("Apache-2.0", checked_by="abhishek1297")
 
+    version("0.1.11", sha256="8ee25a31dd6d74518aeda636ae362ecb8e91469f63915391cf5f23f65418e9ae")
     version("0.1.10", sha256="20f74656f34ab2d8716715013e8163a0da79bdc2554c16d5023172c50d27ea95")
 
     variant(
