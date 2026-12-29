@@ -15,15 +15,18 @@ class Kcov(CMakePackage):
     homepage = "https://simonkagstrom.github.io/kcov/index.html"
     url = "https://github.com/SimonKagstrom/kcov/archive/refs/tags/v42.tar.gz"
 
-    license("GPL-2.0-or-later")
+    license("GPL-2.0-only", when="@44:")
+    license("GPL-2.0-or-later", when="@:43")
 
+    version("44", sha256="b3842b5d918699e2ce428be4c8e8232dc4083e2b28a16bf3ecb1d226e25fdb85")
     version("43", sha256="4cbba86af11f72de0c7514e09d59c7927ed25df7cebdad087f6d3623213b95bf")
     version("42", sha256="2c47d75397af248bc387f60cdd79180763e1f88f3dd71c94bb52478f8e74a1f8")
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
 
-    depends_on("cmake@2.8.4:", type="build")
+    depends_on("cmake@2.8.12:", type="build")
+    depends_on("cmake@3.12:", type="build", when="@43:")
     depends_on("zlib-api", type="link")
     depends_on("curl", type="link")
     depends_on("openssl", type="link")
