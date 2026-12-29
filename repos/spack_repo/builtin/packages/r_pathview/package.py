@@ -22,6 +22,7 @@ class RPathview(RPackage):
     bioc = "pathview"
 
     with default_args(get_full_repo=True):
+        version("1.54.0", commit="e83d55b3cfa10d26ae0b283b7460ffa8bc87df38")
         version("1.40.0", commit="6546c6139f797bdff2fcc0645030a5de3588f2eb")
         version("1.38.0", commit="8229376ffd45278b74a6e4ccfb3abea8992667f7")
         version("1.36.1", commit="f2e86b106c1cd91aac703337f968b7593a61c68d")
@@ -36,6 +37,7 @@ class RPathview(RPackage):
 
     depends_on("r+X", type=("build", "run"))
     depends_on("r@2.10:", type=("build", "run"))
+    depends_on("r@3.5.0:", type=("build", "run"), when="@1.32.0:")
     depends_on("r-kegggraph", type=("build", "run"))
     depends_on("r-xml", type=("build", "run"))
     depends_on("r-rgraphviz", type=("build", "run"))
