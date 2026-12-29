@@ -25,6 +25,11 @@ class SeqGen(MakefilePackage):
     homepage = "https://tree.bio.ed.ac.uk/software/Seq-Gen/"
     url = "https://github.com/rambaut/Seq-Gen/archive/refs/tags/1.3.4.tar.gz"
 
+    version(
+        "1.3.5",
+        sha256="abd03af0239f02786ddfdddf02ce6b655e544e3bdcf864091538735fe1ce58ae",
+        url="https://github.com/rambaut/Seq-Gen/archive/refs/tags/v1.3.5.tar.gz",
+    )
     version("1.3.4", sha256="092ec2255ce656a02b2c3012c32443c7d8e38c692f165fb155b304ca030cbb59")
 
     depends_on("c", type="build")  # generated
