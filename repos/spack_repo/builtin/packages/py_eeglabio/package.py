@@ -15,13 +15,16 @@ class PyEeglabio(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version("0.1.4", sha256="8e772570bb2a8fb13286fa2dd321e831686c097b34409c97679fb8c84b46e7a2")
     version("0.1.3", sha256="0dbb48ba5a5bc1ebe156acf1b1cc793575928f9a6f73457a05eef567967f9bf3")
     version(
         "0.0.2.post4", sha256="64ccaca0ec1b0aa78ca6569ed3581ea601dec51ae6a3b2971e9dc82f54d95f39"
     )
 
     depends_on("python@3.7:", type=("build", "run"))
-    depends_on("py-setuptools", type="build")
-
+    depends_on("python@3.10:", type=("build", "run"), when="@0.1.4:")
+    depends_on("py-setuptools", type="build", when="@:0.1.3")
+    depends_on("py-hatchling@1.27:", type="build", when="@0.1.4:")
+    depends_on("py-hatch-vcs", type="build", when="@0.1.4:")
     depends_on("py-numpy", type=("build", "run"))
     depends_on("py-scipy", type=("build", "run"))
