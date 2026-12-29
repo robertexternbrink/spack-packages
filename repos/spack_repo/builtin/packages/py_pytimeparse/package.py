@@ -15,6 +15,8 @@ class PyPytimeparse(PythonPackage):
 
     license("MIT")
 
+    version("1.1.10", sha256="ecf0ee613a72cb0b1d3d5404bd398a64266576fc36ccf3149178af6f2ec6f736")
     version("1.1.8", sha256="e86136477be924d7e670646a98561957e8ca7308d44841e21f5ddea757556a0a")
 
     depends_on("py-setuptools", type="build")
+    depends_on("python@3.11:", type=("build", "run"), when="@1.1.10:")
