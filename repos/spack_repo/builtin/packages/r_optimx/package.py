@@ -23,6 +23,7 @@ class ROptimx(RPackage):
 
     license("GPL-2.0-only")
 
+    version("2025-4.9", sha256="10b68ab371e3f29fd0c2f4c3b8569ce1f10a99a6bef84a7c4161431c631d1854")
     version(
         "2023-10.21", sha256="0d732d5604c26af59cfb95b80ed4e226c9c10422e2d82a6cc06b92f9ba6a44b5"
     )
