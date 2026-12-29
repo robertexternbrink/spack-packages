@@ -19,6 +19,7 @@ class RNanotime(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.3.15", sha256="83b320693bfcb4ab686085c966b490b957be309eaeba5d2d96061083f2764986")
     version("0.3.9", sha256="cc2965edfd68f83a84142ead27a5a84e1c5b2931ec911dddecb3e0bc3ffa79d8")
     version("0.3.7", sha256="a771782653aef62a071682907fd7bd611f7f98fc80beda227d619aae166ccb15")
     version("0.3.6", sha256="df751a5cb11ca9ac8762cd1e33bc73e7d20fde9339d2c46bc6f85873388568df")
@@ -31,8 +32,10 @@ class RNanotime(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r-bit64", type=("build", "run"))
+    depends_on("r-bit64@4.8.0:", type=("build", "run"), when="@0.3.14:")
     depends_on("r-rcppcctz@0.2.3:", type=("build", "run"))
     depends_on("r-rcppcctz@0.2.9:", type=("build", "run"), when="@0.3.2:")
     depends_on("r-zoo", type=("build", "run"))
     depends_on("r-rcpp", type=("build", "run"), when="@0.3.2:")
+    depends_on("r-rcpp@1.1.1:", type=("build", "run"), when="@0.3.13:")
     depends_on("r-rcppdate", type=("build", "run"), when="@0.3.2:")
