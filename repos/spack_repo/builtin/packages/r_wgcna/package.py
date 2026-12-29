@@ -21,6 +21,7 @@ class RWgcna(RPackage):
 
     cran = "WGCNA"
 
+    version("1.74", sha256="4f61e117b82287f01b61bf936d5c5ea3814c9c4b0d0b90d5016dda77f1f955d6")
     version("1.72-5", sha256="03439143ff235c17f0dbca7dd6362afa8ddb5a72594f5c2df1c6df1caca2e79d")
     version("1.72-1", sha256="1dbf82761ef3e76464b18fc9f698ad0f971aafecabf66ca937b950930bd57fdc")
     version("1.71", sha256="21f5349e888ea76241912600ee5c35a0d2fd50180568b9b08b2b597f099bf708")
@@ -43,8 +44,8 @@ class RWgcna(RPackage):
     depends_on("r-doparallel", type=("build", "run"))
     depends_on("r-preprocesscore", type=("build", "run"))
     depends_on("r-survival", type=("build", "run"))
-    depends_on("r-go-db", type=("build", "run"))
-    depends_on("r-annotationdbi", type=("build", "run"))
+    depends_on("r-go-db", type=("build", "run"), when="@:1.73")
+    depends_on("r-annotationdbi", type=("build", "run"), when="@:1.73")
     depends_on("r-rcpp@0.11.0:", type=("build", "run"))
 
     depends_on("r-robust", type=("build", "run"), when="@:1.68")
