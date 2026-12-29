@@ -15,4 +15,9 @@ class PerlDigestMd5(PerlPackage):
 
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
+    version(
+        "2.59",
+        sha256="b5ecba079bd5907d52663a659cd977b6247526abe6aed9b818d083dd99af77d2",
+        url="https://cpan.metacpan.org/authors/id/T/TO/TODDR/Digest-MD5-2.59.tar.gz",
+    )
     version("2.55", sha256="03b198a2d14425d951e5e50a885d3818c3162c8fe4c21e18d7798a9a179d0e3c")
