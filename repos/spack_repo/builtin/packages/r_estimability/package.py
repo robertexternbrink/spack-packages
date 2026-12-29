@@ -20,6 +20,7 @@ class REstimability(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("2.0.0", sha256="4db3ed64e7a1b7234aed72ccc2c02590377b2234edb4ba282eefffb850838a66")
     version("1.5.1", sha256="3ca6b96a39fd8877e8636f94d20f34308b7296c1376c646703d27df8591644e9")
     version("1.4.1", sha256="c65aaf1e452f3947013d3ce05ae674d48492081f615a942592dc91db780f1124")
     version("1.3", sha256="a33179c5fbd6a1a623d90cb6f1743148f92c09429fac466867f3ea70946a2e32")
