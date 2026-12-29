@@ -16,6 +16,7 @@ class PyDnaio(PythonPackage):
 
     license("MIT")
 
+    version("1.2.5", sha256="e3bd167158a831076873c5b5cc7aaa8bcaf7bc050a68da1e972200b33bfc061d")
     version("1.2.4", sha256="a7570311f29e8b3c1ea39a60f57b7baf8dad8f2508595c58d4278c5571463166")
     version("1.2.3", sha256="aad456d9f6272339958b2c5af32fd64d77a50aca12e394e7a143b4129d49b0b9")
     version("1.2.0", sha256="d0528c23516fe4e947970bdef33c423f0a30ab3b083bd4f6f049fd66d8cef803")
@@ -27,6 +28,7 @@ class PyDnaio(PythonPackage):
     depends_on("python@3.7:", type=("build", "run"), when="@0.9.1:")
     depends_on("python@3.9:", type=("build", "run"), when="@1.2.3:")
     depends_on("python@3.10:", type=("build", "run"), when="@1.2.4:")
+    depends_on("python@3.11:", type=("build", "run"), when="@1.2.5:")
     # build deps
     depends_on("py-setuptools@52:", type="build")
     depends_on("py-setuptools@78:", type="build", when="@1.2.4:")
