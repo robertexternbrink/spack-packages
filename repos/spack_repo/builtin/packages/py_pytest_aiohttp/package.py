@@ -15,12 +15,22 @@ class PyPytestAiohttp(PythonPackage):
 
     license("Apache-2.0")
 
+    version(
+        "1.1.1",
+        sha256="3aa9c9fe26e543eaccc7eb0add381c685ba3ed3e2fed0af74540f63bcd31458d",
+        url="https://files.pythonhosted.org/packages/source/p/pytest-aiohttp/pytest_aiohttp-1.1.1.tar.gz",
+    )
     version("1.0.5", sha256="880262bc5951e934463b15e3af8bb298f11f7d4d3ebac970aab425aff10a780a")
 
     depends_on("py-setuptools@51.0:", type="build")
+    depends_on("py-setuptools@82.0.1:", type="build", when="@1.1.1:")
     depends_on("py-setuptools-scm@6.2:", type="build")
+    depends_on("py-setuptools-scm@10.0.5:", type="build", when="@1.1.1:")
     depends_on("py-wheel@0.36:", type="build")
+    depends_on("py-wheel@0.47.0:", type="build", when="@1.1.1:")
 
     depends_on("py-pytest@6.1.0:", type=("build", "run"))
     depends_on("py-aiohttp@3.8.1:", type=("build", "run"))
+    depends_on("py-aiohttp@3.11.0:", type=("build", "run"), when="@1.1.1:")
     depends_on("py-pytest-asyncio@0.17.2:", type=("build", "run"))
+    depends_on("python@3.10:", type=("build", "run"), when="@1.1.1:")
