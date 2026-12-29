@@ -15,6 +15,7 @@ class PerlMathSymbolic(PerlPackage):
 
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
+    version("0.613", sha256="d735febf9464fb9e0b1a5a803ba835db7ac71454340e9bc1af6d1fc86e8b4003")
     version("0.612", sha256="a9af979956c4c28683c535b5e5da3cde198c0cac2a11b3c9a129da218b3b9c08")
 
     depends_on("perl-module-build", type="build")
