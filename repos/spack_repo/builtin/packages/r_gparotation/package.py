@@ -15,6 +15,7 @@ class RGparotation(RPackage):
 
     cran = "GPArotation"
 
+    version("2026.8-2", sha256="db2d5d47cc976a90513835d829394b1113dfa610bbc7b77b791532559049104f")
     version("2024.3-1", sha256="88f657af29789591d581e0c529fd50ef1307abfb33e0403209bd3e591e2654da")
     version("2023.3-1", sha256="8748086c3d45286b7c9a81f0f8e58df75a09ba555d48a6eb8cd94af0c7c92a26")
     version("2022.10-2", sha256="04f72d8f3a9c204df5df904be563ec272a8437a707daee8823b2a690dde21917")
@@ -22,3 +23,4 @@ class RGparotation(RPackage):
     version("2014.11-1", sha256="351bc15fc8dc6c8ea5045fbba22180d1e68314fc34d267545687748e312e5096")
 
     depends_on("r@2.0.0:", type=("build", "run"))
+    depends_on("r@3.5.0:", type=("build", "run"), when="@2026.4-1:")
