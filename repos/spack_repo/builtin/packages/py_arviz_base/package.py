@@ -16,6 +16,7 @@ class PyArvizBase(PythonPackage):
 
     license("Apache-2.0")
 
+    version("1.4.0", sha256="1bde4f94f913a9b96c3d6016b8647056613d3ce528f0b7b715816e646ef1e7b2")
     version("1.3.0", sha256="285fe0ac413f515d1962644b471d916327446d58247ae7f331043b1bed5a4d5b")
 
     depends_on("python@3.12:", type=("build", "run"))
