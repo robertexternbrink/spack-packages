@@ -20,6 +20,7 @@ class RGraphlayouts(RPackage):
 
     license("MIT")
 
+    version("1.3.1", sha256="03fdd3d8d93a976472b12d3b6e6ea1da8a599a1db20dcdd47b273884aa94ae85")
     version("1.1.1", sha256="7bc2459a02b1339ac01184a76687a3e50de5680f4699b5966a3f2e6a882f3801")
     version("0.8.4", sha256="778d8f7e190b05d0dbbaa7e6dbdfc0b8fef3c83b71333a6fa89926e6c04690fd")
     version("0.8.3", sha256="f9e4e5d794b4d1c6eba962490b3220d09b73e10893f5fa3be210240bfc654421")
@@ -31,6 +32,9 @@ class RGraphlayouts(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r@3.2.0:", type=("build", "run"))
+    depends_on("r@3.6.0:", type=("build", "run"), when="@1.2.0:")
     depends_on("r-igraph", type=("build", "run"))
+    depends_on("r-igraph@2.0.0:", type=("build", "run"), when="@1.2.0:")
+    depends_on("r-igraph@2.1.0:", type=("build", "run"), when="@1.3.1:")
     depends_on("r-rcpp", type=("build", "run"))
-    depends_on("r-rcpparmadillo", type=("build", "run"))
+    depends_on("r-rcpparmadillo", type=("build", "run"), when="@:1.2.5")
