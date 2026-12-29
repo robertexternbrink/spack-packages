@@ -19,6 +19,7 @@ class RAffyplm(RPackage):
     bioc = "affyPLM"
 
     with default_args(get_full_repo=True):
+        version("1.90.0", commit="b163280e7b587d3da132d1422ed08681c6a78da2")
         version("1.76.0", commit="45557df5a32f56aa5240439737c5718738fb4c27")
         version("1.74.0", commit="5f76ef92e69deabc19c5395eaec4adb85c66b63d")
         version("1.72.0", commit="394c0a8e213f188d0b1d01e20516df8bf1bc5c09")
@@ -38,5 +39,5 @@ class RAffyplm(RPackage):
     depends_on("r-biobase@2.17.8:", type=("build", "run"))
     depends_on("r-gcrma", type=("build", "run"))
     depends_on("r-preprocesscore@1.5.1:", type=("build", "run"))
-    depends_on("r-zlibbioc", type=("build", "run"))
+    depends_on("r-zlibbioc", type=("build", "run"), when="@:1.82")
     depends_on("zlib-api")
