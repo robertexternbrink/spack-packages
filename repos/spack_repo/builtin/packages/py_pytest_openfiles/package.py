@@ -18,10 +18,17 @@ class PyPytestOpenfiles(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version(
+        "0.6.0",
+        sha256="ff5160c34eaada82b983a2c316fcccb30e0094630e97784471f015956870a993",
+        url="https://files.pythonhosted.org/packages/source/p/pytest-openfiles/pytest_openfiles-0.6.0.tar.gz",
+    )
     version("0.5.0", sha256="179c2911d8aee3441fee051aba08e0d9b4dab61b829ae4811906d5c49a3b0a58")
 
     depends_on("python@3.6:", type=("build", "run"))
+    depends_on("python@3.7:", type=("build", "run"), when="@0.6:")
     depends_on("py-setuptools@30.3.1:", type="build")
     depends_on("py-setuptools-scm", type="build")
     depends_on("py-pytest@4.6:", type=("build", "run"))
     depends_on("py-psutil", type=("build", "run"))
+    depends_on("py-packaging", type=("build", "run"), when="@0.6:")
