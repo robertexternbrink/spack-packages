@@ -28,6 +28,7 @@ class RRjsonio(RPackage):
 
     cran = "RJSONIO"
 
+    version("2.0.5", sha256="ca924047c88c0b48334a562e8ec319dab7b114435fdf36764eab41db9eeb259f")
     version("1.3-1.9", sha256="f173034b0c28873f417ee804b9e278aedd92e76eb56c7c6d71b1c02fa1193ece")
     version("1.3-1.8", sha256="f6f0576d3c7852b16295dfc897feebca064fe5dd29cdce7592f94c56823553f5")
     version("1.3-1.6", sha256="82d1c9ea7758b2a64ad683f9c46223dcba9aa8146b43c1115bf9aa76a657a09f")
