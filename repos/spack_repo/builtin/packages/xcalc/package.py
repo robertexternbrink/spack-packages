@@ -17,6 +17,7 @@ class Xcalc(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.1.3", sha256="c8b201ba912715187683ebc338dd03109acc46344a9d76bbe0a256ffbdd09638")
     version("1.1.1", sha256="9219c889bfb2d0e168ef9a14700662c5cde829b69b12875cb6d59b70d4b68f3b")
     version("1.1.0", sha256="a86418d9af9d0e57e5253ba1c29e754480509c828d369aaaca48400b2045e630")
     version("1.0.7", sha256="2b00129583f51a45acfcaaa461750169e530996e190b31f7a92891846380f1f5")
@@ -29,5 +30,9 @@ class Xcalc(AutotoolsPackage, XorgPackage):
     depends_on("libx11")
 
     depends_on("xproto@7.0.17:", type="build")
+    depends_on("xproto@7.0.22:", type="build", when="@1.1.3:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        return [f"--with-appdefaultdir={self.prefix.share}/X11/app-defaults"]
