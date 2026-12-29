@@ -22,8 +22,10 @@ class RLava(RPackage):
 
     cran = "lava"
 
-    license("GPL-3.0-only")
+    license("GPL-3.0-only", when="@:1.8.2")
+    license("Apache-2.0", when="@1.9.0:")
 
+    version("1.12", sha256="aaef8fd218fd52f81c0544aeea0670c3b8b81e10cfd27d3cd887922a11b7fbfb")
     version("1.8.0", sha256="8db996eeca012c58736f2d3b97f569c03e9361e20f31513c090a9386eb87e87f")
     version("1.7.2.1", sha256="d42b1f5c7e4e76718e4f014c44608295f82b5de0eb25ce8e9b35c40c7839ef2e")
     version("1.7.0", sha256="3078da69f3828812bcd093acc2d1cd2c8cbc8480d81da222ae49a55bcb2e5e24")
@@ -34,6 +36,7 @@ class RLava(RPackage):
     version("1.4.7", sha256="d5cbd4835a94855478efb93051eece965db116ead203f4dd4e09d9a12d52f4bf")
 
     depends_on("r@3.0:", type=("build", "run"))
+    depends_on("r@3.5.0:", type=("build", "run"), when="@1.9.0:")
     depends_on("r-cli", type=("build", "run"), when="@1.7.4:")
     depends_on("r-future-apply", type=("build", "run"), when="@1.6.10:")
     depends_on("r-progressr", type=("build", "run"), when="@1.6.10:")
