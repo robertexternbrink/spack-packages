@@ -14,9 +14,10 @@ class PyTreeSitterC(PythonPackage):
     pypi = "tree_sitter_c/tree_sitter_c-0.24.1.tar.gz"
     git = "https://github.com/tree-sitter/tree-sitter-c"
 
+    version("0.24.2", sha256="1628584df0299b5a340aa63f8e67b6c97c91517f52fa7e7a4c557e40adb330a9")
     version("0.24.1", sha256="7d2d0cda0b8dda428c81440c1e94367f9f13548eedca3f49768bde66b1422ad6")
 
     depends_on("py-tree-sitter")
     depends_on("python@3.10:", type=("build", "link", "run"))
-    depends_on("py-setuptools", type="build")
+    depends_on("py-setuptools@42:", type="build")
     depends_on("c", type="build")
