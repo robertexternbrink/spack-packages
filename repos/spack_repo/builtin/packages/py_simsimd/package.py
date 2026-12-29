@@ -15,6 +15,7 @@ class PySimsimd(PythonPackage):
 
     license("Apache-2.0")
 
+    version("6.5.16", sha256="0a005c6e2dacec83f235a747f7dbecca46b5d4d1e183ecc1929ca556ee7d7564")
     version("6.5.3", sha256="5ff341e84fe1c46e7268ee9e31f885936b29c38ce59f423433aef5f4bb5bfd18")
 
     depends_on("c", type="build")
