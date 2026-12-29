@@ -15,8 +15,15 @@ class PyRequestsFutures(PythonPackage):
 
     license("Apache-2.0")
 
+    version(
+        "1.1.0",
+        sha256="f839cf536e6638a6e0ca1cfd54ac761bf3bb2b5a7ecf9349557e53acc5244d36",
+        url="https://files.pythonhosted.org/packages/source/r/requests-futures/requests_futures-1.1.0.tar.gz",
+    )
     version("1.0.0", sha256="35547502bf1958044716a03a2f47092a89efe8f9789ab0c4c528d9c9c30bc148")
     version("0.9.7", sha256="a9ca2c3480b6fac29ec5de59c146742e2ab2b60f8c68581766094edb52ea7bad")
 
     depends_on("py-setuptools@38.6.1:", type="build")
+    depends_on("py-setuptools@77:", type="build", when="@1.1.0:")
     depends_on("py-requests@1.2.0:", type=("build", "run"))
+    depends_on("python@3.10:", type=("build", "run"), when="@1.1.0:")
