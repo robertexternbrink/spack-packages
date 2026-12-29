@@ -14,6 +14,7 @@ class RCubist(RPackage):
 
     cran = "Cubist"
 
+    version("1.0.0", sha256="ab2878a86ec633707488a092338ac11b13278192fec54dd4a4a28ceab4f2399b")
     version("0.4.4", sha256="51d5fff104b69de75e08a3e14eaf67ff13ffda5be4b60f79236793475c241590")
     version("0.4.2.1", sha256="f07afed59019a3febc04acc3e58728e42b42910940a1d529f9fc482931d09157")
     version("0.4.0", sha256="3a1f74d44300e3a38a10e3693fc019cfcca221d62d7c416abebb20811e965578")
@@ -27,3 +28,5 @@ class RCubist(RPackage):
 
     depends_on("r-lattice", type=("build", "run"))
     depends_on("r-reshape2", type=("build", "run"))
+    depends_on("r-cli", type=("build", "run"), when="@1.0.0:")
+    depends_on("r-rlang@1.1.0:", type=("build", "run"), when="@1.0.0:")
