@@ -18,6 +18,7 @@ class RMakecdfenv(RPackage):
     bioc = "makecdfenv"
 
     with default_args(get_full_repo=True):
+        version("1.90.0", commit="8f4db5166f4be69356ec4a1d22ace423e6eff9df")
         version("1.76.0", commit="8196d4886db1d8e51821bfe9f727a30666d53801")
         version("1.74.0", commit="412affc333ba51cad0ff3c7919e2eadaaf426359")
         version("1.72.0", commit="85c89688e6b6e8bff46b92cbeba49e38c510492e")
@@ -35,4 +36,5 @@ class RMakecdfenv(RPackage):
     depends_on("r-affyio", type=("build", "run"))
     depends_on("r-biobase", type=("build", "run"))
     depends_on("r-affy", type=("build", "run"))
-    depends_on("r-zlibbioc", type=("build", "run"))
+    depends_on("r-zlibbioc", type=("build", "run"), when="@:1.82")
+    depends_on("zlib-api", when="@1.84:")
