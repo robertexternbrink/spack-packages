@@ -21,6 +21,7 @@ class RGlmnet(RPackage):
 
     license("GPL-2.0-only")
 
+    version("5.2", sha256="5a3e4ce2ca463484e78c484a2cc4a7db8d079bc980f91aaae647694d3adb4fdf")
     version("4.1-8", sha256="1ddbe5ce07076d1bdf58b0202ebd0ceac8eeb4796c5175681adb9e58c30ddcfe")
     version("4.1-7", sha256="b3a0b606d99df0256eb68e6ebd271e071b246900a4379641af2e7d548c70eaa8")
     version("4.1-4", sha256="f6b0f70a0b3d81ff91c2b94f795a2a32e90dd458270f1a29e49e085dd65000f9")
@@ -30,9 +31,9 @@ class RGlmnet(RPackage):
     version("2.0-13", sha256="f3288dcaddb2f7014d42b755bede6563f73c17bc87f8292c2ef7776cb9b9b8fd")
     version("2.0-5", sha256="2ca95352c8fbd93aa7800f3d972ee6c1a5fcfeabc6be8c10deee0cb457fd77b1")
 
-    depends_on("c", type="build")  # generated
-    depends_on("cxx", type="build")  # generated
-    depends_on("fortran", type="build")  # generated
+    depends_on("c", type="build", when="@2.0-8:4")
+    depends_on("cxx", type="build", when="@4.1-3:")
+    depends_on("fortran", type="build", when="@:4")
 
     depends_on("r@3.6.0:", type=("build", "run"), when="@4.1:")
 
