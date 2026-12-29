@@ -30,8 +30,10 @@ class RProgressr(RPackage):
 
     cran = "progressr"
 
-    license("GPL-3.0-or-later")
+    license("GPL-3.0-or-later", when="@:0.19.0")
+    license("Apache-2.0+", when="@1.0.0:")
 
+    version("1.2.0", sha256="9c39bfa9bed566f943f9d6c706bedb14a3c8f838a42803a6daaa30cbb9916994")
     version("0.14.0", sha256="9a2899f879a5577f043be99c18d52bfe4d655cc52a96cae834e8a301b36258af")
     version("0.13.0", sha256="0ffb3dcadde0cc191bad0ff9e05d000aa65e2fc339cfc94ebbb263088df5a4e1")
     version("0.11.0", sha256="d8668c82348a20cca34bb18c0c94e6083dbb6dbea40615e07e4161aff7366cd9")
@@ -39,4 +41,4 @@ class RProgressr(RPackage):
     version("0.10.0", sha256="4c95dc11c50c792440fa17f4538d59f1f3012bf6ef462a5a141609f87319badc")
 
     depends_on("r@3.5.0:", type=("build", "run"))
-    depends_on("r-digest", type=("build", "run"))
+    depends_on("r-digest", type=("build", "run"), when="@:1.0.0")
