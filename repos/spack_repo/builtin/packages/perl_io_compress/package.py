@@ -14,8 +14,21 @@ class PerlIoCompress(PerlPackage):
     homepage = "https://metacpan.org/pod/IO::Uncompress::AnyUncompress"
     url = "http://search.cpan.org/CPAN/authors/id/P/PM/PMQS/IO-Compress-2.081.tar.gz"
 
-    version("2.204", sha256="617784cb8543778681341b18fc67b74735e8b494f32f00814dd22f68ac6af018")
-    version("2.081", sha256="5211c775544dc8c511af08edfb1c0c22734daa2789149c2a88d68e17b43546d9")
+    version("2.225", sha256="5244279bc5aa29637e4c77f45b5e54d9bc8c29e2f07d22180783cc7b06e58b5f")
+    version(
+        "2.204",
+        sha256="617784cb8543778681341b18fc67b74735e8b494f32f00814dd22f68ac6af018",
+        deprecated=True,
+    )
+    version(
+        "2.081",
+        sha256="5211c775544dc8c511af08edfb1c0c22734daa2789149c2a88d68e17b43546d9",
+        deprecated=True,
+    )
 
-    depends_on("perl-compress-raw-zlib", type="run")
     depends_on("perl-compress-raw-bzip2", type="run")
+    depends_on("perl-compress-raw-bzip2@2.204:", type="run", when="@2.204:")
+    depends_on("perl-compress-raw-bzip2@2.225:", type="run", when="@2.225:")
+    depends_on("perl-compress-raw-zlib", type="run")
+    depends_on("perl-compress-raw-zlib@2.204:", type="run", when="@2.204:")
+    depends_on("perl-compress-raw-zlib@2.225:", type="run", when="@2.225:")
