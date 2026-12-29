@@ -16,6 +16,7 @@ class Fastp(MakefilePackage):
 
     license("MIT")
 
+    version("1.4.0", sha256="28c0537e9d1f32f5a5c404562e6a282bf373b034a4c3a3610d9aa31d6429b550")
     version("1.3.7", sha256="5b7d6880c66e9e10e5923c68ee0c0b5a30f59bd252d836c379c74f8533c26993")
     version("1.3.6", sha256="4a282e9bbcbce849cd4ed3527e59469ad2cf7cf8d3cbe99debabaca985030946")
     version("1.0.1", sha256="80464cca840f7ecaeec63528cc5c4b138af83da909f91291115e1811e5f8cec6")
