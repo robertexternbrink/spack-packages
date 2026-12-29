@@ -16,8 +16,10 @@ class RPkgload(RPackage):
 
     cran = "pkgload"
 
-    license("GPL-3.0-only")
+    license("GPL-3.0-only", when="@:1.4.0")
+    license("MIT", when="@1.4.1:")
 
+    version("1.5.3", sha256="5e539f91ca36b8ed80933101baf2a57462b9342c68556f5d4dcb86c01639df28")
     version("1.4.0", sha256="09e4885e9cc25af29063a525da0b2ac9dd66fc7a95ea085bf5060312e3a67549")
     version("1.3.4", sha256="60b04b948cda4dc56257b1e89f9b0a4b1273cacecdb2bd995d66dd76e89926ce")
     version("1.3.3", sha256="b0898122876479cc4a35cd566654b3a7b50f8ac105565dbf3f8b9d4283816959")
@@ -46,8 +48,8 @@ class RPkgload(RPackage):
     depends_on("r-rlang@1.0.3:", type=("build", "run"), when="@1.3.0:1.3.3")
     depends_on("r-rlang@1.1.1:", type=("build", "run"), when="@1.3.4:")
     depends_on("r-rprojroot", type=("build", "run"))
-    depends_on("r-withr", type=("build", "run"))
-    depends_on("r-withr@2.4.3:", type=("build", "run"), when="@1.3.0:")
+    depends_on("r-withr", type=("build", "run"), when="@:1.4.0")
+    depends_on("r-withr@2.4.3:", type=("build", "run"), when="@1.3.0:1.4.0")
 
     depends_on("r-pkgbuild", type=("build", "run"), when="@:1.1.0")
     depends_on("r-pkgbuild", type=("build", "run"), when="@1.3.4:")
