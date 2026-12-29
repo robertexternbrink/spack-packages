@@ -16,8 +16,10 @@ class PyEnumTools(PythonPackage):
 
     license("LGPL-3.0-or-later")
 
+    version("0.13.0", sha256="0d13335e361d300dc0f8fd82c8cf9951417246f9676144f5ee1761eb690228eb")
     version("0.10.0", sha256="777dc3cfb4314780bb9ca2460b518be58c3f29e13bd77b33badead4c2c136976")
 
     depends_on("py-whey", type="build")
     depends_on("py-pygments@2.6.1:", type=("build", "run"))
     depends_on("py-typing-extensions@3.7.4.3:", type=("build", "run"))
+    depends_on("python@3.7:", type=("build", "run"), when="@0.13.0:")
