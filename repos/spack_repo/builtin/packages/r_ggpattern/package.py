@@ -19,13 +19,17 @@ class RGgpattern(RPackage):
 
     license("MIT")
 
+    version("1.4.1", sha256="cce9fe31255750201016e50a373b855bc1a6364170245e440eb63c97015d493b")
     version("1.2.1", sha256="bf6d4df5636c791b1cb8f4d96ac97cc56f9d7f502088de7116f2f795f4ea5827")
 
     depends_on("r-cli", type=("build", "run"))
     depends_on("r-ggplot2@3.5.1:", type=("build", "run"))
+    depends_on("r-ggplot2@4.0.2:", type=("build", "run"), when="@1.3.1:")
     depends_on("r-glue", type=("build", "run"))
     depends_on("r-gridpattern@1.2.2:", type=("build", "run"))
+    depends_on("r-gridpattern@1.6.1:", type=("build", "run"), when="@1.4.1:")
     depends_on("r-lifecycle", type=("build", "run"))
     depends_on("r-rlang@1.1.3:", type=("build", "run"))
     depends_on("r-scales", type=("build", "run"))
     depends_on("r-vctrs", type=("build", "run"))
+    depends_on("r@4.1:", type=("build", "run"), when="@1.3.1:")
