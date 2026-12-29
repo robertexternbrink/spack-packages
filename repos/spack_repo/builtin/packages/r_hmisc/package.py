@@ -18,6 +18,7 @@ class RHmisc(RPackage):
 
     cran = "Hmisc"
 
+    version("5.3-2", sha256="870bf9d2316592231b159ed74f0f7b600275009a62dfa945ebfa47ce6bb66310")
     version("5.1-3", sha256="3c61772ff7a78ca5855189faa810c74117dc5df240103adc6e90eb94e9c605eb")
     version("5.0-1", sha256="db390f8f8a150cb5cffb812e9609a8e8632ceae0dc198528f190fd670ba8fa59")
     version("4.7-1", sha256="325d571a68b2198eabd258a8d86143cac659ffa70e474088a18e9b58ab882e7f")
@@ -32,6 +33,7 @@ class RHmisc(RPackage):
     depends_on("fortran", type="build")  # generated
 
     depends_on("r@4.1.0:", type=("build", "run"), when="@5.1-2:")
+    depends_on("r@4.2.0:", type=("build", "run"), when="@5.2-0:")
     depends_on("r-formula", type=("build", "run"))
     depends_on("r-ggplot2@2.2:", type=("build", "run"))
     depends_on("r-cluster", type=("build", "run"))
@@ -42,7 +44,7 @@ class RHmisc(RPackage):
     depends_on("r-gridextra", type=("build", "run"))
     depends_on("r-data-table", type=("build", "run"))
     depends_on("r-htmltable@1.11.0:", type=("build", "run"))
-    depends_on("r-viridis", type=("build", "run"))
+    depends_on("r-viridis", type=("build", "run"), when="@:5.2-3")
     depends_on("r-htmltools", type=("build", "run"))
     depends_on("r-base64enc", type=("build", "run"))
     depends_on("r-knitr", type=("build", "run"), when="@5.0-1:")
@@ -54,3 +56,4 @@ class RHmisc(RPackage):
     depends_on("r-latticeextra", type=("build", "run"), when="@:4.7-1")
     depends_on("r-survival@2.40-1:", type=("build", "run"), when="@:4.7-1")
     depends_on("r-survival@3.1-6:", type=("build", "run"), when="@4.4:4.7-1")
+    depends_on("r-viridislite", type=("build", "run"), when="@5.2-4:")
