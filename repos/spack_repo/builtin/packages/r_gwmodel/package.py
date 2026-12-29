@@ -25,6 +25,7 @@ class RGwmodel(RPackage):
 
     cran = "GWmodel"
 
+    version("2.4-1", sha256="cb8d7b8a891554402a037d99c2c7002c579f1d14b24b31b028f6211d72658fd6")
     version("2.3-3", sha256="5f69d000d7ffba491f1dafbad5ec0b5fcbbdb28831092252a8b409163d6ad33c")
     version("2.2-9", sha256="3696e0f24994df4f393dbcb2e74bc0808704b80e1203247be3911fc3bcdb5f18")
     version("2.2-8", sha256="5b1890dbf75502e89b651efd9158be77b3cfa764a5717f9889f438ed2b0a4da2")
