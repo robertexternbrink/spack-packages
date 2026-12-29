@@ -22,8 +22,10 @@ class RInsight(RPackage):
 
     cran = "insight"
 
-    license("GPL-3.0-only")
+    license("GPL-3.0-only", when="@:1.7.0")
+    license("MIT", when="@1.8.0:")
 
+    version("1.8.0", sha256="5f4521b17005e998c4949f5c2a8f5a3948e7d47e77a9f63099c29f5feb04fd04")
     version("1.7.0", sha256="eaeb3c9d23d9478e0902c3d7c30f57a20a2d346d89ad4d7427a274ad4fbe38db")
     version("0.20.3", sha256="b60e189849cd3c368e9c2b2174e89c2dfbba3b34e84feb8a20af1bb758116bb2")
     version("0.19.1", sha256="1042629644c66b1a372fd4471d38adccc0c3a329879ef685b14b65575c1c98eb")
@@ -37,3 +39,4 @@ class RInsight(RPackage):
     depends_on("r@3.4:", type=("build", "run"))
     depends_on("r@3.5:", type=("build", "run"), when="@0.18.4:")
     depends_on("r@3.6:", type=("build", "run"), when="@0.19.2:")
+    depends_on("r@4.0:", type=("build", "run"), when="@1.8.0:")
