@@ -18,6 +18,7 @@ class RGgsci(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("5.2.0", sha256="2c52a8059c057eea204fa479094973450c8fa0f3d6d6fc051ad546ec41559c46")
     version("3.2.0", sha256="41d8ed4c01c3740028bdf2ba9c5550f1142061e4a40c93b1d2160719c59c3c4a")
     version("3.0.0", sha256="8901316516d78f82a2a8685d93ba479424bcfd8cb5e28a28adbd50e68964e129")
     version("2.9", sha256="4af14e6f3657134c115d5ac5e65a2ed74596f9a8437c03255447cd959fe9e33c")
@@ -28,3 +29,4 @@ class RGgsci(RPackage):
     depends_on("r@3.5.0:", type=("build", "run"), when="@3.0.0:")
     depends_on("r-scales", type=("build", "run"))
     depends_on("r-ggplot2@2.0.0:", type=("build", "run"))
+    depends_on("r-rlang", type=("build", "run"), when="@4.0.0:")
