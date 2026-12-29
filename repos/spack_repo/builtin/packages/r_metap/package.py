@@ -20,6 +20,7 @@ class RMetap(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.14", sha256="965b65911bd58db9640789459d8fc0d539a57b0de12fe757503aca4113ac12f0")
     version("1.11", sha256="34e8c9fc3ccaae23f57389001987de02339416f843084869f92ff635052093b7")
     version("1.8", sha256="ee9501a8de8a4c47af1632e6053e42ef53fc4b8bdf0f2759edc4d3eefaf5552b")
     version("1.7", sha256="d9b511607d0e37de4428549061c5577a4e812b0f55bb7ed887d1b24711f58c42")
@@ -33,4 +34,5 @@ class RMetap(RPackage):
     depends_on("r-tfisher", type=("build", "run"), when="@1.4:")
     depends_on("r-mutoss", type=("build", "run"), when="@1.4:")
     depends_on("r-mathjaxr@0.8-3:", type=("build", "run"), when="@1.4:")
+    depends_on("r-mathjaxr@2.0-0:", type=("build", "run"), when="@1.14:")
     depends_on("r-qqconf", type=("build", "run"), when="@1.8:")
