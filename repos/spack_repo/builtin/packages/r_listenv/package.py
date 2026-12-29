@@ -16,8 +16,10 @@ class RListenv(RPackage):
 
     cran = "listenv"
 
-    license("LGPL-2.1-or-later")
+    license("LGPL-2.1-or-later", when="@:0.10.1")
+    license("Apache-2.0+", when="@1.0.0:")
 
+    version("1.2.0", sha256="7c00c9a49f02be059ce69be9ef8b224c452fc2602f04a11b68dbc7a4391aa5bc")
     version("0.10.1", sha256="c09aa855883247f41b9ea57039626f036bc001f0e88046d00db5b993dc5509aa")
     version("0.9.1", sha256="422aaf487b91c6512b83c05536f8dac255db79b16ee85254acc59a3fda8c1c3b")
     version("0.9.0", sha256="352841e04f0725d361b78cfdc75e00511f740d97237dd651ea86aa5484674887")
