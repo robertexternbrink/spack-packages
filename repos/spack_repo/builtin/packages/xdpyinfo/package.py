@@ -21,6 +21,7 @@ class Xdpyinfo(AutotoolsPackage, XorgPackage):
 
     license("custom")
 
+    version("1.4.0", sha256="bbbe0b75935285fbb4c795b4f1d3d4f9c91cd4c18f4b6fd7107c648094172f7b")
     version("1.3.3", sha256="2ae7b8213ea839b8376843477496276e8d69550c48bff081e16376539fc27c5a")
     version("1.3.2", sha256="ef39935e8e9b328e54a85d6218d410d6939482da6058db1ee1b39749d98cbcf2")
 
