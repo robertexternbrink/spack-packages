@@ -21,6 +21,7 @@ class RPan(RPackage):
 
     license("GPL-3.0-only")
 
+    version("2.0", sha256="da501a2d4083aef8a8771f96d7de874a7236ee5e94a23ba9bbdc7cb3b1002722")
     version("1.9", sha256="cd91232d653783ea7f34c0eebaa80c472b5501b21eea500c4c1a8e57116c6eea")
     version("1.6", sha256="adc0df816ae38bc188bce0aef3aeb71d19c0fc26e063107eeee71a81a49463b6")
     version("1.4", sha256="e6a83f0799cc9714f5052f159be6e82ececd013d1626f40c828cda0ceb8b76dc")
