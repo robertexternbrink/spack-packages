@@ -15,6 +15,7 @@ class Ngmerge(MakefilePackage):
 
     license("MIT")
 
+    version("0.5", sha256="bf766185a1b2c41c73ebb22e39163d52965c8df1b1d41b648c58f9b3157f0409")
     version("0.3", sha256="5928f727feebd0d1bcdbee0e631ba06fbe9ce88328bd58b6c8bf4e54cc742ac3")
 
     depends_on("c", type="build")  # generated
