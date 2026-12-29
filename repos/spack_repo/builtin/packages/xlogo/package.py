@@ -14,6 +14,7 @@ class Xlogo(AutotoolsPackage, XorgPackage):
     homepage = "https://gitlab.freedesktop.org/xorg/app/xlogo"
     xorg_mirror_path = "app/xlogo-1.0.4.tar.gz"
 
+    version("1.0.7", sha256="806f0b640245627ec97178bc872f9714e338bb9a56f1c5584c71d7d638c3ac79")
     version("1.0.6", sha256="0b0dbd90f53103b9241cc3a68c232213cec5c1d9a839604e59d128e4d81d1a4d")
     version("1.0.5", sha256="28f51b64e3bce6aa5ac0e35d0c12121e6e0311d3bd8b48664a57a74f6be651eb")
     version("1.0.4", sha256="0072eb3b41af77d5edfafb12998c7dd875f2795dc94735a998fd2ed8fc246e57")
@@ -30,5 +31,9 @@ class Xlogo(AutotoolsPackage, XorgPackage):
     depends_on("libxrender")
     depends_on("libxt")
 
+    depends_on("xproto@7.0.22:", type="build", when="@1.0.7:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        return [f"--with-appdefaultdir={self.prefix.share}/X11/app-defaults"]
