@@ -23,6 +23,7 @@ class Gapbs(MakefilePackage):
 
     license("BSD-3-Clause")
 
+    version("1.5", sha256="34b36c7d6ee170eb865dfacfc86de6c8c634abb8aeddd4d45b1e0476569e0802")
     version("1.4", sha256="d91ecfe364e8c307e9e5535d730ef8ef8554b71d33891b70d0c4665cc11178bb")
     version("1.0", sha256="a7516998c4994592053c7aa0c76282760a8e009865a6b7a1c7c40968be1ca55d")
 
