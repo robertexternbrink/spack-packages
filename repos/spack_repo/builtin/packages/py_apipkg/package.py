@@ -14,9 +14,13 @@ class PyApipkg(PythonPackage):
 
     license("MIT")
 
+    version("3.0.2", sha256="c7aa61a4f82697fdaa667e70af1505acf1f7428b1c27b891d204ba7a8a3c5e0d")
     version("1.5", sha256="37228cda29411948b422fae072f57e31d3396d2ee1c9783775980ee9c9990af6")
     version("1.4", sha256="2e38399dbe842891fe85392601aab8f40a8f4cc5a9053c326de35a1cc0297ac6")
 
-    depends_on("py-setuptools@30.3.0:", type="build")
-    depends_on("py-setuptools-scm", type="build")
     depends_on("python@2.7:2.8,3.4:", type=("build", "run"))
+    depends_on("python@3.7:", type=("build", "run"), when="@3:")
+    depends_on("py-setuptools@30.3.0:", type="build", when="@:2")
+    depends_on("py-setuptools-scm", type="build", when="@:2")
+    depends_on("py-hatch-vcs", type="build", when="@3:")
+    depends_on("py-hatchling@0.24:", type="build", when="@3:")
