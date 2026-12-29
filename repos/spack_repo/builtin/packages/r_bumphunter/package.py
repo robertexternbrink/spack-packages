@@ -15,6 +15,7 @@ class RBumphunter(RPackage):
     bioc = "bumphunter"
 
     with default_args(get_full_repo=True):
+        version("1.56.0", commit="298fd7add57e80c33a211265ced0f0e20e57deae")
         version("1.42.0", commit="0eb2808a04920aaba00e1ce3e9dff503596e931f")
         version("1.40.0", commit="3de207a3659859737d4c748fc8023694943da43b")
         version("1.38.0", commit="06e2fa87b342d48793d0d2f1f7d94a95a6613995")
@@ -31,7 +32,7 @@ class RBumphunter(RPackage):
     depends_on("r@3.5:", type=("build", "run"), when="@1.24.5:")
     depends_on("r-s4vectors@0.9.25:", type=("build", "run"))
     depends_on("r-iranges@2.3.23:", type=("build", "run"))
-    depends_on("r-genomeinfodb", type=("build", "run"))
+    depends_on("r-genomeinfodb", type=("build", "run"), when="@:1.50")
     depends_on("r-genomicranges", type=("build", "run"))
     depends_on("r-foreach", type=("build", "run"))
     depends_on("r-iterators", type=("build", "run"))
@@ -42,3 +43,4 @@ class RBumphunter(RPackage):
     depends_on("r-biocgenerics", type=("build", "run"))
     depends_on("r-genomicfeatures", type=("build", "run"))
     depends_on("r-annotationdbi", type=("build", "run"))
+    depends_on("r-seqinfo", type=("build", "run"), when="@1.52.0:")
