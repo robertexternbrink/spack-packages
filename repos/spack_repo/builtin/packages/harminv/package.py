@@ -19,6 +19,7 @@ class Harminv(AutotoolsPackage):
 
     license("GPL-2.0-or-later")
 
+    version("1.4.3", sha256="883b29a126bd5ba00ccf804b986e568980d39a53ec8f86ae05a43ca6c107cc38")
     version("1.4.2", sha256="5a9a1bf710972442f065d0d62c62d0c4ec3da4a3696d7160a35602c9470bc7a2")
     version("1.4.1", sha256="e1b923c508a565f230aac04e3feea23b888b47d8e19b08816a97ee4444233670")
 
