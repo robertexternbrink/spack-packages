@@ -15,6 +15,7 @@ class Xgc(AutotoolsPackage, XorgPackage):
     homepage = "https://gitlab.freedesktop.org/xorg/app/xgc"
     xorg_mirror_path = "app/xgc-1.0.5.tar.gz"
 
+    version("1.0.7", sha256="d737ac1eb42848b9ae363fccbb4df50c9e222c2f68bcc0f0b1ec524577392d1c")
     version("1.0.6", sha256="8b5cfc547c04a2bd0807be700349522c0e717e34387019dd209eefa83cfa74f0")
     version("1.0.5", sha256="16645fb437699bad2360f36f54f42320e33fce5a0ab9a086f6e0965963205b02")
 
@@ -27,3 +28,6 @@ class Xgc(AutotoolsPackage, XorgPackage):
     depends_on("bison", type="build")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        return [f"--with-appdefaultdir={self.prefix.share}/X11/app-defaults"]
