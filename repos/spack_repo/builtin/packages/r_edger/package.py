@@ -21,6 +21,7 @@ class REdger(RPackage):
     bioc = "edgeR"
 
     with default_args(get_full_repo=True):
+        version("5.0.1", commit="ddaa8202fcfe2780319abda3bb433dab93e6429a")
         version("4.10.1", commit="5a71e43e4c203bf14f0201e9151d4fcfd00e8f0d")  # bioc 3.23
         version("4.6.3", commit="0dc836a7c8e53633bb7817d55b27128ceb898ac9")  # bioc 3.21
         version("3.42.0", commit="197b9a8ccc27016611b262c2c31ca22f991661c5")
@@ -36,7 +37,8 @@ class REdger(RPackage):
         version("3.18.1", commit="101106f3fdd9e2c45d4a670c88f64c12e97a0495")
 
     depends_on("c", type="build")
-    depends_on("cxx", type="build")
+    depends_on("cxx", type="build", when="@:4.2")
+    depends_on("fortran", type="build", when="@5.0:")
 
     depends_on("r@3.6.0:", type=("build", "run"), when="@3.26.8:")
     depends_on("r@2.15.0:", type=("build", "run"))
@@ -47,6 +49,6 @@ class REdger(RPackage):
     depends_on("r-limma@3.34.5:", type=("build", "run"), when="@3.20.9:")
     depends_on("r-limma", type=("build", "run"))
 
-    depends_on("r-locfit", type=("build", "run"))
+    depends_on("r-locfit", type=("build", "run"), when="@:4")
 
     depends_on("r-rcpp", type=("build", "run"), when="@3.20.9:4.3.10")
