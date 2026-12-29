@@ -14,6 +14,7 @@ class Xmore(AutotoolsPackage, XorgPackage):
     homepage = "https://gitlab.freedesktop.org/xorg/app/xmore"
     xorg_mirror_path = "app/xmore-1.0.2.tar.gz"
 
+    version("1.0.4", sha256="6f853b8e0254268900fc709fc20b64208037a3c5bf3680184fcbb93994330b75")
     version("1.0.3", sha256="00e2f55ce4d2699a97f70060d309898c92ed2a42b9e16f21047a3654432a92b6")
     version("1.0.2", sha256="7371631d05986f1111f2026a77e43e048519738cfcc493c6222b66e7b0f309c0")
 
@@ -22,5 +23,9 @@ class Xmore(AutotoolsPackage, XorgPackage):
     depends_on("libxaw")
     depends_on("libxt")
 
+    depends_on("xproto@7.0.25:", type="build", when="@1.0.4:")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        return [f"--with-appdefaultdir={self.prefix.share}/X11/app-defaults"]
