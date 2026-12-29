@@ -15,6 +15,7 @@ class PyPytestXdist(PythonPackage):
 
     license("MIT")
 
+    version("3.9.0", sha256="be6fc4abb8221993f209b7b10ff02a00c98c42b14cf891b917bd56910ac2d1c8")
     version("3.8.0", sha256="7e578125ec9bc6050861aa93f2d59f1d8d085595d6551c2c90b6f4fad8d3a9f1")
     version("3.2.0", sha256="fa10f95a2564cd91652f2d132725183c3b590d9fdcdec09d3677386ecf4c1ce9")
     version("1.30.0", sha256="5d1b1d4461518a6023d56dab62fb63670d6f7537f23e2708459a557329accf48")
@@ -26,6 +27,7 @@ class PyPytestXdist(PythonPackage):
 
     depends_on("python@2.7:2.8,3.4:", type=("build", "run"))
     depends_on("python@3.9:", type=("build", "run"), when="@3.8.0:")
+    depends_on("python@3.10:", type=("build", "run"), when="@3.9.0:")
     depends_on("py-setuptools@45.0:", type="build", when="@3.2.0:")
     depends_on("py-setuptools@77.0:", type="build", when="@3.7.0:")
     depends_on("py-setuptools", type="build", when="@:1.30.0")
@@ -40,6 +42,7 @@ class PyPytestXdist(PythonPackage):
     depends_on("py-pytest@2.7.0:", type=("build", "run"), when="@1.16.0:1.17.0")
     depends_on("py-pytest-forked", type=("build", "run"), when="@1.19.0:1")
     depends_on("py-six", type=("build", "run"), when="@1.23.0:1")
+    depends_on("py-pluggy@1.2:", type=("build", "run"), when="@3.9.0:")
 
     def url_for_version(self, version):
         if version <= Version("3.6"):
