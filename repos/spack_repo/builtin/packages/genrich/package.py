@@ -15,6 +15,7 @@ class Genrich(MakefilePackage):
 
     license("MIT")
 
+    version("0.6.2", sha256="f152e684570e3af0c84dc35b1483ad70bce8b82246d5cefd7abcf449e0cfa5fa")
     version("0.6.1", sha256="2c70239e1caf33519b9e99142470bb4dd2f4c69e71f68cee33d6d6a1032d0e33")
     version("0.6", sha256="4c87aca8b7789f28b0c5c2c0ccea75668f19fa6a4cb38cd3c06d80ffd98d396f")
 
