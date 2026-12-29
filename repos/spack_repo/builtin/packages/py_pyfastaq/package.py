@@ -14,6 +14,7 @@ class PyPyfastaq(PythonPackage):
 
     pypi = "pyfastaq/pyfastaq-3.12.1.tar.gz"
 
+    version("3.18.0", sha256="f7372cf53c93365750671bce4b75a7688cdd46740d6245706a3b33220b5d7d69")
     version("3.17.0", sha256="40c6dc0cea72c0ab91d10e5627a26dea1783b7e5e3edcfff8e1dc960bfd71cdc")
     version("3.16.0", sha256="368f3f1752668283f5d1aac4ea80e9595a57dc92a7d4925d723407f862af0e4e")
     version("3.15.0", sha256="30013f38956535fddddedda03dc072e808704f6e026231dd1539869a08afcbe8")
@@ -22,6 +23,14 @@ class PyPyfastaq(PythonPackage):
     version("3.12.1", sha256="996dee7c5583b9c06c0a96a9e539d5f4218c084a3b2ee757fb245b4222b2a829")
     version("3.12.0", sha256="a3a03db385e6eaffa44b659594877bf95d78ac1b1c93d5498a7f0b9e4c4fe2aa")
 
-    depends_on("py-setuptools", type="build")
+    depends_on("python@3.8:", type=("build", "run"), when="@3.18:")
+    depends_on("py-setuptools", type="build", when="@:3.17")
+    # __init__.py imports pkg_resources, which setuptools 82 removed.
+    depends_on("py-setuptools@:81", type="run", when="@3.12.1:3.17")
+    depends_on("py-hatchling", type="build", when="@3.18:")
+    depends_on("py-hatch-vcs", type="build", when="@3.18:")
     depends_on("samtools", type="run")
     depends_on("gzip", type="run")
+
+    # Python 3.13 isolates the function locals of the two exec calls in main().
+    patch("python-exec-locals.patch", when="@3.18.0")

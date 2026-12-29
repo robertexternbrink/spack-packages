@@ -1,0 +1,20 @@
+--- a/src/pyfastaq/app_fastaq.py
++++ b/src/pyfastaq/app_fastaq.py
+@@ -1,5 +1,6 @@
+ import argparse
+ import sys
++from importlib import import_module
+
+ tasks = {
+     'acgtn_only':             'Replace every non acgtnACGTN with an N',
+@@ -66,8 +67,8 @@
+         print_usage_and_exit()
+
+
+-    exec('import pyfastaq.runners.' + task)
+-    exec('pyfastaq.runners.' + task + '.run("' + tasks[task] + '")')
++    runner = import_module("pyfastaq.runners." + task)
++    runner.run(tasks[task])
+
+
+ if __name__ == "__main__":
