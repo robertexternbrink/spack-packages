@@ -15,6 +15,7 @@ class Seqtk(Package):
 
     license("MIT")
 
+    version("1.5", sha256="384aa1e3cecf4f70403839d586cbb29d469b7c6f773a64bc5af48a6e4b8220a6")
     version("1.4", sha256="d124604ec24f29ed14ce127426ab90e0f3a2c0280c80d1a3ff8b1c09feede19c")
     version("1.3", sha256="5a1687d65690f2f7fa3f998d47c3c5037e792f17ce119dab52fff3cfdca1e563")
     version("1.2", sha256="bd53316645ab10f0aaba59e1e72c28442ee4c9c37fddaacce5e24757eff78d7b")
