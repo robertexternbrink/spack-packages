@@ -24,6 +24,9 @@ class RStrucchangercpp(RPackage):
     cran = "strucchangeRcpp"
 
     version(
+        "1.5-4-1.0.1", sha256="908b8216ca125848ee078e76b3f116c6825a1a5424561da4d21f614a04a4f269"
+    )
+    version(
         "1.5-3-1.0.4", sha256="f506fcb593ce4bacf1892de25154257d0fe02260ef956a75438c6330195cd86d"
     )
 
@@ -34,3 +37,4 @@ class RStrucchangercpp(RPackage):
     depends_on("r-sandwich", type=("build", "run"))
     depends_on("r-rcpp@0.12.7:", type=("build", "run"))
     depends_on("r-rcpparmadillo", type=("build", "run"))
+    depends_on("c", type="build", when="@1.5-4-1.0.0:")
