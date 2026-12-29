@@ -18,6 +18,7 @@ class Xclock(AutotoolsPackage, XorgPackage):
 
     license("MIT")
 
+    version("1.2.1", sha256="b44845fae9857861a144a1be7418a8f18e745e05a7697804682d247027168460")
     version("1.1.1", sha256="be0f90645b0fe21d2cbfdd77102cc3168f01cb794663fd8db2b305fed261e4c3")
     version("1.1.0", sha256="2798db1a9e8bc6b417d813ac46f8e8326d59d4a00f10457609f9712debe58670")
     version("1.0.9", sha256="4f0dd4d7d969b55c64f6e58242bca201d19e49eb8c9736dc099330bb0c5385b1")
@@ -37,3 +38,6 @@ class Xclock(AutotoolsPackage, XorgPackage):
     depends_on("xproto@7.0.17:", type="build")
     depends_on("pkgconfig", type="build")
     depends_on("util-macros", type="build")
+
+    def configure_args(self):
+        return [f"--with-appdefaultdir={self.prefix.share}/X11/app-defaults"]
