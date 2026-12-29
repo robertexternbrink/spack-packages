@@ -17,21 +17,30 @@ class PyOracledb(PythonPackage):
 
     license("UPL-1.0 AND Apache-2.0", checked_by="alecbcs")
 
+    version("26.2.0", sha256="de58e608b342b2ca20998904b00e14fb3149ef3b925cefac5f252541868085d4")
     version("2.4.1", sha256="bd5976bef0e466e0f9d1b9f6531fb5b8171dc8534717ccb04b26e680b6c7571d")
     version("2.3.0", sha256="b9b0c4ec280b10063e6789bed23ddc2435ae98569ebe64e0b9a270780b9103d5")
     version("1.4.2", sha256="e28ed9046f2735dc2dd5bbcdf3667f284e384e0ec7eed3eeb3798fa8a7d47e36")
 
-    depends_on("python@3.8:3.13", when="@2.4:")
+    depends_on("python@3.8:3.13", when="@2.4:2")
     depends_on("python@3.8:3.12", when="@2.0:2.3")
     depends_on("python@3.8:3.11", when="@:1.4")
 
     depends_on("c", type="build")
 
     depends_on("py-setuptools@40.6.0:", type="build")
+    depends_on("py-setuptools@77:", type="build", when="@3.4:")
     depends_on("py-cryptography@3.2.1:", type=("build", "run"))
     depends_on("py-cython@3:", type="build")
+    depends_on("py-cython@3.1:", type="build", when="@3.4:")
+    depends_on("py-cython@3.2:", type="build", when="@4:")
+    depends_on("py-cython@3.3:", type="build", when="@26.2:")
+    depends_on("py-cython@:3", type="build", when="@26.2:")
     depends_on("python@3.6:", type=("build", "run"))
+    depends_on("python@3.9:", type=("build", "run"), when="@3.1:")
+    depends_on("python@3.10:", type=("build", "run"), when="@26:")
     depends_on("oracle-instant-client", type="run", when="impl=thick")
+    depends_on("py-typing-extensions@4.14:", type=("build", "run"), when="@3.4:")
 
     variant(
         "impl",
