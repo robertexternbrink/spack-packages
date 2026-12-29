@@ -14,6 +14,7 @@ class RTseries(RPackage):
 
     license("GPL-2.0-only")
 
+    version("0.10-64", sha256="f9fe242e038cc9c6cd9e961300543f4bfeff5ccce990da10e3b43f46ca4f31fd")
     version("0.10-57", sha256="18754bb7642728916e30e67cb75462a296699b9b1f2ef1fb9803199f00f89bee")
     version("0.10-53", sha256="ec388ee6d022752bbebbecbf22d793d31f3734982e3f2e3ffd8dde14bffcca56")
     version("0.10-52", sha256="9399c8dbedb3b44b8b3b854f6e8867e0a14f3727a7aa66ec9c6eff069ead8f45")
@@ -29,7 +30,7 @@ class RTseries(RPackage):
 
     depends_on("r@2.10.0:", type=("build", "run"))
     depends_on("r@3.4.0:", type=("build", "run"), when="@0.10-57:")
-    depends_on("r-jsonlite", type=("build", "run"), when="@0.10-54:")
+    depends_on("r-jsonlite", type=("build", "run"), when="@0.10-54:0.10-61")
     depends_on("r-quadprog", type=("build", "run"))
     depends_on("r-zoo", type=("build", "run"))
     depends_on("r-quantmod@0.4-9:", type=("build", "run"))
