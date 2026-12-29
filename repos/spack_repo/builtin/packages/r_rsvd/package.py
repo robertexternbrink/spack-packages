@@ -29,10 +29,13 @@ class RRsvd(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("2.0.0", sha256="975d0a33073b7eb865c36044c3414e4eb6bb61ee63064784657169c5fa5a2229")
     version("1.0.5", sha256="e40686b869acd4f71fdb1e8e7a6c64cd6792fc9d52a78f9e559a7176ab84e21e")
     version("1.0.3", sha256="13560e0fc3ae6927c4cc4d5ad816b1f640a2a445b712a5a612ab17ea0ce179bb")
     version("1.0.2", sha256="c8fe5c18bf7bcfe32604a897e3a7caae39b49e47e93edad9e4d07657fc392a3a")
 
     depends_on("r@3.2.2:", type=("build", "run"))
     depends_on("r@4.0.0:", type=("build", "run"), when="@1.0.5:")
+    depends_on("r@4.4.0:", type=("build", "run"), when="@2.0.0:")
     depends_on("r-matrix", type=("build", "run"))
+    depends_on("r-matrix@1.7-0:", type=("build", "run"), when="@2.0.0:")
