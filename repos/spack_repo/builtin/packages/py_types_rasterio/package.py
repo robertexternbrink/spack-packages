@@ -16,6 +16,9 @@ class PyTypesRasterio(PythonPackage):
     license("Apache-2.0")
 
     version(
+        "1.5.2.20261224", sha256="1eecae65f58982239eb938121246a5f6b8332d71b0ccba4571c50b13bc77ab80"
+    )
+    version(
         "1.5.1.20260907", sha256="fd85801b2841516131fec1879775686907109ed7803dee0f624e5034a42b5ae1"
     )
     version(
