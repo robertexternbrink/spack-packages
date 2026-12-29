@@ -25,6 +25,7 @@ class RUwot(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("0.2.5", sha256="da0571a7a5db41cddfac54b11aefa3a61c913b208aeb5bf66e9428ba1e1c4be6")
     version("0.2.2", sha256="d9938c43d29530d4b36d1b2649cc679b09945a740db2cd3a266242b1aa9a6cd1")
     version("0.1.14", sha256="8016e8192b7e72604ca71840cbe43fa1d2caed8a8ad7cbf20e85cd3b384a9fe0")
     version("0.1.11", sha256="4fcf90f1369a2a1f01db9e05a2365b155b2ada8e51e1f7f3ba5122d86affd41b")
