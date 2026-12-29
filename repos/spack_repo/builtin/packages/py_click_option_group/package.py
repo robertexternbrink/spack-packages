@@ -16,6 +16,11 @@ class PyClickOptionGroup(PythonPackage):
 
     license("BSD-3-Clause")
 
+    version(
+        "0.5.10",
+        sha256="22d6a7d102b4ead6a0b8601d577386d390deae91038662f2bd1d013806184ab7",
+        url="https://files.pythonhosted.org/packages/source/c/click-option-group/click_option_group-0.5.10.tar.gz",
+    )
     version("0.5.6", sha256="97d06703873518cc5038509443742b25069a3c7562d1ea72ff08bfadde1ce777")
     version("0.5.5", sha256="78ee474f07a0ca0ef6c0317bb3ebe79387aafb0c4a1e03b1d8b2b0be1e42fc78")
     version("0.5.4", sha256="d4b8d808a1998f0f277ebe13c33d64863a5b2a619b1e54f67bc6e3723d91b910")
@@ -26,8 +31,11 @@ class PyClickOptionGroup(PythonPackage):
     version("0.4.0", sha256="7867689533ea52cb3494a2ea02d77c42494583d99746ff1dd24674f6ec208820")
     version("0.3.0", sha256="36c7f30ef1f3c0d3d378aa8805004d93dec6e97010e4dae4ec66bde4e906c2fa")
 
-    depends_on("python@3.6:3", type=("build", "run"))
-
-    depends_on("py-setuptools", type=("build", "run"))
-
-    depends_on("py-click@7:8", type=("build", "run"))
+    depends_on("python@3.6:", type=("build", "run"))
+    depends_on("python@:3", type=("build", "run"), when="@:0.5.6")
+    depends_on("python@3.7:", type=("build", "run"), when="@0.5.7:")
+    depends_on("py-setuptools", type=("build", "run"), when="@:0.5.6")
+    depends_on("py-hatchling", type="build", when="@0.5.7:")
+    depends_on("py-hatch-vcs", type="build", when="@0.5.7:")
+    depends_on("py-click@7:8", type=("build", "run"), when="@:0.5.6")
+    depends_on("py-click@7:", type=("build", "run"), when="@0.5.7:")
