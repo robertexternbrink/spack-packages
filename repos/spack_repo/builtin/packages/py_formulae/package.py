@@ -17,6 +17,7 @@ class PyFormulae(PythonPackage):
 
     license("MIT")
 
+    version("0.12.0", sha256="c3cd571af4933f842b386deeb9eb29af03cd41a2553397cce5164211da5ac753")
     version("0.7.0", sha256="c4b644adced7ae0627fc13fc8413b547e3477c2d046ed4704146ec7024ae6081")
     version("0.6.2", sha256="c256c37bf40b5d61acc56faa174b97bc81b80722bdad97f4692dcc24b360af7f")
 
