@@ -20,6 +20,7 @@ class RTreeio(RPackage):
     bioc = "treeio"
 
     with default_args(get_full_repo=True):
+        version("1.38.0", commit="b043dcebe5ae2a0324b90db9f9e0dcbfeb8a1363")
         version("1.24.0", commit="81425559d71ab87ee683c6a8833f0f165632e416")
         version("1.22.0", commit="eb24a854806a671e7b37ef36dafc60b4eb9ddaa1")
         version("1.20.2", commit="ed457d6fd85a50e0993c8c9acbd9b701be01a348")
@@ -27,6 +28,7 @@ class RTreeio(RPackage):
         version("1.18.1", commit="a06b6b3d2a64f1b22c6c8c5f97c08f5863349c83")
 
     depends_on("r@3.6.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@1.22.0:")
     depends_on("r-ape", type=("build", "run"))
     depends_on("r-dplyr", type=("build", "run"))
     depends_on("r-jsonlite", type=("build", "run"))
@@ -35,4 +37,6 @@ class RTreeio(RPackage):
     depends_on("r-tibble", type=("build", "run"))
     depends_on("r-tidytree@0.3.0:", type=("build", "run"))
     depends_on("r-tidytree@0.3.9:", type=("build", "run"), when="@1.20.0:")
-    depends_on("r-cli", type=("build", "run"), when="@1.24.0:")
+    depends_on("r-tidytree@0.4.5:", type=("build", "run"), when="@1.26.0:")
+    depends_on("r-cli", type=("build", "run"), when="@1.24")
+    depends_on("r-yulab-utils@0.1.6:", type=("build", "run"), when="@1.30.0:")
