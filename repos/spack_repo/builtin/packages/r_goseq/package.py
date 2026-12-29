@@ -16,6 +16,7 @@ class RGoseq(RPackage):
     bioc = "goseq"
 
     with default_args(get_full_repo=True):
+        version("1.66.0", commit="269fb2a9d495a979fe98b1b4ad1be54b07762542")
         version("1.52.0", commit="d6b0cfddf887a074acf18c77c2ea4cb3a9202bd8")
         version("1.50.0", commit="f9fad238e2d08a87b14c3c8c228ad332efa60f14")
         version("1.48.0", commit="d077fda56986cc7218a88f7db37a42412b227025")
@@ -34,3 +35,6 @@ class RGoseq(RPackage):
     depends_on("r-annotationdbi", type=("build", "run"))
     depends_on("r-go-db", type=("build", "run"))
     depends_on("r-biocgenerics", type=("build", "run"))
+    depends_on("r-rtracklayer", type=("build", "run"), when="@1.58.0:")
+    depends_on("r-genomicfeatures", type=("build", "run"), when="@1.58.0:")
+    depends_on("r-seqinfo", type=("build", "run"), when="@1.62.0:")
