@@ -14,6 +14,7 @@ class PyPymummer(PythonPackage):
 
     pypi = "pymummer/pymummer-0.11.0.tar.gz"
 
+    version("0.12.0", sha256="98568b9e616d95241ceda580be4bdca569379d91990d9b4acca0a4b97f17a694")
     version("0.11.0", sha256="199b8391348ff83760e9f63fdcee6208f8aa29da6506ee1654f1933e60665259")
     version("0.10.3", sha256="986555d36828bd90bf0e63d9d472e5b20c191f0e51123b5252fa924761149fc2")
     version("0.10.2", sha256="80ea1af917d8a683460a9dbe75a54a099515d0a8f0a74dd7eeced41adbb9f460")
@@ -25,6 +26,11 @@ class PyPymummer(PythonPackage):
     version("0.7.1", sha256="7aab311c60fcb9fc5a2bce658e949d80f4801e73107eb2e835f46caed02cfedf")
     version("0.7.0", sha256="2d02cb60e6aa8e1fcfc5e07c36ce3bcf52cf447e6315cd6371a549adc20529d9")
 
-    depends_on("py-setuptools", type="build")
+    depends_on("python@3.8:", type=("build", "run"), when="@0.12:")
+    depends_on("py-setuptools", type="build", when="@:0.11")
+    # __init__.py imports pkg_resources, which setuptools 82 removed.
+    depends_on("py-setuptools@:81", type="run", when="@0.7.1:0.11")
+    depends_on("py-hatchling", type="build", when="@0.12:")
+    depends_on("py-hatch-vcs", type="build", when="@0.12:")
     depends_on("mummer", type=("build", "run"))
     depends_on("py-pyfastaq@3.10.0:", type=("build", "run"))
