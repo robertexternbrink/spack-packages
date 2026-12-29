@@ -22,6 +22,7 @@ class RTimedate(RPackage):
 
     cran = "timeDate"
 
+    version("4052.112", sha256="7f5b8e294f9fdf977cb721e711a6fcd664e379ee1b0ddb4c733374940e0e4646")
     version("4032.109", sha256="402841bda47e8c31f49773de2ff5447e9780bc7c8af5fb18be9287b546fcb958")
     version("4022.108", sha256="a5949b4fe2f6bdff751fc0793df8e3150cc25c078d48a28c066c10a6c4bfceef")
     version("4021.106", sha256="14adf1ec6cbd80f11a243fa66ea943725a7a4c75923ae2d8e424235d500b10e2")
