@@ -19,6 +19,7 @@ class RLimsolve(RPackage):
 
     cran = "limSolve"
 
+    version("2.0.3", sha256="8a78f7ca70c8af34f297658cded2ea925c63864dfbe7843e8a8213c2a322de6a")
     version("1.5.7.1", sha256="a5945217bbf512724297883f8d7c65846a11202266b2b6bb3355372935e85b92")
     version("1.5.6", sha256="b97ea9930383634c8112cdbc42f71c4e93fe0e7bfaa8f401921835cb44cb49a0")
 
