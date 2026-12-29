@@ -17,6 +17,7 @@ class Nfft(AutotoolsPackage):
 
     license("GPL-2.0-or-later")
 
+    version("3.6.0", sha256="9a023a997e8513c83112df7bbb30d1d3983b796e8dbca9777db7d8ca186c00e0")
     version("3.5.3", sha256="caf1b3b3e5bf8c33a6bfd7eca811d954efce896605ecfd0144d47d0bebdf4371")
     version("3.5.2", sha256="cf3b2f3b2eabd79e49a5fbabf7f8d73fc3c57c4f68ae71e29f6dead853ab2901")
     version("3.5.1", sha256="bb95b2c240c6d972d4bb20740751a8efeba8b48b3be1d61fd59883909776fee3")
