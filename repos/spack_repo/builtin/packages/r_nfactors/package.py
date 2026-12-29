@@ -23,6 +23,9 @@ class RNfactors(RPackage):
 
     cran = "nFactors"
 
+    license("GPL-3.0-only", when="@2.4.1.2:")
+
+    version("2.4.1.2", sha256="1de7fdecc9ca18f90c5b66f9bfad0b965aeb8220296f081dc1dc6108c4031cc8")
     version("2.4.1.1", sha256="bb376621d870c52ac9c29bfe4d22f71ffc5a9885a3996be3e032fe30c46cfe21")
     version("2.4.1", sha256="028eb4ebd42a29f6a01297d728c7e353cabb37b46701639b4a52f17ba25a3eb6")
 
