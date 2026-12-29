@@ -19,6 +19,9 @@ class RProdlim(RPackage):
     license("GPL-2.0-or-later")
 
     version(
+        "2026.03.11", sha256="1364a6f0f77cae22395e8158cca6117e2b4b662146701767c6b65837ecce916a"
+    )
+    version(
         "2024.06.25", sha256="46961f654171aa7ef0ff94b23508ed59f6a438c3a3ba0d338cc3730224406764"
     )
     version(
@@ -36,9 +39,13 @@ class RProdlim(RPackage):
     depends_on("c", type="build")  # generated
 
     depends_on("r@2.9.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@2025.04.28:")
     depends_on("r-rcpp@0.11.5:", type=("build", "run"))
     depends_on("r-diagram", type=("build", "run"), when="@2023.03.31:")
     depends_on("r-data-table", type=("build", "run"), when="@2023.03.31:")
     depends_on("r-survival", type=("build", "run"))
     depends_on("r-kernsmooth", type=("build", "run"))
     depends_on("r-lava", type=("build", "run"))
+    depends_on("r-rlang", type=("build", "run"), when="@2025.04.28:")
+    depends_on("r-ggplot2", type=("build", "run"), when="@2025.04.28:")
+    depends_on("r-scales", type=("build", "run"), when="@2026.03.11:")
