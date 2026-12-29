@@ -17,10 +17,17 @@ class PySphinxcontribTrio(PythonPackage):
 
     license("Apache-2.0")
 
+    version(
+        "1.2.0",
+        sha256="c3b2866bbf10993d10168eaaf54329ce8828b71263ebb06d2f1f02bae67c0bcd",
+        url="https://files.pythonhosted.org/packages/source/s/sphinxcontrib-trio/sphinxcontrib_trio-1.2.0.tar.gz",
+    )
     version("1.1.2", sha256="9f1ba9c1d5965b534e85258d8b677dd94e9b1a9a2e918b85ccd42590596b47c0")
     version("1.1.0", sha256="d90f46d239ba0556e53d9a110989f98c9eb2cea76ab47937a1f39b62f63fe654")
 
     depends_on("py-setuptools", type="build")
     depends_on("py-sphinx@1.7:", type=("build", "run"))
+    depends_on("python@3.6:", type=("build", "run"), when="@1.2.0:")
+    depends_on("py-sphinx@2.2:", type=("build", "run"), when="@1.2.0:")
 
     patch("sphinxcontrib-trio.patch", when="@1.1.0")
