@@ -19,6 +19,7 @@ class EsShell(AutotoolsPackage):
 
     license("Public-Domain")
 
+    version("0.10.0", sha256="551ec0974822ec081e7b9f8ee79374c62766ca6dcdb1c685a98efdc3e6dbc4b9")
     version("0.9.1", sha256="b0b41fce99b122a173a06b899a4d92e5bd3cc48b227b2736159f596a58fff4ba")
 
     depends_on("c", type="build")  # generated
