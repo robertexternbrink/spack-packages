@@ -15,10 +15,12 @@ class PyMarisaTrie(PythonPackage):
 
     license("MIT AND (BSD-2-Clause OR LGPL-2.1-or-later)")
 
+    version("1.4.2", sha256="036bea00b28251e9842d91c3cd1a065038b3cd2c499a65c4201c454388d2eb5f")
     version("1.3.1", sha256="97107fd12f30e4f8fea97790343a2d2d9a79d93697fe14e1b6f6363c984ff85b")
 
     depends_on("cxx", type="build")
 
     depends_on("python@3.9:", type=("build", "run"))
+    depends_on("python@3.10:", type=("build", "run"), when="@1.4.2:")
     depends_on("py-setuptools@77:", type="build")
     depends_on("py-cython@3.1.3:", type="build")
