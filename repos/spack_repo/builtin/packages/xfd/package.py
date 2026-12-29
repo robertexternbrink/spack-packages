@@ -17,6 +17,7 @@ class Xfd(AutotoolsPackage, XorgPackage):
 
     license("X11")
 
+    version("1.1.6", sha256="f83a372748c1f3bbefdab2b68eee2702a6b3ca48c29501e8f2ff16d65669e863")
     version("1.1.4", sha256="58d3c4e1395a1d901529b1d80331d810836cb56b2db950c15444ea71d2af21fd")
     version("1.1.3", sha256="4a1bd18f324c239b1a807ed4ccaeb172ba771d65a7307fb492d8dd8d27f01527")
     version("1.1.2", sha256="4eff3e15b2526ceb48d0236d7ca126face399289eabc0ef67e6ed3b3fdcb60ad")
@@ -43,7 +44,7 @@ class Xfd(AutotoolsPackage, XorgPackage):
         return self.inject_flags(name, flags)
 
     def configure_args(self):
-        args = []
+        args = [f"--with-appdefaultdir={self.prefix.share}/X11/app-defaults"]
 
         # Xkb only rings a bell, so just disable it.
         if self.spec.satisfies("@1.1.3:"):
