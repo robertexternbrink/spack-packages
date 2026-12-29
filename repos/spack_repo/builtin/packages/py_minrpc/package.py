@@ -15,7 +15,9 @@ class PyMinrpc(PythonPackage):
 
     license("GPL-3.0-only")
 
+    version("0.2.0", sha256="1800ec6f8b932332962ee4eefcfec234386e9f996cb56a49a81b64600cdb0a42")
     version("0.0.11", sha256="bed53160f2774fdae7bd3d0fb5d1c77d17395394ec28a9e95a5859f486b54893")
 
     depends_on("python@2.7:", type=("build", "run"))
+    depends_on("python@3.4:", type=("build", "run"), when="@0.2.0:")
     depends_on("py-setuptools", type="build")
