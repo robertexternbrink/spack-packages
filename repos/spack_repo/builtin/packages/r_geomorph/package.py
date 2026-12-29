@@ -19,6 +19,7 @@ class RGeomorph(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("4.1.2", sha256="9d8763000d249bfeb22dd50cdd62357aa176b52641f561e1f6edce5ac65bdcb0")
     version("4.0.8", sha256="14b4ad5a03fb58d9e7d02ddc4d0756553e9480ded3e68fd699249d58870f0c55")
     version("4.0.5", sha256="900d41f95a610b026763797f290ce94c10827a59b05030ed01c841c59264313b")
     version("4.0.4", sha256="dfded29070bc06bf1dc0d6fedaa16fea9f8eef76f0a7443a11f2835c328c6b0a")
@@ -35,10 +36,12 @@ class RGeomorph(RPackage):
     depends_on("r@3.5.0:", type=("build", "run"), when="@3.3.2:")
     depends_on("r@4.4.0:", type=("build", "run"), when="@4.0.8:")
     depends_on("r-matrix", type=("build", "run"))
+    depends_on("r-plotly", type=("build", "run"), when="@4.1.0:")
     depends_on("r-rrpp", type=("build", "run"), when="@3.0.7:")
     depends_on("r-rrpp@1.0.0:", type=("build", "run"), when="@4.0.1:")
     depends_on("r-rrpp@2.0.1:", type=("build", "run"), when="@4.0.8:")
-    depends_on("r-rgl", type=("build", "run"))
+    depends_on("r-rrpp@2.1.0:", type=("build", "run"), when="@4.0.10:")
+    depends_on("r-rgl", type=("build", "run"), when="@:4.0.10")
     depends_on("r-jpeg", type=("build", "run"))
     depends_on("r-ape", type=("build", "run"))
     depends_on("r-ggplot2", type=("build", "run"), when="@4.0.1:")
