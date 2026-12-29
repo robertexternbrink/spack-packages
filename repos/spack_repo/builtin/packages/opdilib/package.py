@@ -15,6 +15,7 @@ class Opdilib(Package):
     homepage = "https://github.com/SciCompKL/OpDiLib"
     url = "https://github.com/SciCompKL/OpDiLib/archive/refs/tags/v1.5.tar.gz"
 
+    version("2.0.1", sha256="3aecee19e904703a5fb1812843bddca9808bbfcb4d84aa769124ffb86da6a74b")
     version("1.5.1", sha256="58bbd4c7105e519b553bd0cbcf1c9797e6e9ca5ea445e4cc55cd32f216300781")
     version("1.5", sha256="47b345954df5e7ee8147e7b29db2ec160ba02ccc93b3b88af0b34bb880170248")
     version("1.4", sha256="f1dd2575a8c3b2328df89b732dbeaa23657731d77e4bf7ee201c6571f20d13d5")
