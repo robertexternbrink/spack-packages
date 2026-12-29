@@ -20,6 +20,7 @@ class RComplexheatmap(RPackage):
     license("MIT")
 
     with default_args(get_full_repo=True):
+        version("2.30.0", commit="1a7cc981b0e5704cdae683bd8b53324133886508")
         version("2.16.0", commit="01eb55ca9b783c6d99bdfe88aa131cc102bae5b3")
         version("2.14.0", commit="57fcaa040b08917c97fb66b963eb240d5fd5a8c7")
         version("2.12.1", commit="2c5fe70724219008174d4e6f83189cddbd895ec6")
@@ -34,6 +35,7 @@ class RComplexheatmap(RPackage):
 
     depends_on("r@3.1.2:", type=("build", "run"))
     depends_on("r@3.5.0:", type=("build", "run"), when="@2.10.0:")
+    depends_on("r@4.0.0:", type=("build", "run"), when="@2.24.0:")
     depends_on("r-circlize@0.3.4:", type=("build", "run"))
     depends_on("r-circlize@0.4.1:", type=("build", "run"), when="@1.17.1:")
     depends_on("r-circlize@0.4.5:", type=("build", "run"), when="@2.0.0:")
