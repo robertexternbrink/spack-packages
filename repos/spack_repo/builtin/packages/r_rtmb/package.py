@@ -15,6 +15,7 @@ class RRtmb(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("3.0", sha256="c5ca5a21c715133adba66177faee258c11fea85e327fbc26301e92ea403020b6")
     version("2.0", sha256="a87b21eb5b30071c702b6b45866dfd2ee2aee51d78da0cbf4fdab5d7c1454635")
 
     depends_on("cxx", type="build")
