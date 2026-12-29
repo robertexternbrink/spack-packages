@@ -13,9 +13,11 @@ class RSwath2stats(RPackage):
     bioc = "SWATH2stats"
 
     with default_args(get_full_repo=True):
+        version("1.44.0", commit="1f01300a2e74fd8ad3c14a2bf7519320b9b0279d")
         version("1.42.0", commit="402b2fc59942d5dabcd33717ef209940bb402489")  # bioc 3.23
 
     depends_on("r-biomart", type=("build", "run"))
     depends_on("r-data-table", type=("build", "run"))
     depends_on("r-ggplot2", type=("build", "run"))
     depends_on("r-reshape2", type=("build", "run"))
+    depends_on("r@2.10.0:", type=("build", "run"))
