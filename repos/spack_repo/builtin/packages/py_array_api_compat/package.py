@@ -16,6 +16,7 @@ class PyArrayApiCompat(PythonPackage):
 
     license("MIT")
 
+    version("1.16.0", sha256="c8117cb4d6c7aacaec38c2705f72509e342c20b1a716a04cb5397a611f122d51")
     version("1.15.0", sha256="53c5f922491bf15f62847afafc4e39eedfae57d218988fefb8cce39c2a9b3dea")
     version("1.14.0", sha256="c819ba707f5c507800cb545f7e6348ff1ecc46538381d9ad9b371ffc9cd6d784")
 
