@@ -17,6 +17,7 @@ class FastqScreen(Package):
 
     license("GPL-3.0-or-later")
 
+    version("0.16.0", sha256="4c193cd4755506a1ecb2ae0e325a4d2e47a26ae093786255be46c38a8d8c16ed")
     version("0.15.3", sha256="002750d78ca50fe0f789e24445e10988e16244f81b4f0189bf2fc4ee8b680be5")
     version(
         "0.11.2",
