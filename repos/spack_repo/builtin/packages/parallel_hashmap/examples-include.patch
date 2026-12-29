@@ -1,0 +1,9 @@
+Backport the example include path from greg7mdp/parallel-hashmap@292c29d.
+https://github.com/greg7mdp/parallel-hashmap/commit/292c29dd9d9484deeb75ed03cec854310786e631
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -170,2 +170,3 @@
+ if (PHMAP_BUILD_EXAMPLES)
++    include_directories(${PROJECT_SOURCE_DIR})
+     if(NOT MSVC)
