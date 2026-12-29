@@ -19,6 +19,7 @@ class RLeafletProviders(RPackage):
 
     license("BSD-2-Clause")
 
+    version("3.0.0", sha256="afea82a78ddd48c63a6ef19ba7ad664639a2fee5d9416d6f4ffb03a2a310f61e")
     version("2.0.0", sha256="c5ceeadc8088c9840a8249f0347501cdba0119be97219a01ea2050d1dd4a8666")
     version("1.9.0", sha256="9e8fc75c83313ab24663c2e718135459599549ed6e7396086cacb44e36cfd67b")
 
