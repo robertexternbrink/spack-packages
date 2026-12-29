@@ -13,8 +13,10 @@ class PyPyvips(PythonPackage):
     homepage = "https://github.com/libvips/pyvips"
     pypi = "pyvips/pyvips-3.1.1.tar.gz"
 
+    version("3.2.0", sha256="5fa47cdce4e7f450747c118c12fde913e0710850c6015d8ec4f5af490003a347")
     version("3.1.1", sha256="84fe744d023b1084ac2516bb17064cacd41c7f8aabf8e524dd383534941b9301")
 
+    depends_on("python@3.7:", type=("build", "run"))
     depends_on("py-setuptools@61:", type="build")
     depends_on("py-pkgconfig@1.5:", type="build")  # needed to enable API mode
     depends_on("py-cffi@1:", type=("build", "run"))
