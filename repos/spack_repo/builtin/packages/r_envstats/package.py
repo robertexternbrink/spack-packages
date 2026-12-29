@@ -24,6 +24,7 @@ class REnvstats(RPackage):
 
     cran = "EnvStats"
 
+    version("4.0.1", sha256="4b7eddc27357cdc0411b49cca7945cf1daf131a24089eaacd565fee3f98a17f5")
     version("2.8.1", sha256="12952b9eaa64b7bdbaaa5c6b7acb3aa1028ddfa4e5de7ddfea54f900c452d6a6")
     version("2.7.0", sha256="09a6f0d5b60856c7298371e4a8a085a1db7abf0e71ccb9a2dc9ca24248fb5d81")
     version("2.5.0", sha256="4f77aa66c9dbbe411370a6dd5b9e514823d5506bbcdad9dc09a9e4268d65a7f7")
@@ -33,6 +34,9 @@ class REnvstats(RPackage):
     version("2.2.1", sha256="bbad7736272a404302190ccf1095abd8674d4366f3827a1c0a9540bcafe0523e")
 
     depends_on("r@3.1:", type=("build", "run"))
+    depends_on("r@3.5.0:", type=("build", "run"), when="@3.0.0:")
     depends_on("r-mass", type=("build", "run"))
     depends_on("r-ggplot2", type=("build", "run"))
     depends_on("r-nortest", type=("build", "run"))
+    depends_on("r-rcpp", type=("build", "run"), when="@4.0.0:")
+    depends_on("cxx", type="build", when="@4.0.0:")
