@@ -15,7 +15,10 @@ class PyPgzip(PythonPackage):
 
     license("MIT")
 
+    version("0.4.0", sha256="91f6526f0c6e1f6c2d3522707777e5843fad7c791401745593fd01bd869b7a05")
     version("0.3.4", sha256="ef56449039bc6e88558e46fe6bb11e3faaeef445d3985a9fb286795ff842c480")
     version("0.3.1", sha256="a9c2df369311473ec3c239f26bf01638bdc6b6094d89ff4c81c6ef5c84eb24b7")
 
-    depends_on("py-setuptools", type="build")
+    depends_on("python@3.10:", type=("build", "run"), when="@0.4:")
+    depends_on("py-setuptools", type="build", when="@:0.3")
+    depends_on("py-hatchling", type="build", when="@0.4:")
