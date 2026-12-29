@@ -18,7 +18,10 @@ class PyLizard(PythonPackage):
 
     license("MIT")
 
+    version("1.26.2", sha256="1ad9ea298b72957748e9bd866acabbe96a39341f16b60f3bcba71d8269777cc7")
     version("1.17.10", sha256="62d78acd64724be28b5f4aa27a630dfa4b4afbd1596d1f25d5ad1c1a3a075adc")
     version("1.17.9", sha256="76ee0e631d985bea1dd6521a03c6c2fa9dce5a2248b3d26c49890e9e085b7aed")
 
     depends_on("py-setuptools", type="build")
+    depends_on("py-pygments", type=("build", "run"), when="@1.26.2:")
+    depends_on("py-pathspec", type=("build", "run"), when="@1.26.2:")
