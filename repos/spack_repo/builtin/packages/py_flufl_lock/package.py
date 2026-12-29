@@ -16,6 +16,7 @@ class PyFluflLock(PythonPackage):
 
     license("Apache-2.0")
 
+    version("10.0.0", sha256="4c425ced02827b03ee09a224ac292dde38451e05ec5bf6ddc93c5aa5d55a4267")
     version("9.0.0", sha256="270a46e754af3937735cdd4f8a8f43a2dc4e5c40a24fdf972f5dc6db0862e8bb")
     version("5.0.4", sha256="09ffef831d57c4d182e398e97bb74ad8c8ffbd1710175a5a0b0f057095db12f1")
     version("5.0.3", sha256="94df161caa489d74afc26df8c0b640770923ecc0c6c5d331fbeabe7b91d306cb")
@@ -23,6 +24,7 @@ class PyFluflLock(PythonPackage):
 
     depends_on("python@3.6:", type=("build", "run"))
     depends_on("python@3.10:", when="@9:", type=("build", "run"))
+    depends_on("python@3.11:", when="@10:", type=("build", "run"))
     depends_on("py-setuptools", when="@:5.0.4", type="build")
     depends_on("py-hatchling", when="@9:", type="build")
     depends_on("py-atpublic", type=("build", "run"))
