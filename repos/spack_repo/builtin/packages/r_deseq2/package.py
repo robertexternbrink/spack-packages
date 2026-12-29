@@ -18,6 +18,7 @@ class RDeseq2(RPackage):
     bioc = "DESeq2"
 
     with default_args(get_full_repo=True):
+        version("1.54.2", commit="8f41cd41f104d9fe9deda93be5f836718138caac")
         version("1.46.0", commit="4887eb42fa96fcc234118ead8ffd11032a8f08bb")
         version("1.44.0", commit="5facd3093468ce2e75a2b742b1533efee13e5818")
         version("1.42.0", commit="17a39b5296cb3d897f1e2a9aa4bebbdefb13b46a")
@@ -45,9 +46,11 @@ class RDeseq2(RPackage):
     depends_on("r-matrixstats", type=("build", "run"), when="@1.40.0:")
     depends_on("r-locfit", type=("build", "run"))
     depends_on("r-ggplot2", type=("build", "run"))
+    depends_on("r-ggplot2@3.4.0:", type=("build", "run"), when="@1.42.0:")
     depends_on("r-rcpp@0.11.0:", type=("build", "run"))
     depends_on("r-rcpparmadillo", type=("build", "run"))
 
     depends_on("r-hmisc", type=("build", "run"), when="@:1.30.0")
     depends_on("r-genefilter", type=("build", "run"), when="@:1.38.0")
     depends_on("r-geneplotter", type=("build", "run"), when="@:1.38.0")
+    depends_on("r-matrixgenerics", type=("build", "run"), when="@1.42.0:")
