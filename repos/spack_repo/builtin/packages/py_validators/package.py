@@ -15,8 +15,10 @@ class PyValidators(PythonPackage):
 
     license("MIT")
 
+    version("0.36.0", sha256="92ad9ed00bbed320b784cec0ea90b213cf08904cf605b3d0852cfa4108e32a2c")
     version("0.34.0", sha256="647fe407b45af9a74d245b943b18e6a816acf4926974278f6dd617778e1e781f")
     version("0.20.0", sha256="24148ce4e64100a2d5e267233e23e7afeb55316b47d30faae7eb6e7292bc226a")
 
     depends_on("py-setuptools", type="build")
     depends_on("py-decorator@3.4:", type=("build", "run"), when="@:0.20.7")
+    depends_on("python@3.11:", type=("build", "run"), when="@0.36.0:")
