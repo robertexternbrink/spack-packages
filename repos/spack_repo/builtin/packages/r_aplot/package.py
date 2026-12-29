@@ -21,6 +21,7 @@ class RAplot(RPackage):
 
     license("Artistic-2.0")
 
+    version("0.3.2", sha256="2fc403f58ac208c8992cec58ecccdc7071401569e8a08494dcf497a9045935a7")
     version("0.2.3", sha256="1fb062050199933f724164118cc3e5d85b60a3a4d4a466016bed2928b0310d6a")
     version("0.1.10", sha256="d937768241f887628b88bb3b49dd6cbe9b7dae39ae7054e7380a9836721a67d1")
     version("0.1.8", sha256="d931d7769dc7ce4bc938e8c068973721e89da0aa5f40a04f8a9119621b33459c")
@@ -36,7 +37,10 @@ class RAplot(RPackage):
     depends_on("r-ggfun@0.1.3:", type=("build", "run"), when="@0.2.1:")
     depends_on("r-ggplot2", type=("build", "run"))
     depends_on("r-ggplotify", type=("build", "run"))
+    depends_on("r-gtable", type=("build", "run"), when="@0.3.1:")
     depends_on("r-patchwork", type=("build", "run"))
+    depends_on("r-pillar", type=("build", "run"), when="@0.2.8:")
     depends_on("r-magrittr", type=("build", "run"))
 
     depends_on("r-yulab-utils", type=("build", "run"), when="@0.1.2")
+    depends_on("r-yulab-utils@0.1.9:", type=("build", "run"), when="@0.2.5:")
