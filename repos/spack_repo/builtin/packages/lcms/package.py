@@ -21,7 +21,12 @@ class Lcms(AutotoolsPackage, MSBuildPackage):
 
     license("MIT")
 
-    version("2.16", sha256="d873d34ad8b9b4cea010631f1a6228d2087475e4dc5e763eb81acc23d9d45a51")
+    version("2.20", sha256="18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9")
+    version(
+        "2.16",
+        sha256="d873d34ad8b9b4cea010631f1a6228d2087475e4dc5e763eb81acc23d9d45a51",
+        deprecated=True,
+    )
     version("2.15", sha256="b20cbcbd0f503433be2a4e81462106fa61050a35074dc24a4e356792d971ab39")
     version("2.14", sha256="28474ea6f6591c4d4cee972123587001a4e6e353412a41b3e9e82219818d5740")
     version("2.13.1", sha256="d473e796e7b27c5af01bd6d1552d42b45b43457e7182ce9903f38bb748203b88")
@@ -42,25 +47,38 @@ class Lcms(AutotoolsPackage, MSBuildPackage):
 
     build_system("autotools", "msbuild")
 
+    requires("%msvc@19.20:", when="@2.19: build_system=msbuild")
+    requires("%msvc", when="@:2.18 build_system=msbuild")
+
     @property
     def libs(self):
+        if self.spec.satisfies("build_system=msbuild"):
+            return find_libraries("lcms2", root=self.prefix.lib, runtime=False)
         return find_libraries("liblcms2", root=self.prefix, recursive=True)
 
 
 class MSBuildBuilder(msbuild.MSBuildBuilder):
+    build_targets = ["Build"]
+
     @property
     def build_directory(self):
-        return (
-            pathlib.Path(self.pkg.stage.source_path)
-            / "Projects"
-            / f"VC{self.pkg.compiler.visual_studio_version}"
-        )
-
-    def setup_build_environment(self, env: EnvironmentModifications) -> None:
-        env.prepend_path(
-            "INCLUDE",
-            ";".join([dep.prefix.include for dep in self.spec.dependencies(deptype="link")]),
-        )
+        # Use the newest DLL project in the archive. Spack passes PlatformToolset.
+        projects = pathlib.Path(self.pkg.stage.source_path) / "Projects"
+        return max(projects.glob("VC*/lcms2_DLL/lcms2_DLL.vcxproj")).parent
 
     def msbuild_args(self):
-        return ["lcms2.sln"]
+        platform = {"x86_64": "x64", "x86": "Win32", "aarch64": "ARM64"}
+        return [
+            "lcms2_DLL.vcxproj",
+            self.define("Configuration", "Release"),
+            self.define("Platform", platform[str(self.spec.target.family)]),
+        ]
+
+    def install(self, pkg, spec, prefix):
+        # The DLL project writes to the source tree's bin directory and has no INSTALL target.
+        mkdirp(prefix.bin, prefix.lib, prefix.include)
+        with working_dir(pkg.stage.source_path):
+            install("bin/lcms2.dll", prefix.bin)
+            install("bin/lcms2.lib", prefix.lib)
+            install("include/lcms2.h", prefix.include)
+            install("include/lcms2_plugin.h", prefix.include)
