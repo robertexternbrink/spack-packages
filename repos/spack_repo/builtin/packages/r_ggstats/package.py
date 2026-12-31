@@ -17,6 +17,7 @@ class RGgstats(RPackage):
 
     license("GPL-3.0-or-later", checked_by="wdconinc")
 
+    version("0.14.0", sha256="adb1782b5b2e5067e7171409908eec7751eb0090086a22a9f2af219f9d747cd7")
     version("0.13.0", sha256="82dd03ca8dd49baa5567b54a25c749516800574b008d61e63e95efc6c87cd787")
     version("0.6.0", sha256="f80aaa229f542cb18174b9ab82b0026c6bd3331f22bf2662712ab6af480b6d80")
 
@@ -48,4 +49,6 @@ class RGgstats(RPackage):
     # Historical dependencies
     conflicts("^r-vctrs@7:", when="@:0.11")
     depends_on("r-broom-helpers@1.14:", type=("build", "run"), when="@:0.6")
+    # gglikert uses .select_to_varnames(), which errors from broom.helpers 1.20.
+    depends_on("r-broom-helpers@:1.19", type=("build", "run"), when="@:0.6")
     depends_on("r-magrittr", type=("build", "run"), when="@:0.6")
