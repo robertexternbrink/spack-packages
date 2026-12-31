@@ -22,6 +22,7 @@ class RNp(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("0.80-3", sha256="69a05902ad4a97494fee28585f9aa590f46083fb28839b9b04c23a355f4342d7")
     version("0.60-17", sha256="d97957cb234ec2e570fc2d02d305eadff3d71939484b3d1054ed8b67a3427f36")
     version("0.60-16", sha256="bef967c0195059e53c68e64d7540bf4627415c832f050c8806520ab8796e01b0")
     version("0.60-14", sha256="342b7f51e44eee556a9bb1f2ac9a143006019ca398fdccbb9c4562db3883d56c")
@@ -31,9 +32,13 @@ class RNp(RPackage):
     version("0.60-8", sha256="924c342feb2a862fa3871a45db5f8434dbbfb900cfc40c001a0872108a3a069e")
     version("0.60-2", sha256="25d667fc1056899516584b9d5d933377e6f4694d8e5e868dd047db572b69417f")
 
+    depends_on("r@3.5.0:", type=("build", "run"), when="@0.70-1:")
     depends_on("c", type="build")  # generated
 
     depends_on("r-boot", type=("build", "run"))
-    depends_on("r-cubature", type=("build", "run"))
+    depends_on("r-crs@0.15-44:", type=("build", "run"), when="@0.70-3:")
+    depends_on("r-crs@0.15-46:", type=("build", "run"), when="@0.80-1:")
+    depends_on("r-matrixstats@1.0.0:", type=("build", "run"), when="@0.80-3:")
+    depends_on("r-cubature", type=("build", "run"), when="@:0.70-5")
     depends_on("r-quadprog", type=("build", "run"), when="@0.60-8:")
     depends_on("r-quantreg", type=("build", "run"), when="@0.60-8:")
