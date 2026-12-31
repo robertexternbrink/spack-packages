@@ -36,6 +36,7 @@ class RSpatialreg(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.4-3", sha256="c9cd1ab29ef568c0349edcbfff04b99522b1b9b1d52c2a435d7dd0d06d328ce6")
     version("1.3-5", sha256="eefeaa2f22d3652a23c30c8ff81364f419634e466cdb0c2d9c7bcef9287b00c4")
     version("1.2-8", sha256="150cb77ca09800d93af7de37440072d59ac7e41acb45ab42fc1c0e59edd7f9de")
     version("1.2-6", sha256="9b384117a31ab5fe830325b3eacbec5eb9d40bf0e9ca3c75ea15ca6b78fbd41d")
@@ -53,11 +54,14 @@ class RSpatialreg(RPackage):
     depends_on("r-sf", type=("build", "run"), when="@1.2-1:")
     depends_on("r-spdep", type=("build", "run"))
     depends_on("r-spdep@1.3-1:", type=("build", "run"), when="@1.3-1:")
+    depends_on("r-spdep@1.4.1:", type=("build", "run"), when="@1.4-1:")
     depends_on("r-expm", type=("build", "run"), when="@:1.2-10")
     depends_on("r-coda", type=("build", "run"))
-    depends_on("r-mass", type=("build", "run"))
+    depends_on("r-mass", type=("build", "run"), when="@:1.4-2")
     depends_on("r-multcomp", type=("build", "run"), when="@1.2-9:")
+    depends_on("r-mvtnorm", type=("build", "run"), when="@1.4-3:")
     depends_on("r-boot", type=("build", "run"))
     depends_on("r-learnbayes", type=("build", "run"))
+    depends_on("r-marginaleffects", type=("build", "run"), when="@1.4-3:")
     depends_on("r-nlme", type=("build", "run"))
     depends_on("r-gmodels", type=("build", "run"), when="@:1.2-3")
