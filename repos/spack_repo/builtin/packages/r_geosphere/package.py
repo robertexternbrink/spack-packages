@@ -18,6 +18,7 @@ class RGeosphere(RPackage):
 
     license("GPL-3.0-or-later")
 
+    version("1.6-8", sha256="1edb1aeb3c52be6d0f5efde76bc69b3f28195e56bcefde428ea0ff37e99c7140")
     version("1.5-18", sha256="99ff6ff050cc8c2d565b6bb1488607fc7950a6d448930f8d9642eccefbc6dac0")
     version("1.5-14", sha256="f2c3a4ae1c87c86c123d48f134721c809fb33675cb5cd0959080049eabdbe42d")
     version("1.5-10", sha256="56cd4f787101e2e18f19ddb83794154b58697e63cad81168f0936f60ab7eb497")
@@ -29,4 +30,4 @@ class RGeosphere(RPackage):
 
     depends_on("r@3.0.0:", type=("build", "run"))
     depends_on("r-rcpp", type=("build", "run"), when="@1.5-18:")
-    depends_on("r-sp", type=("build", "run"))
+    depends_on("r-sp", type=("build", "run"), when="@:1.6-5")
