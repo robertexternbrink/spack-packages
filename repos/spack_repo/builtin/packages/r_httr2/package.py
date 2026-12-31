@@ -19,6 +19,7 @@ class RHttr2(RPackage):
 
     license("MIT")
 
+    version("1.3.0", sha256="031990311482479da4bb910369606c73bb2b2456b8b8c1ab877ad8fbb0703c75")
     version("1.2.2", sha256="a5e7128fe26e083839d85c2969412c7fafaca6140b5601156c0c3472cc5c45e1")
     version("1.0.2", sha256="d1f8e37f74a59f4e1b3b886e5f453336ba14251e500acdccc8f4f7d2b9300048")
     version("0.2.2", sha256="5d1ab62541f7817112519f0f9d00d6a2555bab5b2da7f5c6d579b0c307d7f2bf")
@@ -38,8 +39,9 @@ class RHttr2(RPackage):
         depends_on("r-magrittr")
         depends_on("r-openssl")
         depends_on("r-r6")
-        depends_on("r-rappdirs")
-        depends_on("r-rlang@1.1.0:", when="@1.0.0:")
+        depends_on("r-rappdirs", when="@:1.2.3")
         depends_on("r-rlang@1.0.0:")
+        depends_on("r-rlang@1.1.0:", when="@1.0.0:")
+        depends_on("r-rlang@1.3.0:", when="@1.3.0:")
         depends_on("r-vctrs@0.6.3:", when="@1.0.0:")
         depends_on("r-withr")
