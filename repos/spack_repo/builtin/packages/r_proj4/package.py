@@ -18,6 +18,7 @@ class RProj4(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.0-15", sha256="eecc7d049d91e150d80682f8b75494010ad7c7d219c6845ab91a73213e88d314")
     version("1.0-14", sha256="d3d571da92136666dd3658b6006a7d4d4254cdeada5cda21b05b0c0e692a00b6")
     version("1.0-12", sha256="4aeb8a54d5b459674093c76068b92dbd3ce99a4e5db8829fbae868c2e43776f8")
     version("1.0-11", sha256="c5f186530267005d53cc2e86849613b254ca4515a8b10310146f712d45a1d11d")
@@ -26,6 +27,7 @@ class RProj4(RPackage):
     version("1.0-8.1", sha256="a3a2a8f0014fd79fa34b5957440fd38299d8e97f1a802a61a068a6c6cda10a7e")
 
     depends_on("c", type="build")  # generated
+    depends_on("cxx", type="build", when="@1.0-10.1:")
 
     depends_on("r@2.0.0:", type=("build", "run"))
     depends_on("proj@4.4.6:7", when="@:1.0-8")
