@@ -17,6 +17,9 @@ class RSftime(RPackage):
 
     cran = "sftime"
 
+    version("0.3.2", sha256="5638d00fd4e54ef765e0cfc6c984a0b3b5d5cda74153258af91e350d1dbd9f4d")
     version("0.2-0", sha256="d82a1d750fb0fe7fe9962e520f00f8f969fe075a9bb53592180b4ff41430b1fa")
 
     depends_on("r-sf@1.0.7:", type=("build", "run"))
+    depends_on("r-sf@1.0-9:", type=("build", "run"), when="@0.3.0:")
+    depends_on("r@4.1.0:", type=("build", "run"), when="@0.3.2:")
