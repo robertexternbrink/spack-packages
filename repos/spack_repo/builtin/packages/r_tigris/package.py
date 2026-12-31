@@ -17,6 +17,7 @@ class RTigris(RPackage):
 
     license("MIT")
 
+    version("2.3.0", sha256="721527dd4a6de1263eeb53c2d57d09b8296d33aed5a636ee8cd7ad2c3e009db8")
     version("2.1", sha256="796bed6ce003323815d606886472bf21c101656fca8a593daa3b69cb3bd6fd97")
     version("2.0.1", sha256="d87c6b0c11ffb967699d345c6bfcfa82581a0753e1130bf0c927b2960b074d8c")
     version("1.6.1", sha256="927e8da3f7120bcc10f0b4ded95687512693e069f082eea7aea6302a2f1b2db2")
@@ -28,13 +29,18 @@ class RTigris(RPackage):
 
     depends_on("r@3.0.0:", type=("build", "run"))
     depends_on("r@3.3.0:", type=("build", "run"), when="@0.6.1:")
+    depends_on("r@4.1:", type=("build", "run"), when="@2.3.0:")
     depends_on("r-stringr", type=("build", "run"))
     depends_on("r-magrittr", type=("build", "run"))
     depends_on("r-rappdirs", type=("build", "run"))
-    depends_on("r-httr", type=("build", "run"))
-    depends_on("r-uuid", type=("build", "run"))
+    depends_on("r-httr", type=("build", "run"), when="@:2.2.1")
+    depends_on("r-uuid", type=("build", "run"), when="@:2.2.1")
     depends_on("r-sf", type=("build", "run"))
     depends_on("r-dplyr", type=("build", "run"))
+    depends_on("r-cli", type=("build", "run"), when="@2.3.0:")
+    depends_on("r-httr2@1.0.4:", type=("build", "run"), when="@2.3.0:")
+    depends_on("r-rlang", type=("build", "run"), when="@2.3.0:")
+    depends_on("r-zip", type=("build", "run"), when="@2.3.0:")
 
     depends_on("r-rgeos", type=("build", "run"), when="@:0.5.3")
     depends_on("r-maptools", type=("build", "run"), when="@:1.6.1")
