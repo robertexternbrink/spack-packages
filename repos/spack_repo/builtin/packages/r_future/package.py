@@ -27,8 +27,10 @@ class RFuture(RPackage):
 
     cran = "future"
 
-    license("LGPL-2.1-or-later")
+    license("LGPL-2.1-or-later", when="@:1.70.0")
+    license("Apache-2.0+", when="@1.75.0:")
 
+    version("1.83.0", sha256="88e6562d9905266eaecda60b7f1360f0cb58e18cfd85042d68ea7f4d4633bb16")
     version("1.70.0", sha256="0141056909ec2e9f8901ea611930d8a892ec83533855e965b819b694be999017")
     version("1.34.0", sha256="5839d4fd1f8beb1b18b27a7c50c1eb2bb5d80acd926b1bce9323637c8b2dfa5d")
     version("1.32.0", sha256="d5bb74512d069745184dd580a36449dc0b50d95b1cbbbc1605db82de596f2f76")
@@ -44,23 +46,26 @@ class RFuture(RPackage):
     with default_args(type=("build", "run")):
         depends_on("r@3.2:", when="@1.40:")
 
-        depends_on("r-digest")
+        depends_on("r-digest", when="@:1.80.0")
 
-        depends_on("r-globals@0.18.0:", when="@1.49.0:")
-        depends_on("r-globals@0.16.1:", when="@1.29.0:")
-        depends_on("r-globals@0.16.0:", when="@1.28.0:")
-        depends_on("r-globals@0.15.0:", when="@1.26.1:")
-        depends_on("r-globals@0.14.0:", when="@1.22.0:")
-        depends_on("r-globals@0.13.1:", when="@1.21.0:")
         depends_on("r-globals@0.12.4:")
+        depends_on("r-globals@0.13.1:", when="@1.21.0:")
+        depends_on("r-globals@0.14.0:", when="@1.22.0:")
+        depends_on("r-globals@0.15.0:", when="@1.26.1:")
+        depends_on("r-globals@0.16.0:", when="@1.28.0:")
+        depends_on("r-globals@0.16.1:", when="@1.29.0:")
+        depends_on("r-globals@0.18.0:", when="@1.49.0:")
+        depends_on("r-globals@0.20.0:", when="@1.83.0:")
 
-        depends_on("r-listenv@0.8.0:", when="@1.21.0:")
         depends_on("r-listenv@0.7.0:")
+        depends_on("r-listenv@0.8.0:", when="@1.21.0:")
+        depends_on("r-listenv@1.1.0:", when="@1.83.0:")
 
-        depends_on("r-parallelly@1.44.0:", when="@1.49.0:")
-        depends_on("r-parallelly@1.38.0:", when="@1.34.0:")
-        depends_on("r-parallelly@1.34.0:", when="@1.32.0:")
-        depends_on("r-parallelly@1.32.1:", when="@1.28.0:")
-        depends_on("r-parallelly@1.30.0:", when="@1.24.0:")
-        depends_on("r-parallelly@1.26.1:", when="@1.22.0:")
         depends_on("r-parallelly@1.21.0:", when="@1.21.0:")
+        depends_on("r-parallelly@1.26.1:", when="@1.22.0:")
+        depends_on("r-parallelly@1.30.0:", when="@1.24.0:")
+        depends_on("r-parallelly@1.32.1:", when="@1.28.0:")
+        depends_on("r-parallelly@1.34.0:", when="@1.32.0:")
+        depends_on("r-parallelly@1.38.0:", when="@1.34.0:")
+        depends_on("r-parallelly@1.44.0:", when="@1.49.0:")
+        depends_on("r-parallelly@1.48.0:", when="@1.83.0:")
