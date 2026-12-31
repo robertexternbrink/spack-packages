@@ -17,6 +17,7 @@ class RRvest(RPackage):
 
     license("MIT")
 
+    version("1.1.0", sha256="a87cdf41ef2ce925a81415c9e66be9ffec675d6a6d259048e9b848165f84a244")
     version("1.0.5", sha256="1e7c34a0b4467887195b1cd66388919989e82ca096d08df283c675d87e53bc00")
     version("1.0.4", sha256="7d707c6b2994cf7b6c1d665bec872d2ef5c55f30e7c343c447a8a386a6049ca6")
     version("1.0.3", sha256="a465ef7391afaa3c26eebe8c61db02314ac04c4d8de5aa53f090716763d21c1e")
@@ -38,7 +39,8 @@ class RRvest(RPackage):
         depends_on("r-httr@0.5:")
         depends_on("r-lifecycle@1.0.3:", when="@1.0.4:")
         depends_on("r-lifecycle@1.0.0:", when="@1:")
-        depends_on("r-magrittr")
+        depends_on("r-magrittr", when="@:1.0.5")
+        depends_on("r-r6", when="@1.1.0:")
         depends_on("r-rlang@1.1.0:", when="@1.0.4:")
         depends_on("r-rlang@1.0.0:", when="@1.0.3:")
         depends_on("r-rlang@0.4.10:", when="@1:")
