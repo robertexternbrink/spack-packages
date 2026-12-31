@@ -13,6 +13,9 @@ class RRcppensmallen(RPackage):
     cran = "RcppEnsmallen"
 
     version(
+        "0.3.11.2.1", sha256="3e53f68b4395e17a363402dfca8acbfaea2edba5e5aefd0582de49c72e8ed530"
+    )
+    version(
         "0.2.21.1.1", sha256="87396e259666c8797a00c4255d912da58c7880313a8c4e7d48c6384eb6161956"
     )
     version(
@@ -23,5 +26,7 @@ class RRcppensmallen(RPackage):
 
     depends_on("r@3.3.0:", type=("build", "run"))
     depends_on("r@4.0.0:", type=("build", "run"), when="@0.2.20.0.1:")
+    depends_on("r@4.3.0:", type=("build", "run"), when="@0.2.22.1.2:")
     depends_on("r-rcpp", type=("build", "run"))
     depends_on("r-rcpparmadillo@0.9.800.0.0:", type=("build", "run"))
+    depends_on("r-rcpparmadillo@0.10.8.2.0:", type=("build", "run"), when="@0.2.22.1.1:")
