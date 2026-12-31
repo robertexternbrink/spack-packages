@@ -23,6 +23,7 @@ class RRio(RPackage):
 
     license("GPL-2.0-only")
 
+    version("1.3.1", sha256="6b850b1790e32a088b8a0221fcb3390e17fa292a8dc0abf2461b7dc2fbe22187")
     version("1.2.2", sha256="51472a286ad82e1cafd4d87d774662650ccf40d788b59dc70e49fe754e045394")
     version("0.5.29", sha256="9fa63187e1814053e6ed2a164665b4924e08c3453adccb78f7211d403dcc5412")
     version("0.5.16", sha256="d3eb8d5a11e0a3d26169bb9d08f834a51a6516a349854250629072d59c29d465")
@@ -37,6 +38,7 @@ class RRio(RPackage):
     depends_on("r-data-table@1.9.8:", type=("build", "run"))
     depends_on("r-lifecycle", when="@1:", type=("build", "run"))
     depends_on("r-r-utils", when="@1:", type=("build", "run"))
+    depends_on("r-r-utils@2.13.0:", type=("build", "run"), when="@1.3.0:")
     depends_on("r-readr", when="@1.2.1:", type=("build", "run"))
     depends_on("r-readxl@0.1.1:", type=("build", "run"))
     depends_on("r-openxlsx", type=("build", "run"), when="@:0.5.30")
