@@ -19,6 +19,7 @@ class RLme4(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("2.1-0", sha256="361d6eba45826b6ff4972eac57d400c4c7198506430418217af693adedd54b4b")
     version("2.0-1", sha256="a34b75c1ef05d7c023d9d86c9d644381a4098de5b3008f9256b89b3a380917a4")
     version("1.1-37", sha256="cfdb756c445fdda069307945798dae1646557df2ed417ac06572eab47fbef00c")
     version("1.1-35.5", sha256="7d6664db7ea96429562efe1058da58985d779d6fe79ec6f4e86ba68047135170")
@@ -53,8 +54,9 @@ class RLme4(RPackage):
         depends_on("r-nloptr@1.0.4:")
         depends_on("r-reformulas@0.4.3.1:", when="@2:")
         depends_on("r-reformulas@0.3.0:", when="@1.1-36:")
-        depends_on("r-rlang", when="@1.1-38:")
+        depends_on("r-rlang", when="@1.1-38:2.0-1")
         depends_on("r-rcpp@0.10.5:")
+        depends_on("r-rcpp@1.1.1-1.1:", type="build", when="@2.0-6:")
         depends_on("r-rcppeigen@0.3.3.9.4:", when="@1.1-35.1:")
         depends_on("r-rcppeigen")
 
