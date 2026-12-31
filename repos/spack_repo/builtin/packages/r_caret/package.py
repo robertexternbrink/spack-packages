@@ -27,6 +27,11 @@ class RCaret(RPackage):
     version("6.0-73", sha256="90a0a4a10f1a3b37502cb0ed7d8830063d059a548faabb9cc5d8d34736c7eacb")
     version("6.0-70", sha256="21c5bdf7cf07bece38729465366564d8ca104c2466ee9fd800ca1fd88eb82f38")
 
+    # R 4.3 dropped DOUBLE_XMAX. Backport DBL_MAX from caret 6.0-92.
+    patch("caret-dbl-max.patch", when="@:6.0-91")
+    # R 4.3 removed Sint. Backport the typedef from topepo/caret#1301.
+    patch("caret-sint.patch", when="@:6.0-92")
+
     depends_on("c", type="build")  # generated
 
     depends_on("r@2.10:", type=("build", "run"))
@@ -41,6 +46,8 @@ class RCaret(RPackage):
     depends_on("r-plyr", type=("build", "run"))
     depends_on("r-proc", type=("build", "run"), when="@6.0-86:")
     depends_on("r-recipes@0.1.4:", type=("build", "run"), when="@6.0-83:")
+    # preProcess calls yj_trans(), renamed in recipes 0.1.10.
+    depends_on("r-recipes@:0.1.9", type=("build", "run"), when="@6.0-83:6.0-85")
     depends_on("r-recipes@0.1.10:", type=("build", "run"), when="@6.0-86:")
     depends_on("r-reshape2", type=("build", "run"))
     depends_on("r-withr@2.0.0:", type=("build", "run"), when="@6.0-83:")

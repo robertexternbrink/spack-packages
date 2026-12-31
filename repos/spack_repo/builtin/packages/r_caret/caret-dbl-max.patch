@@ -1,0 +1,14 @@
+--- a/src/caret.c
++++ b/src/caret.c
+@@ -38 +38 @@
+-	    nndist[k] = 0.99 * DOUBLE_XMAX;
++	    nndist[k] = 0.99 * DBL_MAX;
+@@ -63 +63 @@
+-	    nndist[kn] = 0.99 * DOUBLE_XMAX;
++	    nndist[kn] = 0.99 * DBL_MAX;
+@@ -159 +159 @@
+-			nndist[k] = 0.99 * DOUBLE_XMAX;
++			nndist[k] = 0.99 * DBL_MAX;
+@@ -184 +184 @@
+-					nndist[kn] = 0.99 * DOUBLE_XMAX;
++					nndist[kn] = 0.99 * DBL_MAX;
