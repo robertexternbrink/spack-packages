@@ -18,12 +18,16 @@ class RBroomHelpers(RPackage):
 
     license("GPL-3.0-or-later", checked_by="wdconinc")
 
+    version("1.23.0", sha256="2d9b7c769cd805e7cb482d8e550c2f8e0913267dcfecb7eb4599b9d619a8e914")
     version("1.16.0", sha256="9a7bac8678cdcc9a7e0f3b6d287d375fd5f1e880c916ac4d661f02c2c84e2715")
 
-    depends_on("r@4.2:", type=("build", "run"), when="@1.16.0:")
+    depends_on("r@4.2:", type=("build", "run"), when="@1.16.0:1.17.0")
+    depends_on("r@4.1:", type=("build", "run"), when="@1.18.0:")
     depends_on("r-broom@0.8:", type=("build", "run"))
+    depends_on("r-cards", type=("build", "run"), when="@1.17.0:")
     depends_on("r-cli", type=("build", "run"))
     depends_on("r-dplyr", type=("build", "run"))
+    depends_on("r-dplyr@1.1.0:", type=("build", "run"), when="@1.17.0:")
     depends_on("r-labelled", type=("build", "run"))
     depends_on("r-lifecycle", type=("build", "run"))
     depends_on("r-purrr", type=("build", "run"))
@@ -31,3 +35,4 @@ class RBroomHelpers(RPackage):
     depends_on("r-stringr", type=("build", "run"))
     depends_on("r-tibble", type=("build", "run"))
     depends_on("r-tidyr", type=("build", "run"))
+    depends_on("r-tidyselect", type=("build", "run"), when="@1.20.0:")
