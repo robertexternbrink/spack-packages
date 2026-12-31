@@ -22,6 +22,7 @@ class RRfast(RPackage):
 
     cran = "Rfast"
 
+    version("2.1.5.2", sha256="d2032ce3565b6e1e63b8d3ea66d3b4e92fcafd7db46a0e28ff93d60b87dc1697")
     version("2.1.0", sha256="f9e46cac99db756cd49c9cd83be8adc0d381e6c03102389bfdcb8258d02418ff")
     version("2.0.7", sha256="8f86159a4760a7124e1c91ae0b022c7e496f81590ea4e4af702bea44e8dedf8f")
     version("2.0.6", sha256="34694b5c67ce8fcbdc90aac2ac80a74d4b66515f383e6301aea7c020009ebe7f")
@@ -33,5 +34,6 @@ class RRfast(RPackage):
     depends_on("r@3.5.0:", type=("build", "run"))
     depends_on("r-rcpp@0.12.3:", type=("build", "run"))
     depends_on("r-rcppparallel", type=("build", "run"), when="@2.1.0:")
-    depends_on("r-rcppziggurat", type=("build", "run"))
+    depends_on("r-zigg", type=("build", "run"), when="@2.1.5:")
+    depends_on("r-rcppziggurat", type=("build", "run"), when="@:2.1.4")
     depends_on("r-rcpparmadillo", type=("build", "run"))
