@@ -24,8 +24,10 @@ class RMice(RPackage):
 
     cran = "mice"
 
-    license("GPL-2.0-or-later")
+    license("GPL-2.0-only OR GPL-3.0-only", when="@:3.14.0")
+    license("GPL-2.0-or-later", when="@3.15.0:")
 
+    version("3.20.0", sha256="78012b00a4ea1d43dc1a9a71bf88c50ab27cd1534558e280e0d3130899587acb")
     version("3.16.0", sha256="29f0285185a540337e9dde2357690c82d174f115be701ee2f0a7083173a44040")
     version("3.15.0", sha256="3d64dd260e3dce9c4c2f7be8c99f3063769df9ccfd3a0fc827c2de0ac842e87b")
     version("3.14.0", sha256="f87bb73d8bfee36c6bf4f15779c59ff6b70c70ca25b1388b4ee236757276d605")
@@ -37,22 +39,24 @@ class RMice(RPackage):
     depends_on("cxx", type="build")  # generated
 
     depends_on("r@2.10.0:", type=("build", "run"))
+    depends_on("r@4.1.0:", type=("build", "run"), when="@3.20.0:")
     depends_on("r-broom", type=("build", "run"))
+    depends_on("r-cpp11", type=("build", "run"), when="@3.12.0:3.19.0")
     depends_on("r-dplyr", type=("build", "run"))
-    depends_on("r-generics", type=("build", "run"), when="@3.12.0:")
-    depends_on("r-glmnet", type=("build", "run"), when="@3.16.0:")
+    depends_on("r-generics", type=("build", "run"), when="@3.10.0:3.16.0")
+    depends_on("r-glmnet", type=("build", "run"), when="@3.16.0:3.19.0")
     depends_on("r-lattice", type=("build", "run"))
-    depends_on("r-mitml", type=("build", "run"), when="@3.16.0:")
+    depends_on("r-mass", type=("build", "run"), when="@:3.7.0")
+    depends_on("r-mass", type=("build", "run"), when="@3.20.0:")
+    depends_on("r-mitml", type=("build", "run"), when="@:3.7.0")
+    depends_on("r-mitml", type=("build", "run"), when="@3.16.0:3.19.0")
+    depends_on("r-nnet", type=("build", "run"), when="@:3.7.0")
     depends_on("r-nnet", type=("build", "run"), when="@3.16.0:")
     depends_on("r-rcpp", type=("build", "run"))
-    depends_on("r-rlang", type=("build", "run"))
+    depends_on("r-rlang", type=("build", "run"), when="@:3.7.0")
+    depends_on("r-rlang", type=("build", "run"), when="@3.12.0:3.16.0")
+    depends_on("r-rpart", type=("build", "run"), when="@:3.7.0")
     depends_on("r-rpart", type=("build", "run"), when="@3.16.0:")
-    depends_on("r-tidyr", type=("build", "run"), when="@3.12.0:")
-    depends_on("r-cpp11", type=("build", "run"), when="@3.12.0:")
-
-    depends_on("r-mitml", type=("build", "run"), when="@:3.6.0")
-    depends_on("r-nnet", type=("build", "run"), when="@:3.6.0")
-    depends_on("r-rpart", type=("build", "run"), when="@:3.6.0")
-    depends_on("r-survival", type=("build", "run"), when="@:3.6.0")
-    depends_on("r-mass", type=("build", "run"), when="@:3.6.0")
+    depends_on("r-survival", type=("build", "run"), when="@:3.7.0")
+    depends_on("r-tidyr", type=("build", "run"), when="@3.8.0:")
     depends_on("r-withr", type=("build", "run"), when="@3.14.0:3.14.0")
