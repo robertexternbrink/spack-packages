@@ -20,6 +20,7 @@ class RFutureApply(RPackage):
 
     cran = "future.apply"
 
+    version("1.21.0", sha256="4142c0d68cc247099b32d558d84fa8f6406b5f44f661494820ed5758484444e5")
     version("1.20.2", sha256="30d6b64c93a1c40fc1b07e21503fce811707fc30589145832ce0b8947ce74bdf")
     version("1.11.2", sha256="f4a635b0fa5e0d826d2f8da6bc1fa5bb055e640c29a85c644931d08ab2d81387")
     version("1.10.0", sha256="dee92dd84812fe8c55064c0f0e6d806c0c29848b5a5fc4a7725d6a4b623e94aa")
@@ -32,13 +33,14 @@ class RFutureApply(RPackage):
     with default_args(type=("build", "run")):
         depends_on("r@3.2.0:")
 
-        depends_on("r-future@1.49.0:", when="@1.20.0:")
-        depends_on("r-future@1.28.0:", when="@1.10.0:")
-        depends_on("r-future@1.27.0:", when="@1.9.1:")
-        depends_on("r-future@1.22.1:", when="@1.9.0:")
-        depends_on("r-future@1.21.0:", when="@1.8.1:")
-        depends_on("r-future@1.17.0:", when="@1.7.0:")
         depends_on("r-future@1.13.0:")
+        depends_on("r-future@1.17.0:", when="@1.7.0:")
+        depends_on("r-future@1.21.0:", when="@1.8.1:")
+        depends_on("r-future@1.22.1:", when="@1.9.0:")
+        depends_on("r-future@1.27.0:", when="@1.9.1:")
+        depends_on("r-future@1.28.0:", when="@1.10.0:")
+        depends_on("r-future@1.49.0:", when="@1.20.0:")
+        depends_on("r-future@1.80.0:", when="@1.21.0:")
 
         # newer versions don't have a versions restriction anymore
         # -> leave it in nevertheless
