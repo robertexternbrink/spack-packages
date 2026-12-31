@@ -17,6 +17,7 @@ class RPowerlaw(RPackage):
 
     cran = "poweRlaw"
 
+    version("1.0.0", sha256="6479817babafedf3d67297c8a0e6b711378f322fd1472471f80621c12552fcdd")
     version("0.80.0", sha256="713556af1f47e1de749670d08f963688908cfa80e9dfda590efd1a28441772cb")
     version("0.70.6", sha256="efc091449c5c6494c1c13c85a8eb95625d1c55ffffebe86c7ea16e4abbafa191")
     version("0.70.2", sha256="240f1454389b1a00ad483fb63e5b53243cc9367f21a3e7253ab2c293673459ab")
