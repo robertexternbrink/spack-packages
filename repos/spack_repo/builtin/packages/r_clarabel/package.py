@@ -24,8 +24,11 @@ class RClarabel(RPackage):
 
     license("Apache-2.0", checked_by="wdconinc")
 
+    version("0.11.4", sha256="ab7efc1cf82df07a0f09b0598e5ecf686f49ca0dfc755c4ab983e7500c13edb0")
     version("0.9.0", sha256="50963022f8e5dc9d956193acf7b87194548dc4b3555bd844aa1f9f4d34f2c6bc")
 
     depends_on("c", type="build")  # generated
 
     depends_on("rust", type=("build", "run"))
+    depends_on("rust@1.82:", type=("build", "run"), when="@0.11.4:")
+    depends_on("r-cli", type=("build", "run"), when="@0.11.2:")
