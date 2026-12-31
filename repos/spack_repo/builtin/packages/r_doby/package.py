@@ -17,6 +17,7 @@ class RDoby(RPackage):
 
     cran = "doBy"
 
+    version("4.7.2", sha256="9d4b2c4dca86b9e54f5c3778f6af93485334cd4b4f6105ac69e5d55579af7b7f")
     version("4.7.1", sha256="a6d9b14e3b4f907addbe7461a39bab2c0efda6b78ee6b91372908cfaf87b827b")
     version("4.6.22", sha256="2aa7e236de98af73de54a46214ceac50fdf69d90b12bb37f2779a501f40b0b0d")
     version("4.6.16", sha256="d5937eb57d293b0bc2e581ff2e1e628671cb4eacddc0b9574dc28a5316ecbbe7")
@@ -35,7 +36,7 @@ class RDoby(RPackage):
         depends_on("r-mass")
         depends_on("r-matrix")
         depends_on("r-modelr", when="@4.6.21:")
-        depends_on("r-microbenchmark")
+        depends_on("r-microbenchmark", when="@:4.7.1")
         depends_on("r-rlang", when="@4.6.21:")
         depends_on("r-purrr", when="@4.7.1:")
         depends_on("r-tibble")
