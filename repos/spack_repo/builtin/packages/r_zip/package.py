@@ -18,6 +18,7 @@ class RZip(RPackage):
 
     license("MIT")
 
+    version("3.0.2", sha256="5bf37e5ad4cf4cc3d191b4479e7b53336afd9250e5b9f10272e7b4a4b5cc88b7")
     version("2.3.1", sha256="83754408781c525917f36535865d28214893de0778b5f337e050cb543cacc28f")
     version("2.3.0", sha256="33eba844922af9981732ee6ec1582d46cf04c562344f09a0f0f14a22c6f74543")
     version("2.2.2", sha256="e16cde23bb283efbe9b6bce19575c716c371d09033b42514471ccb444c0a8ea4")
@@ -27,3 +28,4 @@ class RZip(RPackage):
     version("2.0.3", sha256="4a8cb8e41eb630bbf448a0fd56bcaeb752b8484fef98c6419334edf46401317e")
 
     depends_on("c", type="build")  # generated
+    depends_on("r-cli@3.1.0:", type="build", when="@3.0.0:")
