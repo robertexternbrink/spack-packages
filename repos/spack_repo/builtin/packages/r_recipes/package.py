@@ -18,8 +18,10 @@ class RRecipes(RPackage):
 
     cran = "recipes"
 
-    license("MIT")
+    license("GPL-2.0-only", when="@:0.1.15")
+    license("MIT", when="@0.1.16:")
 
+    version("1.4.0", sha256="6bf58bf3a144617e404c024f8723b090e39fb3f4541c0bbfb9381dc7bba22205")
     version("1.1.0", sha256="c5dc8876bc680272812bbb4be39a29464c42a7b773f8cc6d07ac4145f830206d")
     version("1.0.6", sha256="105e97127cdd6aaeb9fb3348e51a9c46e21fb8bcb734cb3bbd6dbdf2b6b2fc8f")
     version("1.0.2", sha256="1a7b5a9a2946fa34599935b6d93101ec559d8a901d49cc691972c75df8d5670e")
@@ -32,7 +34,10 @@ class RRecipes(RPackage):
     depends_on("r@3.1:", type=("build", "run"))
     depends_on("r@3.4:", type=("build", "run"), when="@1.0.1:")
     depends_on("r@3.6:", type=("build", "run"), when="@1.1.0:")
+    depends_on("r@4.1:", type=("build", "run"), when="@1.3.1:")
     depends_on("r-dplyr", type=("build", "run"))
+    # The legacy NAMESPACE imports select_vars(), removed in dplyr 1.2.0.
+    depends_on("r-dplyr@:1.1", type=("build", "run"), when="@:0.1.17")
     depends_on("r-dplyr@1.1.0:", type=("build", "run"), when="@1.0.6:")
     depends_on("r-cli", type=("build", "run"), when="@1.0.1:")
     depends_on("r-clock@0.6.1:", type=("build", "run"), when="@1.0.6:")
@@ -46,6 +51,7 @@ class RRecipes(RPackage):
     depends_on("r-hardhat@1.2.0:", type=("build", "run"), when="@1.0.1:")
     depends_on("r-hardhat@1.3.0:", type=("build", "run"), when="@1.0.6:")
     depends_on("r-hardhat@1.4.0:", type=("build", "run"), when="@1.1.0:")
+    depends_on("r-hardhat@1.4.1:", type=("build", "run"), when="@1.1.1:")
     depends_on("r-ipred", type=("build", "run"))
     depends_on("r-ipred@0.9-12:", type=("build", "run"), when="@0.1.17:")
     depends_on("r-lifecycle", type=("build", "run"), when="@0.1.15:")
@@ -59,6 +65,9 @@ class RRecipes(RPackage):
     depends_on("r-rlang@0.4.0:", type=("build", "run"))
     depends_on("r-rlang@1.0.3:", type=("build", "run"), when="@1.0.1:")
     depends_on("r-rlang@1.1.0:", type=("build", "run"), when="@1.0.9:")
+    depends_on("r-sparsevctrs@0.2.0:", type=("build", "run"), when="@1.1.1:")
+    depends_on("r-sparsevctrs@0.3.0:", type=("build", "run"), when="@1.2.0:")
+    depends_on("r-sparsevctrs@0.3.3:", type=("build", "run"), when="@1.3.0:")
     depends_on("r-tibble", type=("build", "run"))
     depends_on("r-tidyr", type=("build", "run"))
     depends_on("r-tidyr@1.0.0:", type=("build", "run"), when="@0.1.15:")
