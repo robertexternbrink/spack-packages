@@ -30,6 +30,7 @@ class RBrms(RPackage):
 
     license("GPL-2.0-only")
 
+    version("2.24.1", sha256="a3001754a1d03c1415d4822c5dd72c89c461b59e1466ded3c29c86211efd4d89")
     version("2.23.0", sha256="b5f5bb5604ec3f87b3ad99f0da4e6a37d8c5488221e8abe459171340992c37a5")
     version("2.21.0", sha256="7289ff33c2a4b83584b7fece0a6aa53fd14b5881a467d417fbca5dbf62ec5d58")
     version("2.19.0", sha256="0e146842c7acfcc6b8273df536eabb5279fb3bf2ae27ce1696f7d838d94fe5c1")
@@ -57,6 +58,7 @@ class RBrms(RPackage):
     depends_on("r-glue@1.3.0:", type=("build", "run"))
     depends_on("r-rlang@1.0.0:", type=("build", "run"), when="@2.19.0:")
     depends_on("r-future@1.19.0:", type=("build", "run"))
+    depends_on("r-future@1.80.0:", type=("build", "run"), when="@2.24.0:")
     depends_on("r-future-apply@1.0.0:", type=("build", "run"), when="@2.21.0:")
     depends_on("r-matrixstats", type=("build", "run"))
     depends_on("r-nleqslv", type=("build", "run"))
@@ -68,3 +70,4 @@ class RBrms(RPackage):
     # Historical dependencies
     depends_on("r-shinystan@2.4.0:", type=("build", "run"), when="@:2.20.4")
     depends_on("r-projpred@2.0.0:", type=("build", "run"), when="@:2.16.1")
+    depends_on("r-projpred@:2.6", type=("build", "run"), when="@:2.16.1")
