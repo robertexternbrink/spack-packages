@@ -32,6 +32,7 @@ class RMetafor(RPackage):
 
     license("GPL-2.0-or-later")
 
+    version("5.2-1", sha256="25c421cf52279294b11ab3166adfeb327dd22034a03a46487f081a19a163339b")
     version("4.6-0", sha256="07344cc3bd87b8bd25ef998e9a6ce322ae8e448ef5af06ec3e79631724e18666")
     version("4.0-0", sha256="5cd552ebaf225b745c2e4d944ca80986dd1ad6f1a4c902fb646f3cb11b8dc23b")
     version("3.8-1", sha256="d694577f954144d8a5eeab6521fe1c87e68ddf9ecfd7ccc915d01533371b0514")
@@ -43,3 +44,4 @@ class RMetafor(RPackage):
     depends_on("r-nlme", type=("build", "run"))
     depends_on("r-mathjaxr", type=("build", "run"))
     depends_on("r-pbapply", type=("build", "run"))
+    depends_on("r-digest", type=("build", "run"), when="@4.8-0:")
