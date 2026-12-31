@@ -21,6 +21,7 @@ class RFactominer(RPackage):
 
     cran = "FactoMineR"
 
+    version("2.18", sha256="10fcdde8f685c30c2403e1037c3ccc3a35bddf1090e11d346a8bf20964c55f8e")
     version("2.11", sha256="32c26b42cb4dd8d7a8c845f1e8562fa0e3ebded19d3c1284c3504df09974f063")
     version("2.8", sha256="c09086f7ae4c4855ed6f1e8303b497e250ab6cf101feb3db6c8a93510e5ff851")
     version("2.6", sha256="81261608c097b863e004a0c6cdc4bdfd6e7bf49c6ec20e211233eda2e5268f75")
@@ -38,6 +39,7 @@ class RFactominer(RPackage):
     depends_on("r@3.0.0:", type=("build", "run"))
     depends_on("r@3.5.0:", type=("build", "run"), when="@2.4:")
     depends_on("r@4.0:", type=("build", "run"), when="@2.6:")
+    depends_on("r@4.3:", type=("build", "run"), when="@2.14:")
     depends_on("r-car", type=("build", "run"))
     depends_on("r-cluster", type=("build", "run"))
     depends_on("r-dt", type=("build", "run"), when="@2.4:")
@@ -48,6 +50,12 @@ class RFactominer(RPackage):
     depends_on("r-leaps", type=("build", "run"))
     depends_on("r-mass", type=("build", "run"))
     depends_on("r-multcompview", type=("build", "run"), when="@2.6:")
+    depends_on("r-scales", type=("build", "run"), when="@2.16:")
     depends_on("r-scatterplot3d", type=("build", "run"))
+    depends_on("r-showtext", type=("build", "run"), when="@2.16:")
+    depends_on("r-sysfonts", type=("build", "run"), when="@2.16:")
     depends_on("r-ggplot2", type=("build", "run"), when="@2.4:")
     depends_on("r-ggrepel", type=("build", "run"), when="@2.4:")
+    depends_on("r-irlba", type=("build", "run"), when="@2.15:")
+    # irlba 2.4.1 fails to converge for two components with six variables.
+    depends_on("r-irlba@:2.3.7", type=("build", "run"), when="@2.15:2.18")
