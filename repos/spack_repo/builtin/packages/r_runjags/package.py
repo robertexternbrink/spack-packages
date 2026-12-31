@@ -25,6 +25,7 @@ class RRunjags(RPackage):
 
     license("GPL-2.0-only")
 
+    version("2.3.1-1", sha256="dbe69f38dd599078318e68d65af36552e88e48f0836f45e6f804082501f17797")
     version("2.2.2-4", sha256="6f656e4d0620c0806e596ddb4bfec3934534ec17c02da699fcbfd6720a6f424f")
     version("2.2.1-7", sha256="e81fdb15e59cdceda125d6ae7cf0cde93361ba80b123d51afd1ecdc993f25016")
     version("2.2.0-3", sha256="1b1fc0b0cfecf9ecdecc3abcba804cdc114b3c5352d5cc801602deeca90db528")
@@ -36,4 +37,6 @@ class RRunjags(RPackage):
     depends_on("r@2.14.0:", type=("build", "run"))
     depends_on("r-lattice@0.20-10:", type=("build", "run"))
     depends_on("r-coda@0.17-1:", type=("build", "run"))
+    depends_on("r-rjags@4-18:", type=("build", "run"), when="@2.3.0-5:")
+    depends_on("r-rjags@5-5:", type=("build", "run"), when="@2.3.1-1")
     depends_on("jags@4.3.0:")
