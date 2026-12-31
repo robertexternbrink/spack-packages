@@ -16,12 +16,13 @@ class RLintr(RPackage):
 
     license("MIT")
 
+    version("3.4.0", sha256="54144e68b70289edff7eed4fc8d00efacd1ddd51c032dc1e88bfb657c10a89dc")
     version("3.3.0-1", sha256="b12964c46fcd77d235e98af10586e103e50a4109affa9ede547c9ee75cffca06")
 
     with default_args(type=("build", "run")):
         depends_on("r@4:")
 
-        depends_on("r-backports@1.5:")
+        depends_on("r-backports@1.5:", when="@:3.3.0-1")
         depends_on("r-cli@3.4:")
         depends_on("r-codetools")
         depends_on("r-digest")
@@ -31,3 +32,6 @@ class RLintr(RPackage):
         depends_on("r-xfun")
         depends_on("r-xml2@1:")
         depends_on("r-xmlparsedata@1.0.5:")
+
+    depends_on("r@4.1.0:", type=("build", "run"), when="@3.4.0:")
+    depends_on("r-xml2@1.3.4:", type=("build", "run"), when="@3.4.0:")
