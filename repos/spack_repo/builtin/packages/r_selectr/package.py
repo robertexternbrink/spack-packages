@@ -20,6 +20,7 @@ class RSelectr(RPackage):
 
     license("BSD-3-Clause")
 
+    version("0.8-1", sha256="79b299da917050d6fbbc735f88723c97a02c46584d169a203815cd5ff68b7ee4")
     version("0.5-1", sha256="e8a6f1f4cc8b91efdf8a69dd5344b112149b5c21973c7987db63be931267f165")
     version("0.4-2", sha256="5588aed05f3f5ee63c0d29953ef53da5dac7afccfdd04b7b22ef24e1e3b0c127")
     version("0.4-1", sha256="8bd42f167629344e485e586f9b05fed342746132489079084d82133d7b3ee2ca")
@@ -28,5 +29,7 @@ class RSelectr(RPackage):
 
     with default_args(type=("build", "run")):
         depends_on("r@3.0:")
-        depends_on("r-stringr")
-        depends_on("r-r6", when="@0.4-0:")
+        depends_on("r@3.3:", when="@0.6-0:")
+        depends_on("r@3.6:", when="@0.7-0:")
+        depends_on("r-r6", when="@0.4-0:0.7-0")
+        depends_on("r-stringr", when="@:0.5-1")
