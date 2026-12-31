@@ -31,3 +31,4 @@ class RStatnetCommon(RPackage):
     depends_on("r-coda", type=("build", "run"), when="@4.1.2:")
 
     depends_on("r-rle", type=("build", "run"), when="@4.4.1")
+    depends_on("r-rle@:0.9", type=("build", "run"), when="@4.4.1")
