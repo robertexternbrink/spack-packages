@@ -27,6 +27,7 @@ class RSpatstatGeom(RPackage):
 
     cran = "spatstat.geom"
 
+    version("3.8-4", sha256="f06f7504efb81165c21553fcfffec217795930abe3915c9abd8985b58499c3f3")
     version("3.3-2", sha256="cbc08a6924edbf0f1ea104136d5b2200caeecbd6c2cb4d55d4f56af9beea570f")
     version("3.1-0", sha256="184a96679babcbff4897c5a471e034eb1bb7127c6cf668e8cc2c2c74bdea47fe")
     version("3.0-3", sha256="6e5b56c60e774a0cdcaa5a8ffde071225f233832446a341588bd8a7840913c84")
@@ -39,10 +40,14 @@ class RSpatstatGeom(RPackage):
     depends_on("r-spatstat-data@2.0-0:", type=("build", "run"))
     depends_on("r-spatstat-data@3.0:", type=("build", "run"), when="@3.0-3:")
     depends_on("r-spatstat-data@3.1:", type=("build", "run"), when="@3.3-2:")
+    depends_on("r-spatstat-data@3.1-9:", type=("build", "run"), when="@3.7-0:")
     depends_on("r-spatstat-univar@3.0-0:", type=("build", "run"), when="@3.3-2:")
+    depends_on("r-spatstat-univar@3.2-0:", type=("build", "run"), when="@3.8-1:")
     depends_on("r-spatstat-utils@2.2-0:", type=("build", "run"))
     depends_on("r-spatstat-utils@3.0:", type=("build", "run"), when="@3.0-3:")
     depends_on("r-spatstat-utils@3.0-2:", type=("build", "run"), when="@3.1-0:")
     depends_on("r-spatstat-utils@3.0-5:", type=("build", "run"), when="@3.3-2:")
+    depends_on("r-spatstat-utils@3.2-6:", type=("build", "run"), when="@3.8-4:")
     depends_on("r-deldir@1.0-2:", type=("build", "run"))
+    depends_on("r-deldir@2.0-2:", type=("build", "run"), when="@3.8-2:")
     depends_on("r-polyclip@1.10-0:", type=("build", "run"))
