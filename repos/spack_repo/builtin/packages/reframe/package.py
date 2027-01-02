@@ -27,6 +27,7 @@ class Reframe(Package):
     license("BSD-3-Clause")
 
     version("develop", branch="develop")
+    version("4.11.1", sha256="9f0dddcd7189a721585e1f6aac9a468bbffe7612c631be0cf38bfc4e269a68b1")
     version("4.10.4", sha256="6494aa8ff7cbb2bc35145ecdf14e978330a57527eaabb299bf7c4eff1d3cddec")
     version("4.10.3", sha256="275d5fa6eb04878bb327e197003ac0dec63096457a214048c47fd38b7f58d844")
     version("4.10.2", sha256="878836391021884d13599d0e0976a3071a9374ac2a78ef3cfaed6d976ffb3e67")
@@ -131,7 +132,7 @@ class Reframe(Package):
 
     variant("docs", default=False, description="Build ReFrame's man page documentation")
     variant("gelf", default=False, description="Add graylog handler support")
-    variant("analytics", default=False, description="Add analytics support")
+    variant("analytics", default=False, description="Add Polars-based result storage support")
 
     depends_on("c", type="build")  # generated
     depends_on("cxx", type="build")  # generated
@@ -143,6 +144,7 @@ class Reframe(Package):
     # supported python versions
     depends_on("python@3.5:", when="@2.0:2", type="run")
     depends_on("python@3.6:", when="@3.0:", type="run")
+    depends_on("python@3.10:", when="@4.10:", type=("build", "run"))
 
     # build dependencies
     depends_on("py-setuptools", when="@:4.9", type="build")
@@ -166,6 +168,7 @@ class Reframe(Package):
 
     # extension dependencies
     depends_on("py-pygelf", when="+gelf", type="run")
+    # From 4.11, upstream calls the existing Polars support analytics-legacy.
     depends_on("py-polars", when="@4.10.1: +analytics", type="run")
 
     # documentation dependencies
@@ -201,9 +204,22 @@ class Reframe(Package):
                     with working_dir("man"):
                         mkdir("man1")
                         shutil.move("reframe.1", "man1")
+                        if spec.satisfies("@4.11:"):
+                            shutil.move("reframe-analyze.1", "man1")
                         mkdir("man8")
                         shutil.move("reframe.settings.8", "man8")
         install_tree(self.stage.source_path, self.prefix)
+        if spec.satisfies("@4.11:"):
+            mkdirp(prefix.bin)
+            script = join_path(prefix.bin, "reframe")
+            python = spec["python"].command.path
+            with open(script, "w", encoding="utf-8") as stream:
+                stream.write(
+                    f"#!{python}\n"
+                    "from reframe.frontend.cli import main\n"
+                    "raise SystemExit(main())\n"
+                )
+            set_executable(script)
 
     def setup_run_environment(self, env: EnvironmentModifications) -> None:
         env.prepend_path("PYTHONPATH", self.prefix)

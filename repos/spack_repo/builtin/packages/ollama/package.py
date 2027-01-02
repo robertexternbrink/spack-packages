@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
-from spack_repo.builtin.build_systems import go
+from spack_repo.builtin.build_systems import cmake, go
 from spack_repo.builtin.build_systems.cmake import CMakePackage
 from spack_repo.builtin.build_systems.cuda import CudaPackage
 from spack_repo.builtin.build_systems.go import GoPackage
@@ -28,8 +28,14 @@ class Ollama(CMakePackage, GoPackage, CudaPackage):
         default="cmake",
     )
 
-    # A shell script is run by `go generate` which assumes source is in a git
-    # repo.  So we must use git VCS and not tarballs and defeat source caching.
+    version(
+        "0.40.22",
+        sha256="2d32540b7b0c5ca323568e73fd6d6f072c38cf170a51a544ac0b64ba200b1abd",
+        url="https://github.com/ollama/ollama/archive/e6d2dbc2842c67bbb5d5c3fa84139e7c226fe694.tar.gz",
+    )
+
+    # Keep the existing git sources for older releases. The legacy Go builder
+    # runs generation scripts that assume a git checkout.
     with default_args(no_cache=True):
         version("0.40.6", commit="2476d5ead197abe04629651028f83d48dc75d2b2")
         version("0.32.5", commit="eec8e0b9458b8a01be0c216a9cc53eefde24ef50")
@@ -52,6 +58,16 @@ class Ollama(CMakePackage, GoPackage, CudaPackage):
         # This is the last verified non-preview version as of 20240413
         version("0.1.30", commit="756c2575535641f1b96d94b4214941b90f4c30c7")
 
+    # b13085 is pinned by the 0.40.22 release's LLAMA_CPP_VERSION.
+    resource(
+        name="llama-cpp",
+        url="https://github.com/ggml-org/llama.cpp/archive/aa16847d7c49c1094d076dc8e1cdd2413b485a98.tar.gz",
+        sha256="71a9924e79a430a8c0ce2e6f1e92c0d043f04ce59bd19b42694820b00473c8fe",
+        placement="spack-llama-cpp",
+        when="@=0.40.22",
+    )
+    patch("patch-staged-llama-cpp.patch", when="@=0.40.22")
+
     depends_on("c", type="build")
     depends_on("cxx", type="build")
 
@@ -66,15 +82,31 @@ class Ollama(CMakePackage, GoPackage, CudaPackage):
     depends_on("go@1.24.0:", type="build", when="@0.5.13:")
     depends_on("go@1.24.1:", type="build", when="@0.12.10:")
     depends_on("go@1.26.0:", type="build", when="@0.23.1:")
+    depends_on("go@1.26.11:", type="build", when="@0.40.20:")
     depends_on("git", type="build")
 
     depends_on("cuda@13", when="+cuda")
+
+
+class CMakeBuilder(cmake.CMakeBuilder):
+    def setup_build_environment(self, env: EnvironmentModifications) -> None:
+        super().setup_build_environment(env)
+        if self.spec.satisfies("@0.40.22:"):
+            env.set("GOTOOLCHAIN", "local")
 
     def cmake_args(self):
         spec = self.spec
         args = [
             self.define("OLLAMA_VERSION", self.spec.version.string),
         ]
+
+        if spec.satisfies("@=0.40.22"):
+            args.append(
+                self.define(
+                    "FETCHCONTENT_SOURCE_DIR_LLAMA_CPP",
+                    join_path(self.pkg.stage.source_path, "spack-llama-cpp"),
+                )
+            )
 
         if spec.satisfies("+cuda"):
             cuda_prefix = self.spec["cuda"].prefix
@@ -84,6 +116,8 @@ class Ollama(CMakePackage, GoPackage, CudaPackage):
                 self.define("CMAKE_CUDA_ARCHITECTURES", self.spec.variants["cuda_arch"].value),
                 self.define("OLLAMA_LLAMA_BACKENDS", "cuda_v13"),
             ]
+            if spec.satisfies("@=0.40.22"):
+                args.append(self.define("CUDAToolkit_ROOT", cuda_prefix))
 
         return args
 

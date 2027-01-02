@@ -17,11 +17,12 @@ class PerlTimedate(PerlPackage):
 
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
+    version("2.40", sha256="c896ea5f201836334cb426eb1dcc15c3285829f921add6c76795b8b8405eab1f")
     version("2.33", sha256="c0b69c4b039de6f501b0d9f13ec58c86b040c1f7e9b27ef249651c143d605eb2")
     version("2.30", sha256="75bd254871cb5853a6aa0403ac0be270cdd75c9d1b6639f18ecba63c15298e86")
 
     def url_for_version(self, version):
-        if self.spec.satisfies("@2.31:"):
+        if version >= Version("2.31"):
             return f"https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-{version}.tar.gz"
         else:
             return f"https://cpan.metacpan.org/authors/id/G/GB/GBARR/TimeDate-{version}.tar.gz"

@@ -23,6 +23,11 @@ class Pythia8(AutotoolsPackage):
 
     license("GPL-2.0-only")
 
+    version(
+        "8.319",
+        sha256="3e5fa8f71d423210de62f6c308a00080fa3a710e5f5dc2f6807294bacff3b04d",
+        url="https://pythia.org/releases/pythia83/pythia8319.tgz",
+    )
     version("8.317", sha256="1ae551d14dac495ddfe6b344792035ebe410fe6c6004d44a335e0ece0e745adf")
     version("8.316", sha256="1d99301aafd6896b57435edd73850e53f368f0021a647b12cf25584d77313489")
     version("8.315", sha256="4b2fe7341e33e90b7226fdcaa2a7bf9327987b3354e84c04f1fd9256863690ae")
@@ -96,6 +101,7 @@ class Pythia8(AutotoolsPackage):
     depends_on("yoda", when="@:8.312 +rivet")
     depends_on("yoda@2:", when="+yoda")
     depends_on("python", when="+python")
+    depends_on("findutils", when="@8.318: +python", type="build")
     depends_on("madgraph5amc", when="+madgraph5amc")
     depends_on("openmpi", when="+openmpi")
     depends_on("mpich", when="+mpich")

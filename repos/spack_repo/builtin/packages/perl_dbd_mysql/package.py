@@ -15,22 +15,11 @@ class PerlDbdMysql(PerlPackage):
 
     license("GPL-1.0-or-later OR Artistic-1.0-Perl")
 
-    version(
-        "5.005",
-        sha256="1558c203b3911e273d3f83249535b312165be2ca8edba6b6c210645d769d0541",
-        url="https://cpan.metacpan.org/authors/id/D/DV/DVEEDEN/DBD-mysql-5.005.tar.gz",
-    )
-    version(
-        "4.052",
-        sha256="a83f57af7817787de0ef56fb15fdfaf4f1c952c8f32ff907153b66d2da78ff5b",
-        url="https://cpan.metacpan.org/authors/id/D/DV/DVEEDEN/DBD-mysql-4.052.tar.gz",
-    )
+    version("5.015", sha256="8b19258e7ad4f3f1742d2a11fe7e50e42d77e58edf7c73b5c7cf529e62625da2")
+    version("5.005", sha256="1558c203b3911e273d3f83249535b312165be2ca8edba6b6c210645d769d0541")
+    version("4.052", sha256="a83f57af7817787de0ef56fb15fdfaf4f1c952c8f32ff907153b66d2da78ff5b")
 
-    version(
-        "4.050",
-        sha256="4f48541ff15a0a7405f76adc10f81627c33996fbf56c95c26c094444c0928d78",
-        url="https://cpan.metacpan.org/authors/id/D/DV/DVEEDEN/DBD-mysql-4.050.tar.gz",
-    )
+    version("4.050", sha256="4f48541ff15a0a7405f76adc10f81627c33996fbf56c95c26c094444c0928d78")
     version("4.043", sha256="629f865e8317f52602b2f2efd2b688002903d2e4bbcba5427cb6188b043d6f99")
 
     depends_on("c", type="build")  # generated
@@ -47,7 +36,21 @@ class PerlDbdMysql(PerlPackage):
         depends_on("perl-test-deep")
         depends_on("perl-dbi")
 
+    def url_for_version(self, version):
+        if version >= Version("4.049"):
+            return f"https://cpan.metacpan.org/authors/id/D/DV/DVEEDEN/DBD-mysql-{version}.tar.gz"
+        return super().url_for_version(version)
+
+    def setup_build_environment(self, env: EnvironmentModifications) -> None:
+        # Devel::CheckLib runs a test program built with $Config{cc}, without rpaths
+        env.prepend_path("LD_LIBRARY_PATH", self.spec["mysql-client"].prefix.lib)
+
     def configure_args(self):
         # Work around mysql_config providing incorrect linker args
         mysql = self.spec["mysql-client"].prefix
-        return [f"--cflags=-I{mysql.include}", f"--libs=-L{mysql.lib} -lmysqlclient"]
+        args = [f"--cflags=-I{mysql.include}", f"--libs=-L{mysql.lib} -lmysqlclient"]
+        if self.spec.satisfies("@4.050: platform=linux"):
+            perl = self.spec["perl"].command
+            lddlflags = perl("-MConfig", "-e", "print $Config{lddlflags}", output=str)
+            args.append(f"LDDLFLAGS={lddlflags} -Wl,-rpath,{mysql.lib}")
+        return args

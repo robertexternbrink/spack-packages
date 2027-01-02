@@ -20,11 +20,21 @@ class Sysfsutils(AutotoolsPackage):
 
     license("GPL-2.0-only AND LGPL-2.1-only", checked_by="tgamblin")
 
+    version("2.1.1", sha256="f7f669d27c997d3eb3f3e014b4c0aa1aa4d07ce4d6f9e41fa835240f2bf38810")
     version("0_5", sha256="6878c8a4281e7de52e57b40fe543b1b4e01d6fbce4ffd45a36e5fc25e376746f")
     version("0_4_0", sha256="9c78edb118c6bd962e04558ddb2df46d456273284fe3f23bb930dc287225aea5")
     version("0_3_0", sha256="f10250aa09513d245cb4ed61ac0dbfd7dfb2e7810bcd8804a07b3fe18f08a74a")
 
     depends_on("c", type="build")  # generated
+    depends_on("autoconf", when="@2.1.1:", type="build")
+    depends_on("automake@1.11:", when="@2.1.1:", type="build")
+    depends_on("libtool", when="@2.1.1:", type="build")
+    depends_on("m4", when="@2.1.1:", type="build")
+
+    def url_for_version(self, version):
+        if version >= Version("2.1.1"):
+            return f"https://github.com/linux-ras/sysfsutils/archive/refs/tags/v{version}.tar.gz"
+        return super().url_for_version(version)
 
     @when("target=aarch64:")
     def configure_args(self):

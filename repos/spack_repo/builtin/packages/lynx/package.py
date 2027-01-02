@@ -11,26 +11,24 @@ class Lynx(AutotoolsPackage):
     """Lynx is the text web browser."""
 
     homepage = "https://lynx.invisible-island.net/"
-    url = "https://invisible-mirror.net/archives/lynx/tarballs/lynx2.8.9rel.1.tar.gz"
+    url = "https://invisible-mirror.net/archives/lynx/tarballs/lynx2.9.3.tar.gz"
 
     license("GPL-2.0-only")
 
+    version("2.9.3", sha256="6e99e46980974a6d89eceefbb26ca8c7aa7702b78ecb5bad383b859af225d052")
     version("2.8.9.1", sha256="a46e4167b8f02c066d2fe2eafcc5603367be0e3fe2e59e9fc4eb016f306afc8e")
 
     depends_on("c", type="build")  # generated
 
     depends_on("ncurses")
+    depends_on("pkgconfig", when="@2.9.3:", type="build")
 
-    def url_for_version(self, version):
-        version_str = version.string
-        index = version_str.rfind(".")
-        tmp = list(version_str)
-        if index >= 0:
-            tmp.insert(index, "rel")
-            version_str = "".join(tmp)
-        else:
-            version_str = version
-        url = "https://invisible-mirror.net/archives/lynx/tarballs/lynx{0}.tar.gz".format(
-            version_str
-        )
-        return url
+    def url_version(self, version):
+        if version < Version("2.9") and len(version) == 4:
+            return f"{version.up_to(3)}rel.{version[3]}"
+        return str(version)
+
+    def configure_args(self):
+        if self.spec.satisfies("@2.9.3:"):
+            return ["--with-screen=ncursesw"]
+        return []

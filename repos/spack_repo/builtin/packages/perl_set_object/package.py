@@ -15,4 +15,7 @@ class PerlSetObject(PerlPackage):
 
     maintainers("EbiArnie")
 
+    version("2.0", sha256="98901feadd9fd23f6fefe4d6b907661218169f75bf0697bba3eb2ca18eab07bd")
     version("1.42", sha256="d18c5a8a233eabbd0206cf3da5b00fcdd7b37febf12a93dcc3d1c026e6fdec45")
+
+    depends_on("c", type="build")

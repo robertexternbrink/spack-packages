@@ -18,6 +18,7 @@ class Scons(PythonPackage):
 
     license("MIT")
 
+    version("4.11.1", sha256="4210d1a80a62e986029208117991b6347ccaaaab37b67463a3ff31ee065dc487")
     version("4.9.1", sha256="bacac880ba2e86d6a156c116e2f8f2bfa82b257046f3ac2666c85c53c615c338")
     version("4.9.0", sha256="f1a5e161bf3d1411d780d65d7919654b9405555994621d3d68e42d62114b592a")
     version("4.8.1", sha256="5b641357904d2f56f7bfdbb37e165ab996b6143c948b9df0efc7305f54949daa")
@@ -32,11 +33,7 @@ class Scons(PythonPackage):
         "4.1.0.post1", sha256="ecb062482b9d80319b56758c0341eb717735437f86a575bac3552804428bd73e"
     )
     version("4.0.1", sha256="722ed104b5c624ecdc89bd4e02b094d2b14d99d47b5d0501961e47f579a2007c")
-    version(
-        "4.0.0",
-        sha256="de8599189ee87bb84234e3d6e30bef0298d6364713979856927576b252c411f3",
-        url="https://files.pythonhosted.org/packages/source/S/SCons/SCons-4.0.0.tar.gz",
-    )
+    version("4.0.0", sha256="de8599189ee87bb84234e3d6e30bef0298d6364713979856927576b252c411f3")
     version("3.1.2", sha256="8aaa483c303efeb678e6f7c776c8444a482f8ddc3ad891f8b6cdd35264da9a1f")
     version("3.1.1", sha256="fd44f8f2a4562e7e5bc8c63c82b01e469e8115805a3e9c2923ee54cdcd6678b3")
     version("3.1.0", sha256="94e0d0684772d3e6d9368785296716e0ed6ce757270b3ed814e5aa72d3163890")
@@ -45,13 +42,14 @@ class Scons(PythonPackage):
     version("3.0.1", sha256="24475e38d39c19683bc88054524df018fe6949d70fbd4c69e298d39a0269f173")
 
     depends_on("py-setuptools", type=("build", "run"))
+    depends_on("py-setuptools@77:", when="@4.10:", type="build")
 
     patch("fjcompiler.patch", when="%fj")
     patch("py3-hashbang.patch", when="@:3^python@3:")  # not needed for @4.0.0:
 
     def url_for_version(self, version):
         url = "https://files.pythonhosted.org/packages/source/{0}/{1}/{1}-{2}.tar.gz"
-        if self.spec.satisfies("@4.0.0:"):
+        if Version("4.0") <= version < Version("4.8"):
             name = "SCons"
         else:
             name = "scons"

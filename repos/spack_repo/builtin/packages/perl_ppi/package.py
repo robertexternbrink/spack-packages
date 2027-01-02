@@ -17,13 +17,17 @@ class PerlPpi(PerlPackage):
 
     license("Artistic-1.0-Perl OR GPL-1.0-or-later")
 
+    version("1.296", sha256="b64258b8e47b728a530bf76c32e2ecd1ee42212642562f61fa853c63111a43f8")
     version("1.277", sha256="87c79f83b6876e206051965d5019d2507c551f819a86750080ec7ec43b2e0af8")
 
     depends_on("perl@5.6.0:", type=("build", "link", "run", "test"))
     depends_on("perl-class-inspector@1.22:", type=("build", "test"))
     depends_on("perl-clone@0.30:", type=("build", "run", "test"))
-    depends_on("perl-params-util@1.00:", type=("build", "run", "test"))
+    depends_on("perl-params-util@1.00:", when="@:1.293", type=("build", "run", "test"))
+    depends_on("perl-params-someutil@1.08:", when="@1.294:", type=("build", "run", "test"))
     depends_on("perl-task-weaken", type=("build", "run", "test"))
     depends_on("perl-test-nowarnings", type=("build", "test"))
     depends_on("perl-test-object@0.07:", type=("build", "test"))
     depends_on("perl-test-subcalls@1.07:", type=("build", "test"))
+    depends_on("perl-safe-isa", when="@1.281:", type=("build", "run", "test"))
+    depends_on("perl-yaml-pp", when="@1.281:", type=("build", "run", "test"))

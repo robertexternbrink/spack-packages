@@ -16,6 +16,9 @@ class Xdotool(MakefilePackage):
     license("BSD-3-Clause")
 
     version(
+        "4.20260303.1", sha256="c1f971a384da588eb99ca0755fc4300316d49c1e612537e3f1de52215e104fa3"
+    )
+    version(
         "3.20211022.1", sha256="96f0facfde6d78eacad35b91b0f46fecd0b35e474c03e00e30da3fdd345f9ada"
     )
     version(
@@ -32,15 +35,22 @@ class Xdotool(MakefilePackage):
     )
 
     depends_on("c", type="build")  # generated
+    depends_on("perl", when="@4.20251130.1:", type="build")
+    depends_on("pkgconfig", when="@4.20251130.1:", type="build")
 
     depends_on("libxext")
     depends_on("libxtst")
-    depends_on("libxi")
+    depends_on("libxi", when="@:3")
     depends_on("libx11")
-    depends_on("inputproto")
+    depends_on("inputproto", when="@:3")
     depends_on("libxinerama")
 
     depends_on("libxkbcommon")
+
+    def url_for_version(self, version):
+        if version >= Version("4.20260303.1"):
+            return f"https://github.com/jordansissel/xdotool/archive/refs/tags/v{version}.tar.gz"
+        return super().url_for_version(version)
 
     def edit(self, spec, prefix):
         env["PREFIX"] = prefix

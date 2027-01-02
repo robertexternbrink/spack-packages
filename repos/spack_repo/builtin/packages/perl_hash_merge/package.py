@@ -11,9 +11,15 @@ class PerlHashMerge(PerlPackage):
     """Hash::Merge merges two arbitrarily deep hashes into a single hash."""
 
     homepage = "https://metacpan.org/pod/Hash::Merge"
-    url = "https://cpan.metacpan.org/authors/id/R/RE/REHSACK/Hash-Merge-0.300.tar.gz"
+    url = "https://cpan.metacpan.org/authors/id/H/HE/HERMES/Hash-Merge-0.302.tar.gz"
 
+    version("0.302", sha256="ae0522f76539608b61dde14670e79677e0f391036832f70a21f31adde2538644")
     version("0.300", sha256="402fd52191d51415bb7163b7673fb4a108e3156493d7df931b8db4b2af757c40")
 
     depends_on("perl-scalar-list-utils", type=("build", "run"))
     depends_on("perl-clone-choose", type=("build", "run"))
+
+    def url_for_version(self, version):
+        if version < Version("0.301"):
+            return f"https://cpan.metacpan.org/authors/id/R/RE/REHSACK/Hash-Merge-{version}.tar.gz"
+        return super().url_for_version(version)

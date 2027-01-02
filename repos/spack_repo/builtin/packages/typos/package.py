@@ -17,6 +17,7 @@ class Typos(CargoPackage):
 
     license("Apache-2.0 OR MIT", checked_by="alecbcs")
 
+    version("1.53.0", sha256="ff47281e0ca32edd8489910d5e34c74236b65ccb271acc5f92c7d32eff8012a4")
     version("1.52.0", sha256="5c4e27cb8ef43e7ebf8151a671f2db4888b53872641bdd6a66ec20de7397de14")
     version("1.40.0", sha256="f8317b77e124f0201a47289a1d3e7a196e93cdbec3df9a0fc82d10c934c0ca85")
     version("1.38.1", sha256="f7e83dfecba57d778c916bd3d554129fd6d79e0fa781f605e83c7dd89e30711d")
@@ -34,3 +35,7 @@ class Typos(CargoPackage):
     depends_on("c", type="build")
 
     build_directory = "crates/typos-cli"
+
+    @property
+    def build_args(self):
+        return ["--locked"] if self.spec.satisfies("@1.52.2:") else []
